@@ -1,0 +1,59 @@
+/* Design tokens — Warm Creative Studio (Light Mode)
+ * Restrained editorial palette: warm cream paper, parchment surface,
+ * deep espresso ink, and a single terracotta accent tuned for WCAG AA.
+ */
+
+:root {
+  /* Core Palette */
+  --bg: #faf7f2;
+  --surface: #f2ede4;
+  --surface-elevated: #fffdf9;
+  --ink: #1e1a17;
+  --ink-muted: #5c534c;     /* ~7.0:1 on --bg */
+  --ink-subtle: #6b6158;    /* ~5.6:1 on --bg */
+  --accent: #c2593f;        /* Decorative terracotta fill/rule */
+  --accent-ink: #a3412b;    /* ~5.5:1 on --bg, >=5.8:1 with #fffdf9 text */
+  --accent-soft: #f3e4dd;
+  --border: #e3dbd0;
+  --border-strong: #c8bdb0;
+  --success: #345c42;       /* Deep studio sage for confirmation feedback */
+  --success-soft: #e6efe8;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-hero: clamp(2.55rem, 1.7rem + 3.4vw, 4.4rem);
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --nav-height: 4.5rem;
+  --section-space: clamp(4.25rem, 8.5vw, 7.5rem);
+  --measure: 64ch;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Subtle Warm Shadows */
+  --shadow-soft: 0 10px 30px -18px rgba(30, 26, 23, 0.16);
+  --shadow-modal: 0 28px 80px -24px rgba(30, 26, 23, 0.34);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-reveal: 680ms;
+}
