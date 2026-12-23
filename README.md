@@ -1,42 +1,28 @@
-# Studio Portfolio (React + Vite + TypeScript)
+# Vipul Kumar — Personal Portfolio & ModernCV Resume
 
-A bespoke, warm creative-studio personal portfolio crafted for a student or early-career technologist.
+Interactive dual-mode dark obsidian (`#020205`) and cyan (`#22D3EE`) systems portfolio built with **React + Vite + TypeScript**, paired with a standalone single-page A4 **ModernCV** printable resume (`/resume.html`).
 
-## Quick Customization
+- **Live site:** https://ezvipul.github.io/
+- **Printable resume:** https://ezvipul.github.io/resume.html
 
-Almost everything you need to change lives in **one file**:
+## Features
 
-1. **`src/data/portfolio.ts`** — Search for `TODO` to update:
-   - Your name, monogram, location, availability, and email
-   - Hero headline & value proposition
-   - Projects & full case studies (`Context → Problem → Approach → Architecture → Measurable Result`)
-   - Bio, capabilities, experience/education timeline, quote, and recognition
-   - Social & project links (set `isPlaceholder: false` once you add a live `https://...` URL)
-2. **`public/images/`** — Replace the cohesive placeholder studio images with your own portrait (`hero-portrait.jpg`, 3:4 vertical) and project screenshots (4:3 horizontal).
-3. **`public/resume.html`** — Either edit this printable HTML sheet or drop your exported `resume.pdf` into `public/` and update `resumeUrl` in `src/data/portfolio.ts`.
-4. **`index.html`** — Update the `<title>`, meta description, and Open Graph tags.
-5. **`src/styles/tokens.css`** — Adjust colors, fonts, or spacing custom properties if you want to tweak the palette.
+- **`[ STANDARD_VIEW ]`** — Editorial dark-mode hero with calibrated portrait frame, live build & template project grid with filters, System Overview & capabilities (`MOD_01`–`MOD_03`), Education Ledger (GL Bajaj ECE, DAV Koyla Nagar 2025, Guru Gobind Singh Public School 2023), and Signal Endpoint contact footer with one-click copy email.
+- **`[ NEURAL_MAP ]`** — Interactive SVG constellation node graph connecting education, live build, capabilities, GitHub, LinkedIn, and resume nodes with a live inspector panel.
+- **`>_ SEARCH_PORTFOLIO` (`Ctrl+K` / `Cmd+K`)** — Keyboard-navigable command palette across views, sections, builds, and links.
+- **Standalone A4 Resume (`/resume.html`)** — ModernCV one-page print layout with `Print / Save as PDF`.
 
-## Run Locally
+## Customize
 
-Requires **Node.js 18+**.
+1. **`src/data/portfolio.ts`** — Single source of truth for profile, projects, education, skills, links, and `neuralNodes` (search `TODO` to replace sample template slots).
+2. **`public/resume.html`** — Search `TODO` to fill in scores, clubs, certificates, and future projects.
+3. **`public/images/`** — Replace `hero-portrait.jpg` (1:1 square recommended) or project visuals (4:3).
 
-```bash
-npm install
-npm run dev
+## Local Development
+
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
 
-To type-check and build for production:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Deploy
-
-Deploy the `dist/` folder easily on any static host:
-
-- **Vercel:** Push to GitHub → import repository → framework auto-detects **Vite** → Deploy.
-- **Netlify:** Push to GitHub → Build command `npm run build`, publish directory `dist`.
-- **GitHub Pages:** Set `base: '/<repo-name>/'` in `vite.config.ts` and publish `dist/` via GitHub Actions.
+Push to `main` to trigger automatic rebuild and deployment to GitHub Pages via `.github/workflows/deploy.yml`.

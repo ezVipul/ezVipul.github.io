@@ -1,11 +1,11 @@
 /**
- * SINGLE SOURCE OF TRUTH FOR YOUR PORTFOLIO
- * -----------------------------------------
- * Every placeholder string, image path, link, and project lives here.
- * Search for "TODO" in this file to swap in your real details in minutes.
+ * SINGLE SOURCE OF TRUTH FOR VIPUL KUMAR'S PORTFOLIO
+ * --------------------------------------------------
+ * Search for "TODO" in this file to replace sample project templates,
+ * scores, clubs, certificates, or quotes as you grow.
  */
 
-export type ProjectCategory = 'All' | 'Full-Stack' | 'Systems' | 'Product / UI';
+export type ProjectCategory = 'All' | 'Web' | 'ECE / Systems' | 'Templates';
 
 export interface ProjectMetric {
   value: string;
@@ -15,18 +15,19 @@ export interface ProjectMetric {
 export interface ProjectLink {
   label: string;
   href: string;
-  /** Set to false once you replace href with your live repository or demo URL. */
   isPlaceholder?: boolean;
 }
 
 export interface Project {
   id: string;
   index: string;
+  code: string;
   title: string;
   category: Exclude<ProjectCategory, 'All'>;
   year: string;
   role: string;
   duration: string;
+  isSample?: boolean;
   summary: string;
   outcomeHeadline: string;
   outcomeDetail: string;
@@ -46,14 +47,16 @@ export interface Project {
 }
 
 export interface CapabilityGroup {
+  code: string;
   title: string;
   note: string;
   items: string[];
 }
 
-export interface ExperienceItem {
+export interface EducationItem {
   period: string;
-  kind: 'Undergraduate' | 'Higher Secondary' | 'Secondary' | 'Internship' | 'Club / Open Source';
+  code: string;
+  kind: 'Undergraduate' | 'Higher Secondary' | 'Secondary';
   role: string;
   organization: string;
   location: string;
@@ -68,320 +71,532 @@ export interface RecognitionItem {
 
 export interface SocialLink {
   label: string;
+  bracket: string;
   handle: string;
   href: string;
-  /** Set to false once you enter your real profile URL. */
   isPlaceholder?: boolean;
 }
 
+export interface NeuralNode {
+  id: string;
+  label: string;
+  sublabel: string;
+  group: 'CORE' | 'EDU' | 'BUILD' | 'SKILL' | 'LINK';
+  /** Coordinates in SVG viewBox 0..1000 x 0..600 */
+  x: number;
+  y: number;
+  status: string;
+  summary: string;
+  details: string[];
+  connectedTo: string[];
+  action?: {
+    label: string;
+    type: 'section' | 'project' | 'external' | 'view';
+    target: string;
+  };
+}
+
 export const portfolio = {
-  // TODO: Verify city and photo framing before publishing
   profile: {
     name: 'Vipul Kumar',
-    monogram: 'vk',
+    systemId: 'VK_ECE_2026',
+    monogram: 'VK',
     roleLabel: 'B.Tech ECE 1st Year · GL Bajaj',
-    availability: 'B.Tech ECE 1st Year · Open to Learning & Collaborations',
-    location: 'Greater Noida, India', // TODO: Confirm current city / hometown (Dhanbad, Jharkhand)
+    availability: 'STATUS: ACTIVE // B.TECH_ECE_1ST_YR',
+    location: 'Greater Noida, UP · From Dhanbad',
     timezone: 'IST (UTC+5:30)',
     email: 'vipul2021a@gmail.com',
-    resumeUrl: '/resume.html', // TODO: Replace with '/resume.pdf' when you add your exported PDF to /public
+    resumeUrl: '/resume.html',
+    repoUrl: 'https://github.com/ezVipul/ezVipul.github.io',
     portrait: '/images/hero-portrait.jpg',
     portraitAlt: 'Portrait of Vipul Kumar',
-    portraitCaption: 'Vipul Kumar · GL Bajaj',
-    headlineLead: 'Learning to build',
-    headlineEmphasis: 'thoughtful software',
-    headlineTail: 'step by step.',
+    portraitTag: '[ ID: VK_01 ] // GL_BAJAJ_ECE',
+    headlineLead: 'Engineering',
+    headlineEmphasis: 'clean systems',
+    headlineTail: '& web craft.',
     valueProp:
-      'First-year B.Tech ECE student at GL Bajaj Institute of Technology and Management exploring programming, electronics fundamentals, and clean web interfaces.',
+      'First-year B.Tech student in Electronics and Communication Engineering at GL Bajaj Institute of Technology and Management. Building foundations in programming, electronics, and modern web engineering—one shipped build at a time.',
     degree: 'B.Tech ECE · 1st Year',
     focus: 'GL Bajaj Institute of Technology and Management',
-    shippedCount: '4 sample case-study slots',
   },
 
   nav: [
-    { id: 'work', label: 'Work' },
-    { id: 'about', label: 'About' },
-    { id: 'education', label: 'Education' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'work', label: 'WORK', code: '01' },
+    { id: 'about', label: 'SYSTEM', code: '02' },
+    { id: 'education', label: 'EDUCATION', code: '03' },
+    { id: 'contact', label: 'CONTACT', code: '04' },
   ],
 
-  // TODO: Replace with your own 3–6 strongest projects (real metrics beat generic adjectives)
+  /**
+   * Projects: Item 01 is Vipul's real live shipped site; items 02–04 are clearly
+   * marked sample blueprint slots you can swap as you ship new builds.
+   */
   projects: [
     {
-      id: 'fieldnotes',
+      id: 'portfolio-system',
       index: '01',
-      title: 'Fieldnotes',
-      category: 'Full-Stack',
+      code: 'LIVE_BUILD',
+      title: 'Personal Portfolio & Resume System',
+      category: 'Web',
       year: '2026',
-      role: 'Product Design & Full-Stack Dev',
-      duration: '10 weeks',
-      summary:
-        'An offline-first collaborative study notebook that converts highlighted lecture notes directly into spaced-repetition review cards.',
-      outcomeHeadline: 'Key outcome',
-      outcomeDetail:
-        'Used by 410+ students across 6 courses; median exam-week flashcard recall improved from 64% to 86%.',
-      stack: ['React', 'TypeScript', 'IndexedDB', 'Supabase'],
-      image: '/images/project-fieldnotes.jpg',
-      imageAlt: 'Laptop displaying the warm minimalist Fieldnotes study workspace beside a dotted notebook',
-      caseStudy: {
-        context:
-          'Built during my junior year after watching study groups juggle scattered PDFs, chat threads, and manual Anki decks before midterms.',
-        problem:
-          'Campus Wi-Fi drops frequently in basement lecture halls, and students abandoned flashcard tools because copying definitions out of notes felt like doing the work twice.',
-        approach: [
-          'Designed an inline "Highlight → Card" interaction so a single keyboard shortcut turns any Markdown paragraph into a review prompt without leaving the page.',
-          'Implemented local-first writes using IndexedDB with an optimistic sync queue so editing and reviewing stay instant even completely offline.',
-          'Kept the interface calm and typographically legible—narrow line length, zero gamified streaks, and keyboard-first grading (keys 1–4).',
-        ],
-        architecture:
-          'React + Vite frontend backed by a small Dexie/IndexedDB store and conflict-aware Supabase PostgreSQL sync. Row-level security scopes shared course notebooks to verified campus emails.',
-        results: [
-          { value: '410+', label: 'Active student readers across 6 courses' },
-          { value: '64% → 86%', label: 'Median recall lift after 3 review cycles' },
-          { value: '<120ms', label: 'Offline card creation & flip latency' },
-        ],
-        resultSummary:
-          'Within one semester, three student-run study clubs adopted Fieldnotes as their shared revision base, trimming pre-exam deck setup time by more than half.',
-        nextSteps:
-          'Adding CRDT-based simultaneous cursors and accessible PDF citation jump-links for next semester.',
-      },
-      links: [
-        { label: 'Live demo (TODO)', href: '#demo-fieldnotes', isPlaceholder: true },
-        { label: 'Source code (TODO)', href: '#repo-fieldnotes', isPlaceholder: true },
-      ],
-    },
-    {
-      id: 'transitpulse',
-      index: '02',
-      title: 'TransitPulse',
-      category: 'Product / UI',
-      year: '2025',
-      role: 'Frontend Lead & API Design',
-      duration: '6 weeks',
-      summary:
-        'A lightweight mobile-first shuttle tracker replacing static PDF timetables with live campus stop ETAs and delay alerts.',
-      outcomeHeadline: 'Key outcome',
-      outcomeDetail:
-        'Cut average stop wait-time uncertainty by 39% for 1,200+ weekly riders on slow 3G mobile connections.',
-      stack: ['TypeScript', 'Node.js', 'WebSockets', 'PostgreSQL'],
-      image: '/images/project-transitpulse.jpg',
-      imageAlt: 'Smartphone showing the minimalist TransitPulse cream and terracotta campus shuttle route map',
-      caseStudy: {
-        context:
-          'Our university runs six loop shuttles between hostels and lab buildings, yet arrival times lived in a pinned WhatsApp image updated once a year.',
-        problem:
-          'During monsoon evenings, students waited 15–20 minutes unsure whether a shuttle had just left or was stuck at the north gate.',
-        approach: [
-          'Ran quick hallway interviews with 18 daily commuters and learned they only wanted two things at a glance: next arrival countdown and whether the loop is delayed.',
-          'Built a Swiss-map inspired route view with high-contrast stop nodes so the entire screen stays legible one-handed in bright daylight.',
-          'Kept payload size under 85 KB gzipped with aggressive HTTP caching and automatic SSE/WebSocket reconnects on flaky campus cellular coverage.',
-        ],
-        architecture:
-          'Lightweight driver check-in client sends GPS pings every 8 seconds to a Node.js ingestion service; smoothed rolling averages broadcast live ETAs via WebSockets while storing historical delay patterns in PostgreSQL.',
-        results: [
-          { value: '1,200+', label: 'Weekly student riders during peak term' },
-          { value: '39%', label: 'Drop in perceived wait-time uncertainty' },
-          { value: '82 KB', label: 'Initial gzipped page payload' },
-        ],
-        resultSummary:
-          'Featured in the annual campus engineering showcase and now maintained by a pair of sophomore volunteers using the runbook I wrote.',
-        nextSteps:
-          'Integrating wheelchair-accessible shuttle flags and screen-reader-friendly live ETA announcements.',
-      },
-      links: [
-        { label: 'Live demo (TODO)', href: '#demo-transitpulse', isPlaceholder: true },
-        { label: 'Source code (TODO)', href: '#repo-transitpulse', isPlaceholder: true },
-      ],
-    },
-    {
-      id: 'shelfswap',
-      index: '03',
-      title: 'ShelfSwap',
-      category: 'Full-Stack',
-      year: '2025',
       role: 'Solo Builder',
-      duration: '8 weeks',
+      duration: 'Shipped',
+      isSample: false,
       summary:
-        'A verified peer-to-peer marketplace helping students buy, lend, and pass down expensive textbooks and electronics lab kits.',
-      outcomeHeadline: 'Key outcome',
+        'A dual-mode dark-obsidian portfolio featuring an interactive Neural Node Map, keyboard command search (Ctrl+K), and a print-ready ModernCV A4 resume deployed via CI/CD.',
+      outcomeHeadline: 'LIVE DEPLOY',
       outcomeDetail:
-        'Facilitated 180+ semester-start handoffs, saving students an estimated ₹1.6L over new bookstore prices.',
-      stack: ['React', 'Express', 'Prisma', 'PostgreSQL'],
-      image: '/images/project-shelfswap.jpg',
-      imageAlt: 'Minimalist linen hardcover textbooks stacked beside a kraft electronics lab kit box',
+        'Built with React, TypeScript & Vite; auto-deployed to ezvipul.github.io via GitHub Actions on every push to main.',
+      stack: ['React', 'TypeScript', 'Vite', 'GitHub Actions'],
+      image: '/images/project-fieldnotes.jpg',
+      imageAlt: 'Dark minimal workstation screen representing Vipul Kumar portfolio architecture',
       caseStudy: {
         context:
-          'Every semester, graduating seniors left Arduino kits and algorithm textbooks in hostel cupboards while incoming batches paid full retail price.',
+          'Built as my first-year engineering home on the web to showcase education, skills, links, and future ECE/software projects in one fast place.',
         problem:
-          'Generic classifieds attracted spam, lacked course-code filtering, and made arranging safe on-campus handoffs tedious.',
+          'Static link trees feel forgettable and PDF resumes go stale quickly when updating coursework or new builds.',
         approach: [
-          'Scoped listings strictly by verified institute email and course code so buyers find exact syllabus editions in under 10 seconds.',
-          'Replaced endless back-and-forth messaging with structured pickup slots at the library lobby.',
-          'Built a minimal seller dashboard to mark items reserved, handed off, or relisted with one tap.',
+          'Architected a single editable TypeScript config (src/data/portfolio.ts) so every section, search command, and Neural Map node stays synchronized.',
+          'Implemented two synchronized viewing modes: an interactive SVG Neural Map (NEURAL_MAP) and a scannable editorial layout (STANDARD_VIEW).',
+          'Crafted a standalone single-page A4 ModernCV resume sheet (/resume.html) tuned for crisp browser Print-to-PDF export.',
         ],
         architecture:
-          'TypeScript REST API built with Express and Prisma over PostgreSQL, featuring transactional reservation locks to prevent double-booking during the busy add/drop week.',
+          'React 18 + Vite 6 static bundle using CSS custom properties (zero UI framework bloat). GitHub Actions compiles TypeScript, builds dist/, and publishes to GitHub Pages in workflow deployment mode.',
         results: [
-          { value: '180+', label: 'Completed campus handoffs in launch term' },
-          { value: '₹1.6L', label: 'Estimated savings vs. retail purchases' },
-          { value: '0', label: 'Double-booked reservations via DB locks' },
+          { value: 'HTTP 200', label: 'Live globally on ezvipul.github.io' },
+          { value: '< 60 KB', label: 'Gzipped JS application bundle' },
+          { value: '2 modes', label: 'Neural Map + Standard View + Ctrl+K' },
         ],
         resultSummary:
-          'Launched during orientation week with zero paid marketing—word spread through two hostel Discord servers and the robotics club.',
+          'Serves as both my living web portfolio and a single-click printable resume that updates automatically with each git push.',
         nextSteps:
-          'Adding condition photo checklists and optional semester-long deposit tracking for shared hardware kits.',
+          'Swap the sample project slots below with my upcoming C/Python, ECE hardware, and web builds over the coming semesters.',
       },
       links: [
-        { label: 'Case write-up (TODO)', href: '#demo-shelfswap', isPlaceholder: true },
-        { label: 'Source code (TODO)', href: '#repo-shelfswap', isPlaceholder: true },
+        { label: 'LIVE_SITE', href: 'https://ezvipul.github.io/', isPlaceholder: false },
+        { label: 'SOURCE_REPO', href: 'https://github.com/ezVipul/ezVipul.github.io', isPlaceholder: false },
       ],
     },
     {
-      id: 'echolog',
-      index: '04',
-      title: 'EchoLog',
-      category: 'Systems',
+      id: 'transit-slot',
+      index: '02',
+      code: 'SAMPLE_SLOT',
+      title: 'Campus Route Telemetry',
+      category: 'Templates',
       year: '2026',
-      role: 'Systems Tooling & UI',
-      duration: '5 weeks',
+      role: 'Slot Template · Replace',
+      duration: 'TBD',
+      isSample: true,
       summary:
-        'A local-first trace viewer and CLI wrapper that turns noisy latency logs from distributed-systems labs into clean timeline bars.',
-      outcomeHeadline: 'Key outcome',
+        'Sample case-study slot structured for a mobile-first web or real-time API project (e.g., live campus shuttle ETA tracker, weather dashboard, or attendance helper).',
+      outcomeHeadline: 'SLOT GUIDE',
       outcomeDetail:
-        'Adopted by 24 lab teams in our OS & Networks course, cutting bottleneck triage time from ~30 min to under 6 min.',
-      stack: ['Python', 'TypeScript', 'Canvas API', 'SQLite'],
-      image: '/images/project-echolog.jpg',
-      imageAlt: 'Laptop showing dark espresso EchoLog timeline bars and terracotta latency markers on a warm desk',
+        'Replace this entry in src/data/portfolio.ts with your project’s real problem, stack, and measurable result.',
+      stack: ['TypeScript', 'Node.js', 'REST / WS', 'TODO'],
+      image: '/images/project-transitpulse.jpg',
+      imageAlt: 'Dark smartphone displaying a minimalist cyan vector route telemetry blueprint',
       caseStudy: {
         context:
-          'While building a toy Raft key-value store for a systems assignment, grepping thousands of interleaved log lines made spotting lock contention painfully slow.',
+          'Template slot demonstrating how to tell a clear engineering story once you ship a live web or mobile-friendly app.',
         problem:
-          'Production tracing stacks (Jaeger/Grafana) felt overly heavy to spin up on student laptops just to inspect a 90-second benchmark run.',
+          'Describe the concrete everyday friction you noticed (campus commute, scheduling, notes, or automation).',
         approach: [
-          'Wrote a zero-config CLI parser that reads standard JSONL or timestamped stdout logs into a single portable SQLite file.',
-          'Rendered zoomable span timelines on HTML Canvas so 50,000+ events stay silky at 60 fps on modest laptops.',
-          'Highlighted tail-latency outliers in a single muted terracotta marker color so bottlenecks stand out immediately.',
+          'Document the user flow or interface trade-off you chose and why.',
+          'Explain how you handled edge cases like slow networks, invalid input, or mobile screens.',
+          'Highlight one technical concept you mastered while building it.',
         ],
         architecture:
-          'Python CLI ingests and indexes spans into SQLite; a tiny static React viewer queries time-window slices over a local HTTP endpoint with zero cloud dependencies.',
+          'Briefly summarize frontend, API/data storage, and hosting choices in 2 sentences.',
         results: [
-          { value: '24 teams', label: 'Used EchoLog during course lab demos' },
-          { value: '5× faster', label: 'Median triage time for lock contention' },
-          { value: '60 fps', label: 'Pan/zoom across 50k timeline spans' },
+          { value: 'METRIC_1', label: 'Users, downloads, or test cases' },
+          { value: 'METRIC_2', label: 'Speed, size, or accuracy score' },
+          { value: 'METRIC_3', label: 'Key takeaway or milestone' },
         ],
         resultSummary:
-          'Our course instructor linked EchoLog in the optional lab toolkit appendix for incoming students taking Distributed Systems.',
+          'Replace this summary with feedback from peers, demo results, or hackathon judges.',
         nextSteps:
-          'Publishing a single-binary CLI release and adding side-by-side diffing between two benchmark runs.',
+          'List 1 feature you would ship next if you had another weekend.',
       },
       links: [
-        { label: 'Documentation (TODO)', href: '#docs-echolog', isPlaceholder: true },
-        { label: 'Source code (TODO)', href: '#repo-echolog', isPlaceholder: true },
+        { label: 'DEMO_LINK (TODO)', href: '#demo-slot-02', isPlaceholder: true },
+        { label: 'GITHUB_REPO (TODO)', href: '#repo-slot-02', isPlaceholder: true },
+      ],
+    },
+    {
+      id: 'ece-hardware-slot',
+      index: '03',
+      code: 'SAMPLE_SLOT',
+      title: 'ECE Hardware / Lab Build',
+      category: 'ECE / Systems',
+      year: '2026',
+      role: 'Slot Template · Replace',
+      duration: 'TBD',
+      isSample: true,
+      summary:
+        'Dedicated showcase slot for your first Electronics & Communication build—Arduino/ESP32 sensor node, digital logic circuit, IoT monitor, or hardware simulation.',
+      outcomeHeadline: 'SLOT GUIDE',
+      outcomeDetail:
+        'Document schematic decisions, microcontroller firmware, debugging notes, and demo photos right here.',
+      stack: ['C / C++', 'Arduino / ESP32', 'Circuits', 'TODO'],
+      image: '/images/project-shelfswap.jpg',
+      imageAlt: 'Dark studio still life of a black PCB microcontroller board with cyan trace highlights',
+      caseStudy: {
+        context:
+          'ECE projects stand out immediately on 1st-year engineering portfolios—use this slot for lab builds, robotics club prototypes, or home electronics.',
+        problem:
+          'State what signal, measurement, or physical task your circuit or embedded code solves.',
+        approach: [
+          'Record key component selections (sensors, resistors, MCU, power budget).',
+          'Note calibration or debugging steps you ran with multimeter / serial monitor.',
+          'Link your firmware code and wiring diagram on GitHub.',
+        ],
+        architecture:
+          'Input sensor → microcontroller processing (C/C++) → output display, actuator, or serial/Wi-Fi telemetry.',
+        results: [
+          { value: 'SIGNAL', label: 'Measured accuracy or range' },
+          { value: 'POWER', label: 'Supply voltage / current draw' },
+          { value: 'STATUS', label: 'Breadboard / PCB / Demo ready' },
+        ],
+        resultSummary:
+          'Swap in what worked, what broke on the first try, and how you fixed it.',
+        nextSteps:
+          'Optional enclosure, PCB layout (KiCad), or wireless telemetry upgrade.',
+      },
+      links: [
+        { label: 'WRITEUP (TODO)', href: '#demo-slot-03', isPlaceholder: true },
+        { label: 'FIRMWARE (TODO)', href: '#repo-slot-03', isPlaceholder: true },
+      ],
+    },
+    {
+      id: 'systems-slot',
+      index: '04',
+      code: 'SAMPLE_SLOT',
+      title: 'Systems / CLI / Visualizer',
+      category: 'Templates',
+      year: '2026',
+      role: 'Slot Template · Replace',
+      duration: 'TBD',
+      isSample: true,
+      summary:
+        'Sample slot for a C/C++, Python, or systems project—like a sorting/pathfinding visualizer, CLI utility, or game engine experiment (such as Ping-Pong).',
+      outcomeHeadline: 'SLOT GUIDE',
+      outcomeDetail:
+        'Ideal for showcasing data structures, performance profiling, or algorithmic thinking alongside clean UI.',
+      stack: ['C / C++', 'Python', 'Algorithms', 'TODO'],
+      image: '/images/project-echolog.jpg',
+      imageAlt: 'Dark telemetry waterfall chart with cyan timing markers on a matte laptop screen',
+      caseStudy: {
+        context:
+          'Strong CS/ECE fundamentals shine when paired with a clear visual demo or concise benchmark.',
+        problem:
+          'Explain the computational task, game loop, or developer workflow you tackled.',
+        approach: [
+          'Call out the core data structure or algorithm (and time/space complexity).',
+          'Describe how you verified correctness across edge cases.',
+          'Add screenshots or a short GIF to your repo README.',
+        ],
+        architecture:
+          'Core logic module cleanly decoupled from I/O, CLI flags, or rendering loop.',
+        results: [
+          { value: 'O(n log n)', label: 'Example complexity note' },
+          { value: 'BENCH', label: 'Add runtime or FPS measurement' },
+          { value: 'TESTS', label: 'Unit tests or sample inputs' },
+        ],
+        resultSummary:
+          'Replace with your GitHub repository details once published.',
+        nextSteps:
+          'Add WebAssembly demo, keyboard shortcuts, or benchmark charts.',
+      },
+      links: [
+        { label: 'DOCS (TODO)', href: '#docs-slot-04', isPlaceholder: true },
+        { label: 'SOURCE (TODO)', href: '#repo-slot-04', isPlaceholder: true },
       ],
     },
   ] as Project[],
 
-  // TODO: Rewrite this short bio in your own voice — keep it grounded and human
   about: {
     paragraphs: [
-      'I’m Vipul Kumar, a first-year B.Tech student in Electronics and Communication Engineering (ECE) at GL Bajaj Institute of Technology and Management, building a strong foundation in programming, problem solving, and modern web development.',
-      'Before college, I completed my Class 10th from Guru Gobind Singh Public School, Dhanbad (2023) and my Class 12th from DAV Public School, Koyla Nagar, Dhanbad (2025)—where my curiosity for engineering and technology took shape.',
-      'Right now I’m focused on sharpening fundamentals, building small practical projects, and connecting with peers, mentors, and student communities to learn by shipping.', // TODO: Add your clubs or specific ECE/software goals
+      'I’m Vipul Kumar, a first-year B.Tech student in Electronics and Communication Engineering (ECE) at GL Bajaj Institute of Technology and Management, building strong roots across code, circuits, and web engineering.',
+      'Before college, I completed my Class 10th from Guru Gobind Singh Public School, Dhanbad (2023) and Class 12th from DAV Public School, Koyla Nagar, Dhanbad (2025)—where my curiosity for problem solving and technology started.',
+      'Right now I’m focused on sharpening core fundamentals, shipping small real projects, and collaborating with peers across hackathons, clubs, and open-source repos.',
     ],
     facts: [
-      { label: 'College', value: 'GL Bajaj (GLBITM)' },
-      { label: 'Branch & Year', value: 'B.Tech ECE · 1st Year' },
-      { label: 'Hometown', value: 'Dhanbad, Jharkhand' },
-      { label: 'Currently learning', value: 'DSA & Web Dev (TODO)' },
+      { label: 'INSTITUTE', value: 'GL Bajaj (GLBITM)' },
+      { label: 'PROGRAM', value: 'B.Tech ECE · 1st Year' },
+      { label: 'ORIGIN', value: 'Dhanbad, Jharkhand' },
+      { label: 'ACTIVE_FOCUS', value: 'DSA · ECE · Web Dev' },
     ],
     capabilities: [
       {
-        title: 'Programming',
-        note: 'Core languages (TODO: edit to match yours)',
-        items: ['C / C++', 'Python', 'Java', 'JavaScript', 'Problem Solving'],
+        code: 'MOD_01',
+        title: 'Languages',
+        note: 'Edit to match your active stack',
+        items: ['C / C++', 'Python', 'Java', 'JavaScript', 'TypeScript'],
       },
       {
-        title: 'Web Foundations',
-        note: 'Building clean responsive pages',
-        items: ['HTML5', 'CSS3', 'React', 'TypeScript', 'Responsive Design'],
+        code: 'MOD_02',
+        title: 'Web & Interface',
+        note: 'Frontend & deployment pipeline',
+        items: ['HTML5', 'CSS3', 'React', 'Vite', 'GitHub Actions'],
       },
       {
-        title: 'Tools & Workflow',
-        note: 'Everyday student dev setup',
-        items: ['Git & GitHub', 'VS Code', 'Linux Basics', 'Figma', 'Debugging'],
+        code: 'MOD_03',
+        title: 'ECE & Workflow',
+        note: 'Foundations & everyday tools',
+        items: ['Basic Electronics', 'Digital Logic', 'Git & GitHub', 'VS Code', 'Figma'],
       },
     ] as CapabilityGroup[],
   },
 
-  // Real education history provided by Vipul Kumar — TODO: fill in batch years, scores, and activities
-  experience: [
+  education: [
     {
-      period: '2026 — Present',
+      period: '2026 — PRESENT',
+      code: 'EDU_01',
       kind: 'Undergraduate',
-      role: 'B.Tech in Electronics & Communication Engineering (1st Year)',
+      role: 'B.Tech in Electronics & Communication Engineering',
       organization: 'GL Bajaj Institute of Technology and Management',
       location: 'Greater Noida, Uttar Pradesh',
       bullets: [
-        'Currently pursuing first year of B.Tech in ECE (TODO: confirm batch years, e.g., 2026–2030).',
-        'Building foundations in programming, electronics fundamentals, mathematics, and hands-on web projects.',
-        'TODO: Add college coding/ECE clubs, hackathons, or semester coursework highlights.',
+        '1st Year undergraduate pursuing ECE (TODO: confirm expected graduation year, e.g., 2026–2030).',
+        'Building fundamentals in programming, engineering mathematics, basic electronics, and web development.',
+        'TODO: Add college coding/ECE societies, hackathons, or semester coursework highlights.',
       ],
     },
     {
       period: '2025',
+      code: 'EDU_02',
       kind: 'Higher Secondary',
-      role: 'Senior Secondary Education (Class 12th)',
+      role: 'Class XII — Senior Secondary Education',
       organization: 'DAV Public School, Koyla Nagar, Dhanbad',
       location: 'Dhanbad, Jharkhand',
       bullets: [
         'Completed Class 12th in 2025 (TODO: add stream, board, and percentage if you wish).',
-        'TODO: Add any academic achievements, science/tech competitions, or school leadership roles.',
+        'TODO: Add school competitions, tech events, or academic milestones.',
       ],
     },
     {
       period: '2023',
+      code: 'EDU_03',
       kind: 'Secondary',
-      role: 'Secondary Education (Class 10th)',
+      role: 'Class X — Secondary Education',
       organization: 'Guru Gobind Singh Public School, Dhanbad',
       location: 'Dhanbad, Jharkhand',
       bullets: [
         'Completed Class 10th in 2023 (TODO: add board and percentage/grade if you wish).',
-        'TODO: Add memorable school clubs, Olympiads, or awards.',
+        'TODO: Add Olympiads, clubs, or honors.',
       ],
     },
-  ] as ExperienceItem[],
+  ] as EducationItem[],
 
-  // TODO: Replace with a real quote from a faculty mentor, senior, or teammate (or remove this card)
-  testimonial: {
-    quote:
-      'Replace this placeholder with a short note from a professor, club lead, or teammate once you collaborate on your first project or hackathon.',
-    author: 'Reference Placeholder',
-    role: 'Faculty Mentor / Teammate (TODO: Update in src/data/portfolio.ts)',
-  },
-
-  // TODO: Replace these placeholders with your real certificates, hackathons, coding profiles, or awards
   recognition: [
     {
-      title: 'Hackathons & College Events (TODO)',
+      title: 'Live Portfolio Deployment',
       year: '2026',
-      detail: 'Add your participation or wins from GL Bajaj tech fests, workshops, or coding contests.',
+      detail: 'Designed, built, and shipped ezvipul.github.io with automated GitHub Actions Pages CI/CD.',
     },
     {
-      title: 'Online Courses & Certifications (TODO)',
+      title: 'Hackathons & Clubs (TODO)',
       year: '2026',
-      detail: 'List verified certificates you complete (e.g., CS50, NPTEL, freeCodeCamp, or Coursera).',
+      detail: 'Add participation or wins from GL Bajaj tech fests, workshops, or ECE club builds.',
     },
     {
-      title: 'Coding Milestones (TODO)',
+      title: 'Certifications & DSA (TODO)',
       year: '2026',
-      detail: 'Share your LeetCode, CodeChef, Codeforces, or GitHub streak milestones.',
+      detail: 'List verified courses (CS50, NPTEL, freeCodeCamp) or coding platform milestones.',
     },
   ] as RecognitionItem[],
 
   socials: [
-    { label: 'GitHub', handle: 'github.com/ezVipul', href: 'https://github.com/ezVipul', isPlaceholder: false },
-    { label: 'LinkedIn', handle: 'in/vipul-kumar-8166862b0', href: 'https://www.linkedin.com/in/vipul-kumar-8166862b0', isPlaceholder: false },
-    { label: 'Resume', handle: 'View printable sheet', href: '/resume.html', isPlaceholder: false },
-    { label: 'Email', handle: 'vipul2021a@gmail.com', href: 'mailto:vipul2021a@gmail.com', isPlaceholder: false },
+    {
+      label: 'GitHub',
+      bracket: '[ REPO ]',
+      handle: 'github.com/ezVipul',
+      href: 'https://github.com/ezVipul',
+      isPlaceholder: false,
+    },
+    {
+      label: 'LinkedIn',
+      bracket: '[ LINKEDIN ]',
+      handle: 'in/vipul-kumar-8166862b0',
+      href: 'https://www.linkedin.com/in/vipul-kumar-8166862b0',
+      isPlaceholder: false,
+    },
+    {
+      label: 'Resume (A4)',
+      bracket: '[ RESUME_PDF ]',
+      handle: 'ModernCV printable sheet',
+      href: '/resume.html',
+      isPlaceholder: false,
+    },
+    {
+      label: 'Email',
+      bracket: '[ EMAIL ]',
+      handle: 'vipul2021a@gmail.com',
+      href: 'mailto:vipul2021a@gmail.com',
+      isPlaceholder: false,
+    },
   ] as SocialLink[],
+
+  /**
+   * Interactive NEURAL_MAP graph nodes (purely Vipul Kumar's real profile & slots).
+   */
+  neuralNodes: [
+    {
+      id: 'vipul_core',
+      label: 'VIPUL_CORE',
+      sublabel: 'B.Tech ECE · 1st Year',
+      group: 'CORE',
+      x: 500,
+      y: 295,
+      status: 'ACTIVE',
+      summary:
+        'Central identity node — Vipul Kumar, first-year Electronics & Communication Engineering student at GL Bajaj Institute of Technology and Management.',
+      details: [
+        'Origin: Dhanbad, Jharkhand',
+        'Current: Greater Noida, UP (IST)',
+        'Focus: Code fundamentals, ECE basics & clean web UI',
+      ],
+      connectedTo: ['gl_bajaj', 'portfolio_live', 'ece_core', 'code_stack', 'web_dev', 'github_node', 'linkedin_node', 'resume_node'],
+      action: { label: 'OPEN_STANDARD_VIEW', type: 'view', target: 'standard' },
+    },
+    {
+      id: 'gl_bajaj',
+      label: 'GL_BAJAJ_ECE',
+      sublabel: 'Undergraduate · 2026–',
+      group: 'EDU',
+      x: 245,
+      y: 145,
+      status: 'PURSUING',
+      summary:
+        'GL Bajaj Institute of Technology and Management, Greater Noida — Bachelor of Technology in Electronics and Communication Engineering (1st Year).',
+      details: [
+        'Building core math, physics, electronics & C/Python foundations',
+        'Open to hackathons, clubs & peer build sprints',
+      ],
+      connectedTo: ['vipul_core', 'dav_xii', 'ece_core'],
+      action: { label: 'VIEW_EDUCATION', type: 'section', target: 'education' },
+    },
+    {
+      id: 'dav_xii',
+      label: 'DAV_KOYLA_NAGAR',
+      sublabel: 'Class XII · 2025',
+      group: 'EDU',
+      x: 115,
+      y: 280,
+      status: 'COMPLETED',
+      summary: 'DAV Public School, Koyla Nagar, Dhanbad — Senior Secondary Education (Class 12th, passed 2025).',
+      details: ['Location: Dhanbad, Jharkhand', 'Year: 2025'],
+      connectedTo: ['gl_bajaj', 'ggps_x'],
+      action: { label: 'VIEW_EDUCATION', type: 'section', target: 'education' },
+    },
+    {
+      id: 'ggps_x',
+      label: 'GGPS_DHANBAD',
+      sublabel: 'Class X · 2023',
+      group: 'EDU',
+      x: 165,
+      y: 445,
+      status: 'COMPLETED',
+      summary: 'Guru Gobind Singh Public School, Dhanbad — Secondary Education (Class 10th, passed 2023).',
+      details: ['Location: Dhanbad, Jharkhand', 'Year: 2023'],
+      connectedTo: ['dav_xii'],
+      action: { label: 'VIEW_EDUCATION', type: 'section', target: 'education' },
+    },
+    {
+      id: 'portfolio_live',
+      label: 'EZVIPUL_SITE',
+      sublabel: 'Live Build · v2.0',
+      group: 'BUILD',
+      x: 500,
+      y: 105,
+      status: 'ONLINE',
+      summary:
+        'This dual-mode dark-cyan portfolio and ModernCV printable resume, built with React, Vite, and TypeScript and auto-deployed via GitHub Actions.',
+      details: ['Host: GitHub Pages', 'CI/CD: Actions workflow', 'Modes: NEURAL_MAP + STANDARD_VIEW'],
+      connectedTo: ['vipul_core', 'web_dev', 'resume_node'],
+      action: { label: 'INSPECT_CASE_STUDY', type: 'project', target: 'portfolio-system' },
+    },
+    {
+      id: 'code_stack',
+      label: 'CODE_STACK',
+      sublabel: 'Core Languages',
+      group: 'SKILL',
+      x: 350,
+      y: 470,
+      status: 'LEARNING',
+      summary: 'Core programming languages and problem-solving foundations currently in rotation.',
+      details: ['C / C++ · Python · Java · JavaScript · TypeScript', 'Data Structures & Algorithms (In Progress)'],
+      connectedTo: ['vipul_core', 'web_dev'],
+      action: { label: 'VIEW_CAPABILITIES', type: 'section', target: 'about' },
+    },
+    {
+      id: 'web_dev',
+      label: 'WEB_SYSTEMS',
+      sublabel: 'Frontend & CI/CD',
+      group: 'SKILL',
+      x: 645,
+      y: 470,
+      status: 'ACTIVE',
+      summary: 'Modern responsive web engineering with semantic HTML, modular CSS custom properties, React, and Vite.',
+      details: ['React · TypeScript · Vite · HTML5 · CSS3', 'Git · GitHub · GitHub Actions Pages CI/CD'],
+      connectedTo: ['vipul_core', 'portfolio_live', 'code_stack'],
+      action: { label: 'VIEW_CAPABILITIES', type: 'section', target: 'about' },
+    },
+    {
+      id: 'ece_core',
+      label: 'ECE_FOUNDATIONS',
+      sublabel: 'Hardware Track',
+      group: 'SKILL',
+      x: 305,
+      y: 295,
+      status: 'ACTIVE',
+      summary: 'First-year Electronics & Communication Engineering track covering circuits, signals, and digital logic basics.',
+      details: ['Basic Electronics · Digital Logic Fundamentals', 'Ready for Arduino / ESP32 lab builds'],
+      connectedTo: ['vipul_core', 'gl_bajaj'],
+      action: { label: 'VIEW_ECE_SLOT', type: 'project', target: 'ece-hardware-slot' },
+    },
+    {
+      id: 'github_node',
+      label: 'GITHUB_EZVIPUL',
+      sublabel: 'Public Repos',
+      group: 'LINK',
+      x: 755,
+      y: 165,
+      status: 'VERIFIED',
+      summary: 'Public GitHub profile hosting portfolio source code, CI/CD workflow, and coding repositories like Ping-Pong.',
+      details: ['github.com/ezVipul', 'Includes ezVipul.github.io & Ping-Pong'],
+      connectedTo: ['vipul_core', 'portfolio_live'],
+      action: { label: 'OPEN_GITHUB', type: 'external', target: 'https://github.com/ezVipul' },
+    },
+    {
+      id: 'linkedin_node',
+      label: 'LINKEDIN_ID',
+      sublabel: 'Professional Profile',
+      group: 'LINK',
+      x: 840,
+      y: 305,
+      status: 'VERIFIED',
+      summary: 'Connect with Vipul Kumar on LinkedIn for collaborations, student engineering events, and updates.',
+      details: ['linkedin.com/in/vipul-kumar-8166862b0'],
+      connectedTo: ['vipul_core', 'resume_node'],
+      action: {
+        label: 'OPEN_LINKEDIN',
+        type: 'external',
+        target: 'https://www.linkedin.com/in/vipul-kumar-8166862b0',
+      },
+    },
+    {
+      id: 'resume_node',
+      label: 'RESUME_A4_PDF',
+      sublabel: 'ModernCV Sheet',
+      group: 'LINK',
+      x: 760,
+      y: 410,
+      status: 'READY',
+      summary: 'Standalone one-page A4 resume styled in crisp ModernCV format—ready to print or save as PDF straight from the browser.',
+      details: ['Path: /resume.html', 'Single-page A4 print stylesheet'],
+      connectedTo: ['vipul_core', 'portfolio_live', 'linkedin_node'],
+      action: { label: 'OPEN_RESUME', type: 'external', target: '/resume.html' },
+    },
+  ] as NeuralNode[],
 };

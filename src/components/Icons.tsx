@@ -2,7 +2,7 @@ interface IconProps {
   size?: number;
 }
 
-export function ArrowUpRightIcon({ size = 16 }: IconProps) {
+export function ArrowUpRightIcon({ size = 14 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path
@@ -16,7 +16,7 @@ export function ArrowUpRightIcon({ size = 16 }: IconProps) {
   );
 }
 
-export function ArrowRightIcon({ size = 16 }: IconProps) {
+export function ArrowRightIcon({ size = 14 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path
@@ -30,7 +30,7 @@ export function ArrowRightIcon({ size = 16 }: IconProps) {
   );
 }
 
-export function ArrowLeftIcon({ size = 16 }: IconProps) {
+export function ArrowLeftIcon({ size = 14 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path
@@ -58,20 +58,12 @@ export function ArrowUpIcon({ size = 14 }: IconProps) {
   );
 }
 
-export function CopyIcon({ size = 16 }: IconProps) {
+export function CopyIcon({ size = 14 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect
-        x="5.5"
-        y="5.5"
-        width="8"
-        height="8"
-        rx="1.75"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
+      <rect x="5.5" y="5.5" width="8" height="8" rx="1" stroke="currentColor" strokeWidth="1.4" />
       <path
-        d="M10.5 5.5V4.25C10.5 3.2835 9.7165 2.5 8.75 2.5H4.25C3.2835 2.5 2.5 3.2835 2.5 4.25V8.75C2.5 9.7165 3.2835 10.5 4.25 10.5H5.5"
+        d="M10.5 5.5V4C10.5 3.17 9.83 2.5 9 2.5H4C3.17 2.5 2.5 3.17 2.5 4V9C2.5 9.83 3.17 10.5 4 10.5H5.5"
         stroke="currentColor"
         strokeWidth="1.4"
         strokeLinecap="round"
@@ -80,7 +72,7 @@ export function CopyIcon({ size = 16 }: IconProps) {
   );
 }
 
-export function CheckIcon({ size = 16 }: IconProps) {
+export function CheckIcon({ size = 14 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path
@@ -94,28 +86,30 @@ export function CheckIcon({ size = 16 }: IconProps) {
   );
 }
 
-export function CloseIcon({ size = 16 }: IconProps) {
+export function CloseIcon({ size = 14 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
+      <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function MenuIcon({ size = 18 }: IconProps) {
+export function MenuIcon({ size = 16 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path
-        d="M3 6H15M3 12H15"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
+      <path d="M3 6H15M3 12H15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function NodesIcon({ size = 14 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="3" cy="3.5" r="1.4" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="13" cy="3.5" r="1.4" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="8" cy="13.5" r="1.4" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M4.2 4.4L6.5 6.7M11.8 4.4L9.5 6.7M8 10V12.1" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }

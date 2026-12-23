@@ -24,7 +24,6 @@ export function ProjectModal({
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
     closeBtnRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -33,28 +32,23 @@ export function ProjectModal({
         onClose();
         return;
       }
-
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         onPrev();
         return;
       }
-
       if (event.key === 'ArrowRight') {
         event.preventDefault();
         onNext();
         return;
       }
-
       if (event.key === 'Tab' && panelRef.current) {
         const focusable = panelRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
         if (focusable.length === 0) return;
-
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-
         if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last.focus();
@@ -66,7 +60,6 @@ export function ProjectModal({
     };
 
     window.addEventListener('keydown', onKeyDown);
-
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
@@ -74,7 +67,6 @@ export function ProjectModal({
     };
   }, [onClose, onPrev, onNext]);
 
-  // Reset modal scroll position when cycling projects
   useEffect(() => {
     const backdrop = panelRef.current?.parentElement;
     if (backdrop) backdrop.scrollTop = 0;
@@ -103,8 +95,8 @@ export function ProjectModal({
         aria-labelledby="case-study-title"
       >
         <div className="modal-topbar">
-          <span className="font-mono-meta" style={{ color: 'var(--accent-ink)' }}>
-            Case Study {project.index} · {project.year}
+          <span className="font-mono-meta" style={{ color: 'var(--accent)' }}>
+            NODE_{project.index} // {project.code} · {project.year}
           </span>
           <button
             ref={closeBtnRef}
@@ -113,8 +105,8 @@ export function ProjectModal({
             onClick={onClose}
             aria-label="Close case study (Escape)"
           >
-            <span>Esc</span>
-            <CloseIcon size={14} />
+            <span>ESC</span>
+            <CloseIcon size={13} />
           </button>
         </div>
 
@@ -131,45 +123,39 @@ export function ProjectModal({
 
           <dl className="modal-meta-grid">
             <div>
-              <dt className="fact-label">Role</dt>
+              <dt className="fact-label">ROLE</dt>
               <dd className="fact-value">{project.role}</dd>
             </div>
             <div>
-              <dt className="fact-label">Timeline</dt>
+              <dt className="fact-label">STATUS</dt>
               <dd className="fact-value">{project.duration}</dd>
             </div>
             <div>
-              <dt className="fact-label">Year</dt>
+              <dt className="fact-label">YEAR</dt>
               <dd className="fact-value tabular">{project.year}</dd>
             </div>
             <div>
-              <dt className="fact-label">Stack</dt>
+              <dt className="fact-label">STACK</dt>
               <dd className="fact-value">{project.stack.join(', ')}</dd>
             </div>
           </dl>
 
           <div className="modal-hero-img">
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              width={1200}
-              height={900}
-              decoding="async"
-            />
+            <img src={project.image} alt={project.imageAlt} width={1200} height={900} decoding="async" />
           </div>
 
           <section className="case-section">
-            <h3 className="case-section-label">Context</h3>
+            <h3 className="case-section-label">CONTEXT</h3>
             <p className="case-section-body">{project.caseStudy.context}</p>
           </section>
 
           <section className="case-section">
-            <h3 className="case-section-label">Problem</h3>
+            <h3 className="case-section-label">PROBLEM</h3>
             <p className="case-section-body">{project.caseStudy.problem}</p>
           </section>
 
           <section className="case-section">
-            <h3 className="case-section-label">Approach &amp; Decisions</h3>
+            <h3 className="case-section-label">APPROACH</h3>
             <ul className="case-bullets">
               {project.caseStudy.approach.map((item) => (
                 <li key={item}>{item}</li>
@@ -178,13 +164,13 @@ export function ProjectModal({
           </section>
 
           <section className="case-section">
-            <h3 className="case-section-label">Architecture</h3>
+            <h3 className="case-section-label">ARCHITECTURE</h3>
             <p className="case-section-body">{project.caseStudy.architecture}</p>
           </section>
 
           <section className="case-section">
-            <h3 className="case-section-label">Measurable Result</h3>
-            <div style={{ display: 'grid', gap: '1.1rem' }}>
+            <h3 className="case-section-label">METRICS</h3>
+            <div style={{ display: 'grid', gap: '1rem' }}>
               <div className="metrics-strip">
                 {project.caseStudy.results.map((metric) => (
                   <div key={metric.label}>
@@ -198,37 +184,37 @@ export function ProjectModal({
           </section>
 
           <section className="case-section">
-            <h3 className="case-section-label">Next Iteration</h3>
+            <h3 className="case-section-label">NEXT_ITERATION</h3>
             <p className="case-section-body">{project.caseStudy.nextSteps}</p>
           </section>
 
           <section className="case-section">
-            <h3 className="case-section-label">Links</h3>
+            <h3 className="case-section-label">LINKS</h3>
             <div className="modal-links">
-              {project.links.map((link) => (
+              {project.links.map((link, idx) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className={link === project.links[0] ? 'btn btn-primary' : 'btn btn-secondary'}
+                  className={idx === 0 ? 'btn btn-primary' : 'btn btn-secondary'}
                   target={link.isPlaceholder ? undefined : '_blank'}
                   rel={link.isPlaceholder ? undefined : 'noopener noreferrer'}
                   onClick={(event) => handleLinkClick(event, link)}
                 >
-                  {link.label}
-                  <ArrowUpRightIcon size={14} />
+                  [ {link.label} ]
+                  <ArrowUpRightIcon size={13} />
                 </a>
               ))}
             </div>
           </section>
 
-          <nav className="modal-footer-nav" aria-label="Navigate between case studies">
+          <nav className="modal-footer-nav" aria-label="Navigate between projects">
             <button type="button" className="modal-nav-btn" onClick={onPrev}>
-              <ArrowLeftIcon size={15} />
-              <span>Previous project</span>
+              <ArrowLeftIcon size={13} />
+              <span>PREV_NODE</span>
             </button>
             <button type="button" className="modal-nav-btn" onClick={onNext}>
-              <span>Next project</span>
-              <ArrowRightIcon size={15} />
+              <span>NEXT_NODE</span>
+              <ArrowRightIcon size={13} />
             </button>
           </nav>
         </div>

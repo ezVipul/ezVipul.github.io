@@ -8,11 +8,7 @@ interface ContactFooterProps {
   onPlaceholderLink: (label: string) => void;
 }
 
-export function ContactFooter({
-  copied,
-  onCopyEmail,
-  onPlaceholderLink,
-}: ContactFooterProps) {
+export function ContactFooter({ copied, onCopyEmail, onPlaceholderLink }: ContactFooterProps) {
   const { profile, socials } = portfolio;
   const currentYear = new Date().getFullYear();
 
@@ -28,13 +24,13 @@ export function ContactFooter({
       <div className="container">
         <div className="contact-grid">
           <div className="reveal">
-            <span className="eyebrow">Get in Touch</span>
-            <h2 id="contact-heading" className="contact-headline" style={{ marginTop: '0.85rem' }}>
-              Let’s build something <em>useful together</em>.
+            <span className="eyebrow">04 / Signal Endpoint</span>
+            <h2 id="contact-heading" className="contact-headline" style={{ marginTop: '0.75rem' }}>
+              Let’s build &amp; <em>learn together</em>.
             </h2>
             <p className="contact-copy">
-              I’m always happy to connect about learning projects, hackathons, student
-              collaborations, and future software engineering internship opportunities.
+              Open to student collaborations, hackathons, open-source projects, and future software
+              or ECE internship opportunities.
             </p>
             <div className="contact-actions">
               <button
@@ -42,20 +38,35 @@ export function ContactFooter({
                 className={`btn btn-primary${copied ? ' btn-copy-success' : ''}`}
                 onClick={onCopyEmail}
               >
-                {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
-                <span>{copied ? 'Copied to clipboard' : 'Copy email address'}</span>
+                {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+                <span>{copied ? '[ COPIED ]' : '[ COPY_EMAIL ]'}</span>
               </button>
 
               <a href={`mailto:${profile.email}`} className="btn btn-secondary">
-                Open mail app
-                <ArrowUpRightIcon size={14} />
+                [ OPEN_MAIL ]
+                <ArrowUpRightIcon size={13} />
+              </a>
+
+              <a
+                href={profile.resumeUrl}
+                className="btn btn-ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                [ RESUME_PDF ]
+                <ArrowUpRightIcon size={13} />
               </a>
             </div>
           </div>
 
-          <div className="contact-card reveal reveal-delay-1">
-            <span className="font-mono-meta" style={{ color: 'var(--ink-subtle)' }}>
-              Elsewhere on the web
+          <div className="contact-card hud-frame reveal reveal-delay-1">
+            <span className="hud-corner hud-corner-tl" aria-hidden="true" />
+            <span className="hud-corner hud-corner-tr" aria-hidden="true" />
+            <span className="hud-corner hud-corner-bl" aria-hidden="true" />
+            <span className="hud-corner hud-corner-br" aria-hidden="true" />
+
+            <span className="font-mono-meta" style={{ color: 'var(--accent)' }}>
+              EXTERNAL_NODES
             </span>
             <ul className="social-list">
               {socials.map((social) => {
@@ -65,14 +76,14 @@ export function ContactFooter({
                     <a
                       href={social.href}
                       className="social-row"
-                      target={isExternal || social.href.endsWith('.html') || social.href.endsWith('.pdf') ? '_blank' : undefined}
-                      rel={isExternal || social.href.endsWith('.html') || social.href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}
+                      target={isExternal || social.href.endsWith('.html') ? '_blank' : undefined}
+                      rel={isExternal || social.href.endsWith('.html') ? 'noopener noreferrer' : undefined}
                       onClick={(event) => handleSocialClick(event, social)}
                     >
                       <span>{social.label}</span>
-                      <span className="social-handle" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <span className="social-handle">
                         {social.handle}
-                        <ArrowUpRightIcon size={13} />
+                        <ArrowUpRightIcon size={12} />
                       </span>
                     </a>
                   </li>
@@ -84,11 +95,11 @@ export function ContactFooter({
 
         <div className="footer-bar">
           <span>
-            © {currentYear} {profile.name} · {profile.location}
+            © {currentYear} {profile.name} // {profile.systemId}
           </span>
           <a href="#top" className="footer-back-top">
-            <span>Back to top</span>
-            <ArrowUpIcon size={13} />
+            <span>[ RETURN_TOP ]</span>
+            <ArrowUpIcon size={12} />
           </a>
         </div>
       </div>

@@ -6,20 +6,20 @@ export function ExperienceSection() {
       <div className="container">
         <div className="section-header section-header-split reveal">
           <div>
-            <span className="eyebrow">Education &amp; Journey</span>
-            <h2 id="education-heading" className="section-title" style={{ marginTop: '0.75rem' }}>
-              Academic foundation &amp; <em>early milestones</em>.
+            <span className="eyebrow">03 / Education Ledger</span>
+            <h2 id="education-heading" className="section-title" style={{ marginTop: '0.65rem' }}>
+              Academic path &amp; <em>milestones</em>.
             </h2>
           </div>
           <p className="section-intro">
-            My schooling from Dhanbad to starting engineering at GL Bajaj Institute of Technology
-            and Management—plus space to track clubs, certificates, and internships ahead.
+            From Dhanbad to starting B.Tech ECE at GL Bajaj Institute of Technology and
+            Management—with dedicated slots to record clubs, certifications, and internships ahead.
           </p>
         </div>
 
         <ol className="ledger reveal">
-          {portfolio.experience.map((item) => (
-            <li key={`${item.period}-${item.role}`} className="ledger-row">
+          {portfolio.education.map((item) => (
+            <li key={item.code} className="ledger-row">
               <div>
                 <div className="ledger-period">{item.period}</div>
                 <span className="ledger-kind">{item.kind}</span>
@@ -39,30 +39,16 @@ export function ExperienceSection() {
           ))}
         </ol>
 
-        <div className="proof-grid">
-          <figure className="quote-card reveal">
-            <blockquote className="quote-text">“{portfolio.testimonial.quote}”</blockquote>
-            <figcaption className="quote-author">
-              <strong>{portfolio.testimonial.author}</strong> — {portfolio.testimonial.role}
-            </figcaption>
-          </figure>
-
-          <div className="recognition-card reveal reveal-delay-1">
-            <span className="font-mono-meta" style={{ color: 'var(--accent-ink)' }}>
-              Activities &amp; Milestones
-            </span>
-            <ul className="recognition-list">
-              {portfolio.recognition.map((item) => (
-                <li key={item.title} className="recognition-item">
-                  <div className="recognition-item-head">
-                    <span>{item.title}</span>
-                    <span className="recognition-year tabular">{item.year}</span>
-                  </div>
-                  <p className="recognition-detail">{item.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="recognition-grid reveal reveal-delay-1" aria-label="Milestones and activities">
+          {portfolio.recognition.map((item) => (
+            <article key={item.title} className="recognition-tile">
+              <div className="recognition-head">
+                <span>{item.title}</span>
+                <span className="recognition-year tabular">{item.year}</span>
+              </div>
+              <p className="recognition-detail">{item.detail}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

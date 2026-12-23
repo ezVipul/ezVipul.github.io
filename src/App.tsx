@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { CommandPalette } from './components/CommandPalette';
 import { ContactFooter } from './components/ContactFooter';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Hero } from './components/Hero';
-import { Navbar } from './components/Navbar';
+import { Navbar, type ViewMode } from './components/Navbar';
+import { NeuralMapView } from './components/NeuralMapView';
 import { ProjectModal } from './components/ProjectModal';
 import { WorkSection } from './components/WorkSection';
 import { portfolio, type Project } from './data/portfolio';
@@ -14,6 +16,8 @@ export default function App() {
   const sectionIds = useMemo(() => portfolio.nav.map((item) => item.id), []);
   const activeSection = useActiveSection(sectionIds);
 
+  const [viewMode, setViewMode] = useState<ViewMode>('standard');
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -21,7 +25,7 @@ export default function App() {
   const copyTimerRef = useRef<number | undefined>(undefined);
   const toastTimerRef = useRef<number | undefined>(undefined);
 
-  useRevealOnScroll();
+  useRevealOnScroll(viewMode);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -38,9 +42,20 @@ export default function App() {
     };
   }, []);
 
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const handleCopyEmail = useCallback(async () => {
     const email = portfolio.profile.email;
-
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(email);
@@ -55,22 +70,38 @@ export default function App() {
         document.execCommand('copy');
         document.body.removeChild(helper);
       }
-
       setCopied(true);
-      showToast(`Copied ${email} to clipboard.`);
+      showToast(`COPIED // ${email}`);
       window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      showToast(`Email: ${email}`);
+      showToast(`EMAIL // ${email}`);
     }
   }, [showToast]);
 
   const handlePlaceholderLink = useCallback(
     (label: string) => {
-      showToast(`Placeholder "${label}" — update this URL in src/data/portfolio.ts`);
+      showToast(`TEMPLATE_LINK "${label}" // EDIT IN src/data/portfolio.ts`);
     },
     [showToast],
   );
+
+  const navigateToSection = useCallback((sectionId?: string) => {
+    setViewMode('standard');
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    window.setTimeout(() => {
+      const target = document.getElementById(sectionId);
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
+  }, []);
+
+  const openProjectById = useCallback((projectId: string) => {
+    const found = portfolio.projects.find((p) => p.id === projectId);
+    if (found) setSelectedProject(found);
+  }, []);
 
   const cycleProject = useCallback(
     (direction: -1 | 1) => {
@@ -89,13 +120,38 @@ export default function App() {
         Skip to content
       </a>
 
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        activeSection={activeSection}
+        viewMode={viewMode}
+        onChangeView={(mode) => {
+          setViewMode(mode);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenPalette={() => setPaletteOpen(true)}
+        onNavigateSection={navigateToSection}
+      />
 
       <main id="main-content">
-        <Hero copied={copied} onCopyEmail={handleCopyEmail} />
-        <WorkSection onSelectProject={setSelectedProject} />
-        <AboutSection />
-        <ExperienceSection />
+        {viewMode === 'neural' ? (
+          <NeuralMapView
+            onExitToStandard={navigateToSection}
+            onOpenProject={openProjectById}
+          />
+        ) : (
+          <>
+            <Hero
+              copied={copied}
+              onCopyEmail={handleCopyEmail}
+              onOpenNeuralMap={() => {
+                setViewMode('neural');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+            <WorkSection onSelectProject={setSelectedProject} />
+            <AboutSection />
+            <ExperienceSection />
+          </>
+        )}
       </main>
 
       <ContactFooter
@@ -111,6 +167,19 @@ export default function App() {
           onPrev={() => cycleProject(-1)}
           onNext={() => cycleProject(1)}
           onPlaceholderLink={handlePlaceholderLink}
+        />
+      )}
+
+      {paletteOpen && (
+        <CommandPalette
+          onClose={() => setPaletteOpen(false)}
+          onNavigateSection={navigateToSection}
+          onChangeView={(mode) => {
+            setViewMode(mode);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onOpenProject={openProjectById}
+          onCopyEmail={handleCopyEmail}
         />
       )}
 
