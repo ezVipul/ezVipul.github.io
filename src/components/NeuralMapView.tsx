@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { portfolio, type NeuralNode } from '../data/portfolio';
+import { portfolio, type MapNode } from '../data/portfolio';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 
 interface NeuralMapViewProps {
@@ -8,19 +8,19 @@ interface NeuralMapViewProps {
 }
 
 export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapViewProps) {
-  const [selectedId, setSelectedId] = useState<string>('vipul_core');
+  const [selectedId, setSelectedId] = useState<string>('vipul');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const nodes = portfolio.neuralNodes;
+  const nodes = portfolio.mapNodes;
   const nodeMap = useMemo(() => {
-    const map = new Map<string, NeuralNode>();
+    const map = new Map<string, MapNode>();
     nodes.forEach((node) => map.set(node.id, node));
     return map;
   }, [nodes]);
 
   const edges = useMemo(() => {
     const seen = new Set<string>();
-    const list: Array<{ key: string; from: NeuralNode; to: NeuralNode }> = [];
+    const list: Array<{ key: string; from: MapNode; to: MapNode }> = [];
     for (const node of nodes) {
       for (const targetId of node.connectedTo) {
         const target = nodeMap.get(targetId);
@@ -37,7 +37,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
   const activeNodeId = hoveredId ?? selectedId;
   const selectedNode = nodeMap.get(selectedId) ?? nodes[0];
 
-  const handleAction = (node: NeuralNode) => {
+  const handleAction = (node: MapNode) => {
     if (!node.action) return;
     if (node.action.type === 'view') {
       onExitToStandard();
@@ -51,10 +51,10 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
   };
 
   return (
-    <section className="neural-shell" aria-label="Interactive Neural Map">
+    <section className="neural-shell" aria-label="Interactive Map">
       <div className="neural-topbar">
         <span>
-          <strong>NEURAL_MAP</strong> // {nodes.length}_NODES_ONLINE · SELECT ANY NODE TO INSPECT
+          <strong>Interactive Map</strong> · Click any item to read more
         </span>
         <button
           type="button"
@@ -62,24 +62,26 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
           style={{ color: 'var(--accent)' }}
           onClick={() => onExitToStandard()}
         >
-          [ SWITCH_TO_STANDARD_VIEW ]
+          Back to Overview
         </button>
       </div>
+
+      <p className="neural-mobile-hint">
+        Swipe sideways on the map or tap any quick button below.
+      </p>
 
       <div className="neural-workspace">
         <div className="neural-canvas-wrap">
           <svg
             className="neural-svg"
-            viewBox="0 0 1000 580"
+            viewBox="0 0 1000 560"
             role="img"
-            aria-label="Interactive node graph connecting Vipul Kumar's education, projects, skills, and links"
+            aria-label="Interactive map connecting Vipul Kumar's education, portfolio project, skills, and links"
           >
-            {/* Subtle concentric telemetry rings */}
-            <circle cx="500" cy="295" r="115" fill="none" stroke="rgba(34,211,238,0.08)" strokeDasharray="4 6" />
-            <circle cx="500" cy="295" r="225" fill="none" stroke="rgba(255,255,255,0.05)" strokeDasharray="2 8" />
-            <circle cx="500" cy="295" r="345" fill="none" stroke="rgba(255,255,255,0.035)" />
+            <circle cx="500" cy="280" r="115" fill="none" stroke="rgba(34,211,238,0.08)" strokeDasharray="4 6" />
+            <circle cx="500" cy="280" r="225" fill="none" stroke="rgba(255,255,255,0.05)" strokeDasharray="2 8" />
+            <circle cx="500" cy="280" r="345" fill="none" stroke="rgba(255,255,255,0.035)" />
 
-            {/* Edges */}
             {edges.map(({ key, from, to }) => {
               const isActive = from.id === activeNodeId || to.id === activeNodeId;
               return (
@@ -94,9 +96,8 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
               );
             })}
 
-            {/* Nodes */}
             {nodes.map((node) => {
-              const isCore = node.group === 'CORE';
+              const isCore = node.group === 'Profile';
               const isSelected = node.id === selectedId;
               const radius = isCore ? 26 : 16;
 
@@ -121,10 +122,10 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
                 >
                   <circle r={radius} className="graph-node-ring" />
                   <circle r={isCore ? 5.5 : 3.5} className="graph-node-dot" />
-                  <text y={radius + 17} className="graph-node-label">
+                  <text y={radius + 18} className="graph-node-label">
                     {node.label}
                   </text>
-                  <text y={radius + 31} className="graph-node-sub">
+                  <text y={radius + 32} className="graph-node-sub">
                     {node.sublabel}
                   </text>
                 </g>
@@ -142,7 +143,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
           <div>
             <div className="inspector-header">
               <div className="inspector-id">
-                <span>NODE: {selectedNode.group}</span>
+                <span>{selectedNode.group}</span>
                 <span className="inspector-status">{selectedNode.status}</span>
               </div>
               <h2 className="inspector-title">{selectedNode.label}</h2>
@@ -161,7 +162,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
 
             <div className="inspector-connections">
               <span className="font-mono-meta" style={{ color: 'var(--ink-subtle)' }}>
-                Connected Nodes
+                Connected
               </span>
               <div className="inspector-chip-row">
                 {selectedNode.connectedTo.map((targetId) => {
@@ -189,7 +190,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
               style={{ width: '100%' }}
               onClick={() => handleAction(selectedNode)}
             >
-              [ {selectedNode.action.label} ]
+              {selectedNode.action.label}
               {selectedNode.action.type === 'external' ? (
                 <ArrowUpRightIcon size={13} />
               ) : (
@@ -200,7 +201,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
         </aside>
       </div>
 
-      <div className="neural-quick-rail" aria-label="Quick node selector">
+      <div className="neural-quick-rail" aria-label="Quick map buttons">
         {nodes.map((node) => (
           <button
             key={node.id}

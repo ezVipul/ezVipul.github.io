@@ -4,10 +4,10 @@ import { ArrowRightIcon, CheckIcon, CopyIcon, NodesIcon } from './Icons';
 interface HeroProps {
   copied: boolean;
   onCopyEmail: () => void;
-  onOpenNeuralMap: () => void;
+  onOpenMap: () => void;
 }
 
-export function Hero({ copied, onCopyEmail, onOpenNeuralMap }: HeroProps) {
+export function Hero({ copied, onCopyEmail, onOpenMap }: HeroProps) {
   const { profile } = portfolio;
 
   return (
@@ -16,11 +16,11 @@ export function Hero({ copied, onCopyEmail, onOpenNeuralMap }: HeroProps) {
         <div className="hero-content">
           <div className="status-pill">
             <span className="status-dot" aria-hidden="true" />
-            <span>{profile.availability}</span>
+            <span>{profile.badge}</span>
           </div>
 
           <p className="hero-name-kicker">
-            <strong>{profile.name}</strong> // {profile.roleLabel}
+            <strong>{profile.name}</strong>
           </p>
 
           <h1 className="hero-title">
@@ -31,38 +31,43 @@ export function Hero({ copied, onCopyEmail, onOpenNeuralMap }: HeroProps) {
 
           <div className="hero-actions">
             <a href="#work" className="btn btn-primary">
-              [ EXPLORE_WORK ]
+              View Projects
               <ArrowRightIcon size={13} />
             </a>
 
-            <button type="button" className="btn btn-secondary" onClick={onOpenNeuralMap}>
+            <button type="button" className="btn btn-secondary" onClick={onOpenMap}>
               <NodesIcon size={13} />
-              [ NEURAL_MAP ]
+              Open Map
             </button>
 
             <button
               type="button"
-              className={`btn btn-ghost${copied ? ' btn-copy-success' : ''}`}
+              className={`btn btn-ghost btn-email${copied ? ' btn-copy-success' : ''}`}
               onClick={onCopyEmail}
               aria-label={`Copy email address ${profile.email}`}
             >
               {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-              <span>{copied ? '[ COPIED ]' : profile.email}</span>
+              <span>{copied ? 'Email Copied' : profile.email}</span>
             </button>
           </div>
 
-          <div className="hero-terminal" aria-label="System metadata">
+          <dl className="hero-terminal" aria-label="Profile summary">
             <div className="hero-terminal-line">
-              <span>&gt;_</span> SYSTEM_ID: <strong>{profile.systemId}</strong>
+              <dt>Student</dt>
+              <dd>{profile.degree}</dd>
             </div>
             <div className="hero-terminal-line">
-              <span>&gt;_</span> INSTITUTE: <strong>{profile.focus}</strong>
+              <dt>College</dt>
+              <dd>{profile.college}</dd>
             </div>
             <div className="hero-terminal-line">
-              <span>&gt;_</span> NODE_ORIGIN: <strong>{profile.location} · {profile.timezone}</strong>{' '}
-              <span className="pulse-underscore" aria-hidden="true" />
+              <dt>Location</dt>
+              <dd>
+                {profile.location} · {profile.timezone}{' '}
+                <span className="pulse-underscore" aria-hidden="true" />
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
 
         <figure className="hero-figure">
@@ -84,13 +89,13 @@ export function Hero({ copied, onCopyEmail, onOpenNeuralMap }: HeroProps) {
 
             <figcaption className="portrait-meta">
               <span>{profile.portraitTag}</span>
-              <span className="portrait-meta-accent">● ONLINE</span>
+              <span className="portrait-meta-accent">{profile.portraitStatus}</span>
             </figcaption>
           </div>
 
           <div className="portrait-trigger-row">
-            <button type="button" className="btn btn-secondary" onClick={onOpenNeuralMap}>
-              [ LAUNCH_INTERACTIVE_NODE_GRAPH ]
+            <button type="button" className="btn btn-secondary" onClick={onOpenMap}>
+              Explore Interactive Map
               <ArrowRightIcon size={13} />
             </button>
           </div>

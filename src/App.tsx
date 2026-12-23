@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { CertificatesSection } from './components/CertificatesSection';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactFooter } from './components/ContactFooter';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -42,7 +43,6 @@ export default function App() {
     };
   }, []);
 
-  // Global Ctrl+K / Cmd+K shortcut for Command Palette
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -71,20 +71,13 @@ export default function App() {
         document.body.removeChild(helper);
       }
       setCopied(true);
-      showToast(`COPIED // ${email}`);
+      showToast(`Copied ${email}`);
       window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      showToast(`EMAIL // ${email}`);
+      showToast(`Email: ${email}`);
     }
   }, [showToast]);
-
-  const handlePlaceholderLink = useCallback(
-    (label: string) => {
-      showToast(`TEMPLATE_LINK "${label}" // EDIT IN src/data/portfolio.ts`);
-    },
-    [showToast],
-  );
 
   const navigateToSection = useCallback((sectionId?: string) => {
     setViewMode('standard');
@@ -105,7 +98,7 @@ export default function App() {
 
   const cycleProject = useCallback(
     (direction: -1 | 1) => {
-      if (!selectedProject) return;
+      if (!selectedProject || portfolio.projects.length <= 1) return;
       const list = portfolio.projects;
       const currentIdx = list.findIndex((p) => p.id === selectedProject.id);
       const nextIdx = (currentIdx + direction + list.length) % list.length;
@@ -132,7 +125,7 @@ export default function App() {
       />
 
       <main id="main-content">
-        {viewMode === 'neural' ? (
+        {viewMode === 'map' ? (
           <NeuralMapView
             onExitToStandard={navigateToSection}
             onOpenProject={openProjectById}
@@ -142,31 +135,28 @@ export default function App() {
             <Hero
               copied={copied}
               onCopyEmail={handleCopyEmail}
-              onOpenNeuralMap={() => {
-                setViewMode('neural');
+              onOpenMap={() => {
+                setViewMode('map');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
             <WorkSection onSelectProject={setSelectedProject} />
+            <CertificatesSection />
             <AboutSection />
             <ExperienceSection />
           </>
         )}
       </main>
 
-      <ContactFooter
-        copied={copied}
-        onCopyEmail={handleCopyEmail}
-        onPlaceholderLink={handlePlaceholderLink}
-      />
+      <ContactFooter copied={copied} onCopyEmail={handleCopyEmail} />
 
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
+          showNav={portfolio.projects.length > 1}
           onClose={() => setSelectedProject(null)}
           onPrev={() => cycleProject(-1)}
           onNext={() => cycleProject(1)}
-          onPlaceholderLink={handlePlaceholderLink}
         />
       )}
 

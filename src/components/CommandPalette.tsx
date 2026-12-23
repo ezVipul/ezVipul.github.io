@@ -32,49 +32,57 @@ export function CommandPalette({
   const items = useMemo<CommandItem[]>(() => {
     const base: CommandItem[] = [
       {
-        id: 'mode-neural',
-        title: 'Switch to [ NEURAL_MAP ]',
-        subtitle: 'Interactive constellation graph of nodes & links',
-        tag: 'VIEW',
-        run: () => onChangeView('neural'),
+        id: 'mode-map',
+        title: 'Open Interactive Map',
+        subtitle: 'Explore connected education, project, and links',
+        tag: 'View',
+        run: () => onChangeView('map'),
       },
       {
         id: 'mode-standard',
-        title: 'Switch to [ STANDARD_VIEW ]',
-        subtitle: 'Scannable editorial engineering portfolio',
-        tag: 'VIEW',
+        title: 'Open Overview',
+        subtitle: 'Normal scrolling portfolio page',
+        tag: 'View',
         run: () => onChangeView('standard'),
       },
       {
         id: 'action-copy-email',
         title: 'Copy email address',
         subtitle: portfolio.profile.email,
-        tag: 'ACTION',
+        tag: 'Action',
         run: onCopyEmail,
       },
       {
         id: 'action-resume',
-        title: 'Open Printable Resume (A4)',
-        subtitle: 'ModernCV single-page layout (/resume.html)',
-        tag: 'LINK',
+        title: 'Open Resume (Printable A4)',
+        subtitle: 'Opens in a new tab (/resume.html)',
+        tag: 'Link',
         run: () => window.open(portfolio.profile.resumeUrl, '_blank', 'noopener,noreferrer'),
       },
     ];
 
     const sections: CommandItem[] = portfolio.nav.map((navItem) => ({
       id: `sec-${navItem.id}`,
-      title: `Jump to ${navItem.label}`,
-      subtitle: `Section #${navItem.id}`,
-      tag: 'SECTION',
+      title: `Go to ${navItem.label}`,
+      subtitle: `Section on overview page`,
+      tag: 'Section',
       run: () => onNavigateSection(navItem.id),
     }));
 
     const projects: CommandItem[] = portfolio.projects.map((project) => ({
       id: `proj-${project.id}`,
       title: project.title,
-      subtitle: `${project.code} · ${project.stack.join(', ')}`,
-      tag: 'BUILD',
+      subtitle: project.stack.join(', '),
+      tag: 'Project',
       run: () => onOpenProject(project.id),
+    }));
+
+    const certificates: CommandItem[] = portfolio.certificates.map((cert) => ({
+      id: `cert-${cert.id}`,
+      title: cert.title,
+      subtitle: `${cert.category} · ${cert.issuer}`,
+      tag: 'Certificate',
+      run: () => window.open(cert.fileUrl, '_blank', 'noopener,noreferrer'),
     }));
 
     const socials: CommandItem[] = portfolio.socials
@@ -83,11 +91,11 @@ export function CommandPalette({
         id: `soc-${social.label}`,
         title: `Open ${social.label}`,
         subtitle: social.handle,
-        tag: 'EXT',
+        tag: 'External',
         run: () => window.open(social.href, '_blank', 'noopener,noreferrer'),
       }));
 
-    return [...base, ...sections, ...projects, ...socials];
+    return [...base, ...sections, ...projects, ...certificates, ...socials];
   }, [onChangeView, onCopyEmail, onNavigateSection, onOpenProject]);
 
   const filtered = useMemo(() => {
@@ -144,26 +152,26 @@ export function CommandPalette({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="palette-panel" role="dialog" aria-modal="true" aria-label="Command search">
+      <div className="palette-panel" role="dialog" aria-modal="true" aria-label="Quick search">
         <div className="palette-input-row">
-          <span className="palette-prompt">&gt;_</span>
+          <span className="palette-prompt" aria-hidden="true">&gt;</span>
           <input
             ref={inputRef}
             type="text"
             className="palette-input"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search projects, education, skills, resume, links..."
-            aria-label="Search portfolio commands"
+            placeholder="Search projects, education, skills, or links..."
+            aria-label="Search portfolio"
           />
           <button type="button" className="modal-close" onClick={onClose}>
-            ESC
+            Close
           </button>
         </div>
 
         <div className="palette-results" role="listbox">
           {filtered.length === 0 ? (
-            <div className="palette-empty">NO_MATCHES_FOUND // TRY "RESUME", "ECE", OR "MAP"</div>
+            <div className="palette-empty">No matches found. Try &quot;resume&quot;, &quot;education&quot;, or &quot;map&quot;.</div>
           ) : (
             filtered.map((item, idx) => (
               <button
@@ -178,7 +186,7 @@ export function CommandPalette({
                   onClose();
                 }}
               >
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <div className="palette-item-title">{item.title}</div>
                   <div className="palette-item-sub">{item.subtitle}</div>
                 </div>

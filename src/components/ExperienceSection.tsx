@@ -6,23 +6,23 @@ export function ExperienceSection() {
       <div className="container">
         <div className="section-header section-header-split reveal">
           <div>
-            <span className="eyebrow">03 / Education Ledger</span>
+            <span className="eyebrow">Education</span>
             <h2 id="education-heading" className="section-title" style={{ marginTop: '0.65rem' }}>
-              Academic path &amp; <em>milestones</em>.
+              Academic <em>background</em>.
             </h2>
           </div>
           <p className="section-intro">
-            From Dhanbad to starting B.Tech ECE at GL Bajaj Institute of Technology and
-            Management—with dedicated slots to record clubs, certifications, and internships ahead.
+            My schooling from Dhanbad through starting B.Tech in Electronics and Communication
+            Engineering at GL Bajaj Institute of Technology and Management.
           </p>
         </div>
 
         <ol className="ledger reveal">
           {portfolio.education.map((item) => (
-            <li key={item.code} className="ledger-row">
+            <li key={`${item.level}-${item.organization}`} className="ledger-row">
               <div>
                 <div className="ledger-period">{item.period}</div>
-                <span className="ledger-kind">{item.kind}</span>
+                <span className="ledger-kind">{item.level}</span>
               </div>
               <div>
                 <h3 className="ledger-role">{item.role}</h3>
@@ -30,26 +30,14 @@ export function ExperienceSection() {
                   {item.organization} · {item.location}
                 </p>
                 <ul className="ledger-bullets">
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                  {item.notes.map((note) => (
+                    <li key={note}>{note}</li>
                   ))}
                 </ul>
               </div>
             </li>
           ))}
         </ol>
-
-        <div className="recognition-grid reveal reveal-delay-1" aria-label="Milestones and activities">
-          {portfolio.recognition.map((item) => (
-            <article key={item.title} className="recognition-tile">
-              <div className="recognition-head">
-                <span>{item.title}</span>
-                <span className="recognition-year tabular">{item.year}</span>
-              </div>
-              <p className="recognition-detail">{item.detail}</p>
-            </article>
-          ))}
-        </div>
       </div>
     </section>
   );

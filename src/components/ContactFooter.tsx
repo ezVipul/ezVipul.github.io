@@ -1,36 +1,26 @@
-import type { MouseEvent } from 'react';
-import { portfolio, type SocialLink } from '../data/portfolio';
+import { portfolio } from '../data/portfolio';
 import { ArrowUpIcon, ArrowUpRightIcon, CheckIcon, CopyIcon } from './Icons';
 
 interface ContactFooterProps {
   copied: boolean;
   onCopyEmail: () => void;
-  onPlaceholderLink: (label: string) => void;
 }
 
-export function ContactFooter({ copied, onCopyEmail, onPlaceholderLink }: ContactFooterProps) {
+export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
   const { profile, socials } = portfolio;
   const currentYear = new Date().getFullYear();
-
-  const handleSocialClick = (event: MouseEvent<HTMLAnchorElement>, social: SocialLink) => {
-    if (social.isPlaceholder) {
-      event.preventDefault();
-      onPlaceholderLink(social.label);
-    }
-  };
 
   return (
     <footer id="contact" className="contact-band" aria-labelledby="contact-heading">
       <div className="container">
         <div className="contact-grid">
           <div className="reveal">
-            <span className="eyebrow">04 / Signal Endpoint</span>
+            <span className="eyebrow">Contact</span>
             <h2 id="contact-heading" className="contact-headline" style={{ marginTop: '0.75rem' }}>
-              Let’s build &amp; <em>learn together</em>.
+              Let’s <em>connect</em>.
             </h2>
             <p className="contact-copy">
-              Open to student collaborations, hackathons, open-source projects, and future software
-              or ECE internship opportunities.
+              Feel free to reach out for collaborations, student projects, or just to say hello.
             </p>
             <div className="contact-actions">
               <button
@@ -39,11 +29,11 @@ export function ContactFooter({ copied, onCopyEmail, onPlaceholderLink }: Contac
                 onClick={onCopyEmail}
               >
                 {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-                <span>{copied ? '[ COPIED ]' : '[ COPY_EMAIL ]'}</span>
+                <span>{copied ? 'Copied' : 'Copy Email'}</span>
               </button>
 
               <a href={`mailto:${profile.email}`} className="btn btn-secondary">
-                [ OPEN_MAIL ]
+                Send Email
                 <ArrowUpRightIcon size={13} />
               </a>
 
@@ -53,7 +43,7 @@ export function ContactFooter({ copied, onCopyEmail, onPlaceholderLink }: Contac
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                [ RESUME_PDF ]
+                Resume
                 <ArrowUpRightIcon size={13} />
               </a>
             </div>
@@ -66,19 +56,18 @@ export function ContactFooter({ copied, onCopyEmail, onPlaceholderLink }: Contac
             <span className="hud-corner hud-corner-br" aria-hidden="true" />
 
             <span className="font-mono-meta" style={{ color: 'var(--accent)' }}>
-              EXTERNAL_NODES
+              Links
             </span>
             <ul className="social-list">
               {socials.map((social) => {
-                const isExternal = social.href.startsWith('http');
+                const isNewTab = social.href.startsWith('http') || social.href.endsWith('.html');
                 return (
                   <li key={social.label}>
                     <a
                       href={social.href}
                       className="social-row"
-                      target={isExternal || social.href.endsWith('.html') ? '_blank' : undefined}
-                      rel={isExternal || social.href.endsWith('.html') ? 'noopener noreferrer' : undefined}
-                      onClick={(event) => handleSocialClick(event, social)}
+                      target={isNewTab ? '_blank' : undefined}
+                      rel={isNewTab ? 'noopener noreferrer' : undefined}
                     >
                       <span>{social.label}</span>
                       <span className="social-handle">
@@ -94,11 +83,9 @@ export function ContactFooter({ copied, onCopyEmail, onPlaceholderLink }: Contac
         </div>
 
         <div className="footer-bar">
-          <span>
-            © {currentYear} {profile.name} // {profile.systemId}
-          </span>
+          <span>© {currentYear} {profile.name}</span>
           <a href="#top" className="footer-back-top">
-            <span>[ RETURN_TOP ]</span>
+            <span>Back to top</span>
             <ArrowUpIcon size={12} />
           </a>
         </div>

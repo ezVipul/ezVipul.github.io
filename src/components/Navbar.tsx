@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { portfolio } from '../data/portfolio';
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from './Icons';
 
-export type ViewMode = 'standard' | 'neural';
+export type ViewMode = 'standard' | 'map';
 
 interface NavbarProps {
   activeSection: string;
@@ -53,24 +53,22 @@ export function Navbar({
               type="button"
               className="search-trigger"
               onClick={onOpenPalette}
-              aria-label="Open command search (Ctrl+K)"
+              aria-label="Open quick search (Ctrl+K)"
             >
-              <span>&gt;</span>
               <span className="pulse-underscore" aria-hidden="true" />
-              <span className="search-label-full">SEARCH_PORTFOLIO</span>
-              <span className="search-label-short">SEARCH</span>
-              <span className="search-kbd">CTRL+K</span>
+              <span>Search</span>
+              <span className="search-kbd">Ctrl+K</span>
             </button>
           </div>
 
-          <div className="mode-switcher" role="group" aria-label="Portfolio view mode">
+          <div className="mode-switcher" role="group" aria-label="View mode">
             <button
               type="button"
-              className={`mode-btn${viewMode === 'neural' ? ' is-active' : ''}`}
-              aria-pressed={viewMode === 'neural'}
-              onClick={() => onChangeView('neural')}
+              className={`mode-btn${viewMode === 'map' ? ' is-active' : ''}`}
+              aria-pressed={viewMode === 'map'}
+              onClick={() => onChangeView('map')}
             >
-              [ NEURAL_MAP ]
+              Interactive Map
             </button>
             <button
               type="button"
@@ -78,7 +76,7 @@ export function Navbar({
               aria-pressed={viewMode === 'standard'}
               onClick={() => onChangeView('standard')}
             >
-              [ STANDARD_VIEW ]
+              Overview
             </button>
           </div>
 
@@ -91,7 +89,7 @@ export function Navbar({
                   className={`nav-bracket-link${viewMode === 'standard' && activeSection === item.id ? ' is-active' : ''}`}
                   onClick={() => onNavigateSection(item.id)}
                 >
-                  [ {item.label} ]
+                  {item.label}
                 </button>
               ))}
             </nav>
@@ -102,7 +100,7 @@ export function Navbar({
               target="_blank"
               rel="noopener noreferrer"
             >
-              [ RESUME_PDF ]
+              Resume
               <ArrowUpRightIcon size={12} />
             </a>
 
@@ -120,25 +118,22 @@ export function Navbar({
         </div>
       </header>
 
-      {/* Compact mobile mode switcher strip */}
       <div className="mobile-mode-strip">
-        <span>SYS: {portfolio.profile.systemId}</span>
-        <div style={{ display: 'flex', gap: '0.4rem' }}>
+        <span className="mobile-strip-name">{portfolio.profile.name}</span>
+        <div className="mobile-strip-toggle">
           <button
             type="button"
             className={`mode-btn${viewMode === 'standard' ? ' is-active' : ''}`}
-            style={{ padding: '0.2rem 0.5rem', fontSize: '0.62rem' }}
             onClick={() => onChangeView('standard')}
           >
-            [ STD ]
+            Overview
           </button>
           <button
             type="button"
-            className={`mode-btn${viewMode === 'neural' ? ' is-active' : ''}`}
-            style={{ padding: '0.2rem 0.5rem', fontSize: '0.62rem' }}
-            onClick={() => onChangeView('neural')}
+            className={`mode-btn${viewMode === 'map' ? ' is-active' : ''}`}
+            onClick={() => onChangeView('map')}
           >
-            [ MAP ]
+            Map
           </button>
         </div>
       </div>
@@ -154,17 +149,17 @@ export function Navbar({
                 setMenuOpen(false);
               }}
             >
-              [ STANDARD_VIEW ]
+              Overview
             </button>
             <button
               type="button"
-              className={`mode-btn${viewMode === 'neural' ? ' is-active' : ''}`}
+              className={`mode-btn${viewMode === 'map' ? ' is-active' : ''}`}
               onClick={() => {
-                onChangeView('neural');
+                onChangeView('map');
                 setMenuOpen(false);
               }}
             >
-              [ NEURAL_MAP ]
+              Interactive Map
             </button>
           </div>
 
@@ -180,9 +175,7 @@ export function Navbar({
                     setMenuOpen(false);
                   }}
                 >
-                  <span>
-                    {item.code} // {item.label}
-                  </span>
+                  <span>{item.label}</span>
                   <ArrowUpRightIcon size={14} />
                 </button>
               </li>
@@ -197,7 +190,7 @@ export function Navbar({
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
           >
-            [ RESUME_PDF ]
+            View Resume
             <ArrowUpRightIcon size={14} />
           </a>
         </nav>

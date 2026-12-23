@@ -1,74 +1,45 @@
-import { useMemo, useState } from 'react';
-import { portfolio, type Project, type ProjectCategory } from '../data/portfolio';
+import { portfolio, type Project } from '../data/portfolio';
 import { ArrowUpRightIcon } from './Icons';
 
 interface WorkSectionProps {
   onSelectProject: (project: Project) => void;
 }
 
-const CATEGORIES: ProjectCategory[] = ['All', 'Web', 'ECE / Systems', 'Templates'];
-
 export function WorkSection({ onSelectProject }: WorkSectionProps) {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
-
-  const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All') return portfolio.projects;
-    return portfolio.projects.filter((project) => project.category === selectedCategory);
-  }, [selectedCategory]);
+  const isSingle = portfolio.projects.length === 1;
 
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
       <div className="container">
         <div className="section-header section-header-split reveal">
           <div>
-            <span className="eyebrow">01 / Projects &amp; Build Log</span>
+            <span className="eyebrow">Projects</span>
             <h2 id="work-heading" className="section-title" style={{ marginTop: '0.65rem' }}>
-              Shipped work &amp; <em>upcoming slots</em>.
+              What I’ve <em>built</em>.
             </h2>
           </div>
           <p className="section-intro">
-            Slot 01 documents this live deployed site. Slots 02–04 are structured blueprints ready
-            to swap with your upcoming ECE hardware, C/Python, and web builds.
+            More projects will be added here as I build during my B.Tech journey.
           </p>
         </div>
 
-        <div className="work-toolbar reveal">
-          <div className="filter-tabs" role="tablist" aria-label="Filter projects by category">
-            {CATEGORIES.map((category) => {
-              const isActive = category === selectedCategory;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`filter-tab${isActive ? ' is-active' : ''}`}
-                  onClick={() => setSelectedCategory(category)}
-                >
-                  [ {category} ]
-                </button>
-              );
-            })}
-          </div>
-          <span className="work-count tabular" aria-live="polite">
-            {filteredProjects.length} / {portfolio.projects.length} NODES
-          </span>
-        </div>
-
-        <div className="project-grid">
-          {filteredProjects.map((project) => (
-            <article key={`${selectedCategory}-${project.id}`} className="project-card">
+        <div className={`project-grid${isSingle ? ' is-single' : ''}`}>
+          {portfolio.projects.map((project) => (
+            <article
+              key={project.id}
+              className={`project-card reveal${isSingle ? ' is-featured' : ''}`}
+            >
               <button
                 type="button"
                 className="project-media-btn"
                 onClick={() => onSelectProject(project)}
-                aria-label={`Inspect ${project.title}`}
+                aria-label={`View details for ${project.title}`}
               >
                 <img
                   src={project.image}
                   alt={project.imageAlt}
-                  width={1200}
-                  height={900}
+                  width={960}
+                  height={720}
                   loading="lazy"
                   decoding="async"
                 />
@@ -77,13 +48,9 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
               <div className="project-body">
                 <div className="project-meta-line">
                   <span>
-                    {project.index} // {project.category} · {project.year}
+                    {project.category} · {project.year}
                   </span>
-                  <span
-                    className={`project-badge${project.isSample ? ' project-badge-sample' : ''}`}
-                  >
-                    {project.code}
-                  </span>
+                  <span className="project-badge">{project.badge}</span>
                 </div>
 
                 <h3 className="project-title">
@@ -95,11 +62,11 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                 <p className="project-summary">{project.summary}</p>
 
                 <div className="project-outcome">
-                  <span className="project-outcome-label">{project.outcomeHeadline}</span>
-                  <span>{project.outcomeDetail}</span>
+                  <span className="project-outcome-label">{project.highlightLabel}</span>
+                  <span>{project.highlightText}</span>
                 </div>
 
-                <ul className="project-tags" aria-label="Stack">
+                <ul className="project-tags" aria-label="Tools used">
                   {project.stack.map((tech) => (
                     <li key={tech}>{tech}</li>
                   ))}
@@ -111,7 +78,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                     className="btn btn-secondary"
                     onClick={() => onSelectProject(project)}
                   >
-                    [ INSPECT_NODE ]
+                    View Details
                     <ArrowUpRightIcon size={13} />
                   </button>
                 </div>

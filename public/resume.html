@@ -3,11 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-      ModernCV-inspired 1-page A4 resume for Vipul Kumar.
-      Search for "TODO" in this file to fill in scores, clubs, certificates, and future projects.
-      Click "Print / Save as PDF" in your browser (enable no headers/footers, scale 100%, A4).
-    -->
     <title>Vipul Kumar — Resume</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,7 +20,6 @@
         --name-first: #6b7280;
         --rule: #111827;
         --border: #d1d5db;
-        --link: #1f2937;
         --rail: 118px;
         --gap: 14px;
       }
@@ -43,7 +37,7 @@
         color: var(--ink);
         font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         font-size: 9.75pt;
-        line-height: 1.38;
+        line-height: 1.42;
         padding: 20px 14px 36px;
         -webkit-font-smoothing: antialiased;
       }
@@ -92,7 +86,7 @@
         align-items: center;
         gap: 6px;
         font: 700 12.5px 'Lato', sans-serif;
-        padding: 7px 14px;
+        padding: 8px 14px;
         border-radius: 6px;
         border: 1px solid var(--border);
         background: var(--paper);
@@ -119,7 +113,7 @@
         border-color: #1f2937;
       }
 
-      /* Crisp A4 paper sheet */
+      /* Clean A4 sheet */
       .sheet {
         width: 100%;
         max-width: 210mm;
@@ -128,34 +122,22 @@
         background: var(--paper);
         border: 1px solid #dcdfe4;
         box-shadow: 0 18px 50px -28px rgba(17, 24, 39, 0.35);
-        padding: 13mm 14mm 12mm;
+        padding: 12mm 13mm 11mm;
       }
 
-      /* Screen-only customization banner */
-      .draft-banner {
-        margin-bottom: 11px;
-        padding: 6px 10px;
-        border-left: 3px solid #6b7280;
-        background: #f3f4f6;
-        color: #374151;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 7.5pt;
-        letter-spacing: 0.02em;
-      }
-
-      /* Header — split ModernCV style */
+      /* Split header */
       .header {
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
         gap: 18px;
-        margin-bottom: 14px;
+        margin-bottom: 13px;
       }
 
       .name {
-        font-size: 27pt;
+        font-size: 28pt;
         font-weight: 400;
-        line-height: 1.02;
+        line-height: 1.04;
         letter-spacing: -0.02em;
         color: var(--ink);
       }
@@ -171,8 +153,8 @@
       }
 
       .subtitle {
-        margin-top: 4px;
-        font-size: 12.2pt;
+        margin-top: 5px;
+        font-size: 12pt;
         font-style: italic;
         font-weight: 400;
         color: #1f2937;
@@ -180,11 +162,12 @@
 
       .contact {
         display: grid;
-        gap: 2.5px;
+        gap: 3px;
         text-align: right;
-        font-size: 8.6pt;
+        font-size: 8.8pt;
         color: #374151;
         flex-shrink: 0;
+        font-style: normal;
       }
 
       .contact-row {
@@ -202,7 +185,7 @@
         flex-shrink: 0;
       }
 
-      /* ModernCV aligned two-column sections */
+      /* Aligned two-column sections */
       .section {
         margin-top: 12px;
       }
@@ -222,7 +205,7 @@
       }
 
       .section-heading h2 {
-        font-size: 12.4pt;
+        font-size: 12.2pt;
         font-weight: 400;
         letter-spacing: -0.005em;
         color: var(--ink);
@@ -243,14 +226,14 @@
 
       .rail {
         text-align: right;
-        font-size: 8.9pt;
+        font-size: 9pt;
         color: #1f2937;
         font-variant-numeric: tabular-nums;
       }
 
       .entry-title-line {
-        font-size: 9.55pt;
-        line-height: 1.32;
+        font-size: 9.8pt;
+        line-height: 1.35;
         color: var(--ink);
       }
 
@@ -270,28 +253,28 @@
 
       .mono-link {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 8pt;
+        font-size: 8.2pt;
         color: #374151;
       }
 
       .entry-meta {
-        font-size: 9pt;
+        font-size: 9.1pt;
         color: var(--ink-muted);
-        margin-top: 1px;
+        margin-top: 2px;
       }
 
       .entry-list {
         list-style: none;
-        margin-top: 2px;
+        margin-top: 3px;
         display: grid;
-        gap: 1.5px;
+        gap: 2.5px;
       }
 
       .entry-list li {
         position: relative;
         padding-left: 13px;
-        font-size: 9.15pt;
-        line-height: 1.34;
+        font-size: 9.35pt;
+        line-height: 1.38;
         color: #1f2937;
       }
 
@@ -307,47 +290,43 @@
         background: transparent;
       }
 
-      .skills-line {
-        font-size: 9.2pt;
-        line-height: 1.38;
-        color: #1f2937;
-      }
-
-      .placeholder-tag {
-        color: #6b7280;
-        font-style: italic;
-      }
-
+      .skills-line,
       .summary-text {
-        font-size: 9.2pt;
-        line-height: 1.38;
+        font-size: 9.4pt;
+        line-height: 1.42;
         color: #1f2937;
       }
 
-      /* Responsive view on narrow phones */
+      /* Mobile view */
       @media (max-width: 680px) {
         body {
-          padding: 12px 8px 24px;
+          padding: 12px 10px 24px;
         }
         .sheet {
           min-height: auto;
-          padding: 18px 16px;
+          padding: 20px 16px;
         }
         .header {
           flex-direction: column;
           align-items: flex-start;
-          gap: 10px;
+          gap: 12px;
+        }
+        .name {
+          font-size: 24pt;
         }
         .contact {
           text-align: left;
+          width: 100%;
         }
         .contact-row {
           justify-content: flex-start;
+          white-space: normal;
+          overflow-wrap: anywhere;
         }
         .section-heading,
         .entry {
           grid-template-columns: 1fr;
-          row-gap: 2px;
+          row-gap: 3px;
         }
         .section-bar {
           width: 44px;
@@ -358,11 +337,18 @@
           text-align: left;
           font-weight: 700;
           color: #4b5563;
-          font-size: 8.3pt;
+          font-size: 8.4pt;
         }
       }
 
-      /* Exact single-page A4 print layout */
+      .cert-id-line {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 7.4pt;
+        color: #4b5563;
+        overflow-wrap: anywhere;
+      }
+
+      /* Print layout */
       @page {
         size: A4 portrait;
         margin: 10mm 11mm;
@@ -372,10 +358,9 @@
         body {
           background: #ffffff;
           padding: 0;
-          font-size: 9.4pt;
+          font-size: 9.5pt;
         }
-        .toolbar,
-        .draft-banner {
+        .toolbar {
           display: none !important;
         }
         .sheet {
@@ -388,9 +373,7 @@
         a {
           text-decoration: none;
         }
-        .section {
-          break-inside: avoid;
-        }
+        .section,
         .entry {
           break-inside: avoid;
         }
@@ -401,7 +384,7 @@
     <div class="toolbar">
       <div class="toolbar-left">
         <a class="btn" href="/">← Back to portfolio</a>
-        <span class="toolbar-note">ModernCV A4 · 1-page print layout</span>
+        <span class="toolbar-note">One-page printable resume (A4)</span>
       </div>
       <button type="button" class="btn btn-primary" onclick="window.print()">
         Print / Save as PDF
@@ -409,23 +392,17 @@
     </div>
 
     <main class="sheet" aria-label="Resume of Vipul Kumar">
-      <div class="draft-banner">
-        DRAFT — Search "TODO" in public/resume.html to replace placeholder projects, scores, certificates, and clubs before exporting PDF.
-      </div>
-
       <!-- HEADER -->
       <header class="header">
         <div>
           <h1 class="name">
             <span class="name-first">Vipul</span> <span class="name-last">Kumar</span>
           </h1>
-          <p class="subtitle">B.Tech ECE Student &amp; Aspiring Engineer</p>
+          <p class="subtitle">B.Tech ECE Student (1st Year)</p>
         </div>
 
-        <address class="contact" style="font-style: normal;">
-          <span class="contact-row">
-            <span>Greater Noida, UP · From Dhanbad</span>
-          </span>
+        <address class="contact">
+          <span class="contact-row">Greater Noida, UP · From Dhanbad</span>
           <a class="contact-row" href="mailto:vipul2021a@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -456,19 +433,19 @@
         </address>
       </header>
 
-      <!-- SUMMARY -->
-      <section class="section" aria-labelledby="sec-summary">
+      <!-- PROFILE -->
+      <section class="section" aria-labelledby="sec-profile">
         <div class="section-heading">
           <div class="section-bar" aria-hidden="true"></div>
-          <h2 id="sec-summary">Profile</h2>
+          <h2 id="sec-profile">Profile</h2>
         </div>
         <div class="entry">
-          <div class="rail">Objective</div>
+          <div class="rail">About</div>
           <p class="summary-text">
             First-year B.Tech student in Electronics and Communication Engineering at GL Bajaj
-            Institute of Technology and Management. Building strong foundations in programming,
-            problem solving, core electronics, and clean web development through hands-on projects
-            and student engineering communities.
+            Institute of Technology and Management. Completed Class 12th (CBSE, 2025) from DAV
+            Public School, Koyla Nagar, Dhanbad and Class 10th (CBSE, 2023) from Guru Gobind
+            Singh Public School, Dhanbad.
           </p>
         </div>
       </section>
@@ -481,16 +458,13 @@
         </div>
 
         <div class="entry">
-          <div class="rail">2026–Present</div>
+          <div class="rail">Pursuing</div>
           <div>
             <p class="entry-title-line">
               <strong>B.Tech in Electronics &amp; Communication Engineering</strong>,
-              <em>GL Bajaj Institute of Technology and Management</em>, Greater Noida, 1st Year
+              <em>GL Bajaj Institute of Technology and Management</em>, Greater Noida
             </p>
-            <p class="entry-meta">
-              Focus Areas: Programming Fundamentals, Engineering Mathematics, Basic Electronics, Web Development.
-              <span class="placeholder-tag">(TODO: confirm expected graduation year, e.g., 2026–2030)</span>
-            </p>
+            <p class="entry-meta">1st Year undergraduate student.</p>
           </div>
         </div>
 
@@ -498,11 +472,8 @@
           <div class="rail">2025</div>
           <div>
             <p class="entry-title-line">
-              <strong>Class XII (Senior Secondary)</strong>,
+              <strong>Class XII (CBSE)</strong>,
               <em>DAV Public School, Koyla Nagar</em>, Dhanbad, Jharkhand
-            </p>
-            <p class="entry-meta">
-              <span class="placeholder-tag">TODO: Add stream (e.g., PCM / CS), board, and percentage.</span>
             </p>
           </div>
         </div>
@@ -511,11 +482,8 @@
           <div class="rail">2023</div>
           <div>
             <p class="entry-title-line">
-              <strong>Class X (Secondary)</strong>,
+              <strong>Class X (CBSE)</strong>,
               <em>Guru Gobind Singh Public School</em>, Dhanbad, Jharkhand
-            </p>
-            <p class="entry-meta">
-              <span class="placeholder-tag">TODO: Add board and percentage / grade.</span>
             </p>
           </div>
         </div>
@@ -525,11 +493,11 @@
       <section class="section" aria-labelledby="sec-projects">
         <div class="section-heading">
           <div class="section-bar" aria-hidden="true"></div>
-          <h2 id="sec-projects">Projects &amp; Builds</h2>
+          <h2 id="sec-projects">Projects</h2>
         </div>
 
         <div class="entry">
-          <div class="rail">Portfolio Site</div>
+          <div class="rail">2026</div>
           <div>
             <p class="entry-title-line">
               <strong>Personal Portfolio &amp; Resume</strong>
@@ -538,132 +506,143 @@
             </p>
             <ul class="entry-list">
               <li>
-                Built a responsive portfolio using React, TypeScript, and Vite with modular CSS
-                design tokens, discipline filters, and a keyboard-accessible case-study modal.
+                Built a responsive website using React, TypeScript, and Vite with two browsing
+                views (Overview and Interactive Map) and quick keyboard search (Ctrl+K).
               </li>
               <li>
-                Automated production builds and deployment to GitHub Pages via GitHub Actions CI/CD
-                on every push to <code>main</code>, including a print-ready A4 resume sheet.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="rail">Project 2</div>
-          <div>
-            <p class="entry-title-line">
-              <strong>TODO: Your Software / Web Project Title</strong>
-              <span class="entry-sep">|</span>
-              <a class="mono-link" href="https://github.com/ezVipul" target="_blank" rel="noopener noreferrer">github.com/ezVipul</a>
-            </p>
-            <ul class="entry-list">
-              <li>
-                <span class="placeholder-tag">TODO: Describe the problem it solves and what tools/languages you used (e.g., C, Python, JS, React).</span>
-              </li>
-              <li>
-                <span class="placeholder-tag">TODO: Add one concrete result (e.g., users, latency, features shipped, or lessons learned).</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="rail">Project 3</div>
-          <div>
-            <p class="entry-title-line">
-              <strong>TODO: Your ECE / Hardware / Mini-Project</strong>
-              <span class="entry-sep">|</span>
-              <em>Lab / Hackathon Build</em>
-            </p>
-            <ul class="entry-list">
-              <li>
-                <span class="placeholder-tag">TODO: Summarize the circuit, microcontroller (e.g., Arduino / ESP32), or simulation you built.</span>
-              </li>
-              <li>
-                <span class="placeholder-tag">TODO: Note how you tested, debugged, or demoed it with your team.</span>
+                Set up automatic builds and publishing to GitHub Pages with GitHub Actions on
+                every push, including this one-page printable A4 resume.
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- EXPERIENCE & CAMPUS ROLES -->
-      <section class="section" aria-labelledby="sec-experience">
+      <!-- HACKATHONS -->
+      <section class="section" aria-labelledby="sec-hackathons">
         <div class="section-heading">
           <div class="section-bar" aria-hidden="true"></div>
-          <h2 id="sec-experience">Experience &amp; Roles</h2>
+          <h2 id="sec-hackathons">Hackathons</h2>
         </div>
 
         <div class="entry">
-          <div class="rail">2026–Present</div>
+          <div class="rail">Participant</div>
           <div>
             <p class="entry-title-line">
-              <strong>TODO: College Club / Volunteer / Internship Role</strong>,
-              <em>GL Bajaj Institute of Technology and Management</em>
+              <strong>Bharat Udyam HackVerse 36</strong>
+              <span class="entry-sep">|</span>
+              <em>GL Bajaj Institute of Technology and Management</em> (Unstop)
             </p>
-            <ul class="entry-list">
-              <li>
-                <span class="placeholder-tag">TODO: Add coding/ECE society participation, event coordination, or open-source contributions (e.g., Ping-Pong repo on GitHub).</span>
-              </li>
-              <li>
-                <span class="placeholder-tag">TODO: Replace or remove this block if you prefer keeping focus on Education &amp; Projects for now.</span>
-              </li>
-            </ul>
+            <p class="entry-meta">Participated as Team Innovexa.</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Participant</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>WIE HackEarth 2.0</strong>
+              <span class="entry-sep">|</span>
+              <em>Galgotias University, Greater Noida</em> (Unstop)
+            </p>
+            <p class="entry-meta">Participated as Team Code caffeine.</p>
           </div>
         </div>
       </section>
 
-      <!-- TECHNICAL SKILLS -->
+      <!-- CERTIFICATES -->
+      <section class="section" aria-labelledby="sec-certificates">
+        <div class="section-heading">
+          <div class="section-bar" aria-hidden="true"></div>
+          <h2 id="sec-certificates">Certificates</h2>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Oct 2026</div>
+          <p class="entry-title-line">
+            <strong>AI Tools and ChatGPT Workshop</strong>, <em>be10X</em>
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Jul 2026</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Gen AI with Microsoft 365 and Co-pilot</strong>,
+              <em>Physics Wallah | Microsoft</em>
+            </p>
+            <p class="cert-id-line">ID: 7cd9ba8d-bda1-4bf3-b289-86e9e52b37a2</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Jul 2026</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Generative AI for All</strong>,
+              <em>Physics Wallah | Microsoft</em>
+            </p>
+            <p class="cert-id-line">ID: 40a3e93e-d7d2-40a2-902a-594765506369</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Jun 2026</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Generative AI for Developers</strong>,
+              <em>Physics Wallah</em>
+            </p>
+            <p class="cert-id-line">ID: ff084479-1ecb-4f03-89d4-13b15b2acdca</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Course</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Python: Beginner Projects Course</strong>,
+              <em>Gyaan-E (powered by Physics Wallah)</em>
+            </p>
+            <p class="cert-id-line">ID: GYN0000007370</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Course</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Prompt Engineering: Beginner&apos;s Course</strong>,
+              <em>Gyaan-E (powered by Physics Wallah)</em>
+            </p>
+            <p class="cert-id-line">ID: GYN0000006053</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Workshop</div>
+          <p class="entry-title-line">
+            <strong>Generative AI Mastermind</strong>,
+            <em>Outskill (GrowthSchool)</em>
+          </p>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
       <section class="section" aria-labelledby="sec-skills">
         <div class="section-heading">
           <div class="section-bar" aria-hidden="true"></div>
-          <h2 id="sec-skills">Technical Skills</h2>
+          <h2 id="sec-skills">Tools Used</h2>
         </div>
 
         <div class="entry">
-          <div class="rail">Languages</div>
-          <p class="skills-line">
-            C / C++, Python, Java, JavaScript, TypeScript.
-            <span class="placeholder-tag">(TODO: keep only those you practice)</span>
-          </p>
+          <div class="rail">Web</div>
+          <p class="skills-line">React, TypeScript, Vite, HTML, CSS.</p>
         </div>
 
         <div class="entry">
-          <div class="rail">Web &amp; Tooling</div>
-          <p class="skills-line">
-            HTML5, CSS3, React, Vite, Git, GitHub, GitHub Actions, VS Code, Figma.
-          </p>
-        </div>
-
-        <div class="entry">
-          <div class="rail">ECE &amp; Core</div>
-          <p class="skills-line">
-            Basic Electronics, Digital Logic Fundamentals, Problem Solving &amp; DSA (In Progress).
-            <span class="placeholder-tag">(TODO: add lab tools / hardware as you learn)</span>
-          </p>
-        </div>
-      </section>
-
-      <!-- HONORS & CERTIFICATIONS -->
-      <section class="section" aria-labelledby="sec-honors">
-        <div class="section-heading">
-          <div class="section-bar" aria-hidden="true"></div>
-          <h2 id="sec-honors">Honors &amp; Certifications</h2>
-        </div>
-
-        <div class="entry">
-          <div class="rail">Awards</div>
-          <p class="skills-line">
-            <span class="placeholder-tag">TODO: Add school/college hackathons, Olympiads, coding contest ranks, or academic merit awards.</span>
-          </p>
-        </div>
-
-        <div class="entry">
-          <div class="rail">Certs</div>
-          <p class="skills-line">
-            <span class="placeholder-tag">TODO: Add verified certificates (e.g., CS50, NPTEL, freeCodeCamp, Coursera, workshops).</span>
-          </p>
+          <div class="rail">Hosting</div>
+          <p class="skills-line">Git, GitHub, GitHub Pages, GitHub Actions.</p>
         </div>
       </section>
     </main>

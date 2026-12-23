@@ -7,9 +7,9 @@ export function AboutSection() {
     <section id="about" className="section" aria-labelledby="about-heading">
       <div className="container">
         <div className="section-header reveal">
-          <span className="eyebrow">02 / System Overview</span>
+          <span className="eyebrow">About</span>
           <h2 id="about-heading" className="section-title">
-            Foundations in <em>code, circuits</em> &amp; web craft.
+            A quick <em>introduction</em>.
           </h2>
         </div>
 
@@ -31,17 +31,14 @@ export function AboutSection() {
             </dl>
           </div>
 
-          <div className="capabilities-list reveal reveal-delay-1" aria-label="Capabilities by module">
-            {about.capabilities.map((group) => (
-              <div key={group.code} className="capability-group">
+          <div className="capabilities-list reveal reveal-delay-1" aria-label="Tools and focus">
+            {about.skills.map((group) => (
+              <div key={group.title} className="capability-group">
                 <div className="capability-head">
                   <div>
                     <h3 className="capability-title">{group.title}</h3>
                     <p className="capability-note">{group.note}</p>
                   </div>
-                  <span className="font-mono-meta" style={{ color: 'var(--accent)' }}>
-                    {group.code}
-                  </span>
                 </div>
                 <ul className="capability-items">
                   {group.items.map((item) => (
