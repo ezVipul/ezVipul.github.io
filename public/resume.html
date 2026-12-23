@@ -3,205 +3,668 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Fill in your branch, scores, email, links, and projects — or replace with your exported PDF resume -->
+    <!--
+      ModernCV-inspired 1-page A4 resume for Vipul Kumar.
+      Search for "TODO" in this file to fill in scores, clubs, certificates, and future projects.
+      Click "Print / Save as PDF" in your browser (enable no headers/footers, scale 100%, A4).
+    -->
     <title>Vipul Kumar — Resume</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #faf7f2;
-        --paper: #fffdf9;
-        --ink: #1e1a17;
-        --muted: #5c534c;
-        --accent: #a3412b;
-        --border: #e3dbd0;
+        --backdrop: #eaecf0;
+        --paper: #ffffff;
+        --ink: #111827;
+        --ink-muted: #4b5563;
+        --name-first: #6b7280;
+        --rule: #111827;
+        --border: #d1d5db;
+        --link: #1f2937;
+        --rail: 118px;
+        --gap: 14px;
       }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
       body {
-        background: var(--bg);
+        background: var(--backdrop);
         color: var(--ink);
-        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-        line-height: 1.55;
-        padding: 2rem 1.25rem;
+        font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 9.75pt;
+        line-height: 1.38;
+        padding: 20px 14px 36px;
+        -webkit-font-smoothing: antialiased;
       }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Screen-only toolbar */
       .toolbar {
-        max-width: 780px;
-        margin: 0 auto 1.25rem;
+        max-width: 210mm;
+        margin: 0 auto 12px;
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 1rem;
+        justify-content: space-between;
+        gap: 12px;
         flex-wrap: wrap;
-        font-size: 0.85rem;
-        color: var(--muted);
+        font-size: 13px;
+        color: var(--ink-muted);
       }
+
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar-note {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: #4b5563;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 5px 9px;
+      }
+
       .btn {
-        font: 500 0.85rem 'Plus Jakarta Sans', sans-serif;
-        padding: 0.55rem 1rem;
-        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font: 700 12.5px 'Lato', sans-serif;
+        padding: 7px 14px;
+        border-radius: 6px;
         border: 1px solid var(--border);
         background: var(--paper);
         color: var(--ink);
         cursor: pointer;
         text-decoration: none;
+        transition: background-color 150ms ease, border-color 150ms ease;
       }
+
+      .btn:hover {
+        background: #f9fafb;
+        border-color: #9ca3af;
+        text-decoration: none;
+      }
+
       .btn-primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fffdf9;
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #ffffff;
       }
-      main {
-        max-width: 780px;
+
+      .btn-primary:hover {
+        background: #1f2937;
+        border-color: #1f2937;
+      }
+
+      /* Crisp A4 paper sheet */
+      .sheet {
+        width: 100%;
+        max-width: 210mm;
+        min-height: 297mm;
         margin: 0 auto;
         background: var(--paper);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: clamp(1.75rem, 5vw, 3.25rem);
+        border: 1px solid #dcdfe4;
+        box-shadow: 0 18px 50px -28px rgba(17, 24, 39, 0.35);
+        padding: 13mm 14mm 12mm;
       }
-      .notice {
+
+      /* Screen-only customization banner */
+      .draft-banner {
+        margin-bottom: 11px;
+        padding: 6px 10px;
+        border-left: 3px solid #6b7280;
+        background: #f3f4f6;
+        color: #374151;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--accent);
-        margin-bottom: 1.5rem;
+        font-size: 7.5pt;
+        letter-spacing: 0.02em;
       }
-      h1 {
-        font-family: 'Fraunces', Georgia, serif;
-        font-weight: 500;
-        font-size: clamp(2rem, 4vw, 2.75rem);
-        letter-spacing: -0.025em;
-        line-height: 1.08;
-      }
-      .subtitle {
-        color: var(--muted);
-        margin-top: 0.35rem;
-        font-size: 1rem;
-      }
-      .meta {
-        margin-top: 0.85rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem 1.25rem;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        color: var(--muted);
-        padding-bottom: 1.5rem;
-        border-bottom: 1px solid var(--border);
-      }
-      section { margin-top: 1.75rem; }
-      h2 {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--accent);
-        margin-bottom: 0.85rem;
-      }
-      .item { margin-bottom: 1.15rem; }
-      .item-head {
+
+      /* Header — split ModernCV style */
+      .header {
         display: flex;
         justify-content: space-between;
-        gap: 1rem;
-        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 18px;
+        margin-bottom: 14px;
+      }
+
+      .name {
+        font-size: 27pt;
+        font-weight: 400;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .name-first {
+        font-weight: 300;
+        color: var(--name-first);
+      }
+
+      .name-last {
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      .subtitle {
+        margin-top: 4px;
+        font-size: 12.2pt;
+        font-style: italic;
+        font-weight: 400;
+        color: #1f2937;
+      }
+
+      .contact {
+        display: grid;
+        gap: 2.5px;
+        text-align: right;
+        font-size: 8.6pt;
+        color: #374151;
+        flex-shrink: 0;
+      }
+
+      .contact-row {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+        white-space: nowrap;
+      }
+
+      .contact-row svg {
+        width: 11px;
+        height: 11px;
+        color: #4b5563;
+        flex-shrink: 0;
+      }
+
+      /* ModernCV aligned two-column sections */
+      .section {
+        margin-top: 12px;
+      }
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: var(--rail) minmax(0, 1fr);
+        column-gap: var(--gap);
+        align-items: center;
+        margin-bottom: 6px;
+      }
+
+      .section-bar {
+        height: 4px;
+        width: 100%;
+        background: var(--rule);
+      }
+
+      .section-heading h2 {
+        font-size: 12.4pt;
+        font-weight: 400;
+        letter-spacing: -0.005em;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+
+      .entry {
+        display: grid;
+        grid-template-columns: var(--rail) minmax(0, 1fr);
+        column-gap: var(--gap);
         align-items: baseline;
+        margin-bottom: 6px;
       }
-      .item-title { font-weight: 600; font-size: 0.98rem; }
-      .item-date {
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .rail {
+        text-align: right;
+        font-size: 8.9pt;
+        color: #1f2937;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .entry-title-line {
+        font-size: 9.55pt;
+        line-height: 1.32;
+        color: var(--ink);
+      }
+
+      .entry-title-line strong {
+        font-weight: 700;
+      }
+
+      .entry-title-line em {
+        font-style: italic;
+        font-weight: 400;
+      }
+
+      .entry-sep {
+        color: #6b7280;
+        margin: 0 4px;
+      }
+
+      .mono-link {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        color: var(--muted);
+        font-size: 8pt;
+        color: #374151;
       }
-      .item-org { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.3rem; }
-      ul { padding-left: 1.15rem; font-size: 0.92rem; color: var(--muted); }
-      li { margin-bottom: 0.25rem; }
-      p { font-size: 0.92rem; color: var(--muted); }
+
+      .entry-meta {
+        font-size: 9pt;
+        color: var(--ink-muted);
+        margin-top: 1px;
+      }
+
+      .entry-list {
+        list-style: none;
+        margin-top: 2px;
+        display: grid;
+        gap: 1.5px;
+      }
+
+      .entry-list li {
+        position: relative;
+        padding-left: 13px;
+        font-size: 9.15pt;
+        line-height: 1.34;
+        color: #1f2937;
+      }
+
+      .entry-list li::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 0.48em;
+        width: 4.5px;
+        height: 4.5px;
+        border: 1px solid #1f2937;
+        border-radius: 50%;
+        background: transparent;
+      }
+
+      .skills-line {
+        font-size: 9.2pt;
+        line-height: 1.38;
+        color: #1f2937;
+      }
+
+      .placeholder-tag {
+        color: #6b7280;
+        font-style: italic;
+      }
+
+      .summary-text {
+        font-size: 9.2pt;
+        line-height: 1.38;
+        color: #1f2937;
+      }
+
+      /* Responsive view on narrow phones */
+      @media (max-width: 680px) {
+        body {
+          padding: 12px 8px 24px;
+        }
+        .sheet {
+          min-height: auto;
+          padding: 18px 16px;
+        }
+        .header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .contact {
+          text-align: left;
+        }
+        .contact-row {
+          justify-content: flex-start;
+        }
+        .section-heading,
+        .entry {
+          grid-template-columns: 1fr;
+          row-gap: 2px;
+        }
+        .section-bar {
+          width: 44px;
+          height: 3.5px;
+          margin-bottom: 3px;
+        }
+        .rail {
+          text-align: left;
+          font-weight: 700;
+          color: #4b5563;
+          font-size: 8.3pt;
+        }
+      }
+
+      /* Exact single-page A4 print layout */
+      @page {
+        size: A4 portrait;
+        margin: 10mm 11mm;
+      }
+
       @media print {
-        body { background: #fff; padding: 0; }
-        .toolbar, .notice { display: none; }
-        main { border: none; border-radius: 0; padding: 0; max-width: none; }
+        body {
+          background: #ffffff;
+          padding: 0;
+          font-size: 9.4pt;
+        }
+        .toolbar,
+        .draft-banner {
+          display: none !important;
+        }
+        .sheet {
+          max-width: none;
+          min-height: auto;
+          border: 0;
+          box-shadow: none;
+          padding: 0;
+        }
+        a {
+          text-decoration: none;
+        }
+        .section {
+          break-inside: avoid;
+        }
+        .entry {
+          break-inside: avoid;
+        }
       }
     </style>
   </head>
   <body>
     <div class="toolbar">
-      <a class="btn" href="/">← Back to portfolio</a>
-      <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+      <div class="toolbar-left">
+        <a class="btn" href="/">← Back to portfolio</a>
+        <span class="toolbar-note">ModernCV A4 · 1-page print layout</span>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        Print / Save as PDF
+      </button>
     </div>
-    <main>
-      <div class="notice">TODO: Fill in your scores, batch years, and real projects before sharing</div>
-      <h1>Vipul Kumar</h1>
-      <p class="subtitle">B.Tech ECE (1st Year) Student · GL Bajaj Institute of Technology and Management</p>
-      <div class="meta">
-        <span>From Dhanbad, Jharkhand · Greater Noida, UP</span>
-        <a href="mailto:vipul2021a@gmail.com" style="color: inherit; text-decoration: underline;">vipul2021a@gmail.com</a>
-        <a href="https://github.com/ezVipul" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">github.com/ezVipul</a>
-        <a href="https://www.linkedin.com/in/vipul-kumar-8166862b0" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">in/vipul-kumar-8166862b0</a>
+
+    <main class="sheet" aria-label="Resume of Vipul Kumar">
+      <div class="draft-banner">
+        DRAFT — Search "TODO" in public/resume.html to replace placeholder projects, scores, certificates, and clubs before exporting PDF.
       </div>
 
-      <section>
-        <h2>Education</h2>
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title">B.Tech in Electronics &amp; Communication Engineering — 1st Year</span>
-            <span class="item-date">2026 — Present</span>
-          </div>
-          <p class="item-org">GL Bajaj Institute of Technology and Management, Greater Noida</p>
-          <p>TODO: Confirm expected graduation year and add current semester coursework or clubs.</p>
+      <!-- HEADER -->
+      <header class="header">
+        <div>
+          <h1 class="name">
+            <span class="name-first">Vipul</span> <span class="name-last">Kumar</span>
+          </h1>
+          <p class="subtitle">B.Tech ECE Student &amp; Aspiring Engineer</p>
         </div>
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title">Class XII (Senior Secondary)</span>
-            <span class="item-date">2025</span>
-          </div>
-          <p class="item-org">DAV Public School, Koyla Nagar, Dhanbad</p>
-          <p>TODO: Add stream (e.g., PCM / Computer Science), board, and percentage.</p>
+
+        <address class="contact" style="font-style: normal;">
+          <span class="contact-row">
+            <span>Greater Noida, UP · From Dhanbad</span>
+          </span>
+          <a class="contact-row" href="mailto:vipul2021a@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>vipul2021a@gmail.com</span>
+          </a>
+          <a class="contact-row" href="https://github.com/ezVipul" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+            </svg>
+            <span>github.com/ezVipul</span>
+          </a>
+          <a class="contact-row" href="https://www.linkedin.com/in/vipul-kumar-8166862b0" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M8 11v5M8 8v.01M12 16v-5m0 2c0-1.5 1-2.2 2.2-2.2S16 11.6 16 13v3" />
+            </svg>
+            <span>in/vipul-kumar-8166862b0</span>
+          </a>
+          <a class="contact-row" href="https://ezvipul.github.io/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+            <span>ezvipul.github.io</span>
+          </a>
+        </address>
+      </header>
+
+      <!-- SUMMARY -->
+      <section class="section" aria-labelledby="sec-summary">
+        <div class="section-heading">
+          <div class="section-bar" aria-hidden="true"></div>
+          <h2 id="sec-summary">Profile</h2>
         </div>
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title">Class X (Secondary)</span>
-            <span class="item-date">2023</span>
-          </div>
-          <p class="item-org">Guru Gobind Singh Public School, Dhanbad</p>
-          <p>TODO: Add board and percentage/grade.</p>
+        <div class="entry">
+          <div class="rail">Objective</div>
+          <p class="summary-text">
+            First-year B.Tech student in Electronics and Communication Engineering at GL Bajaj
+            Institute of Technology and Management. Building strong foundations in programming,
+            problem solving, core electronics, and clean web development through hands-on projects
+            and student engineering communities.
+          </p>
         </div>
       </section>
 
-      <section>
-        <h2>Projects (TODO: Replace with your own builds)</h2>
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title">Project 1 Title — Short Summary</span>
-            <span class="item-date">2026</span>
-          </div>
-          <p>Tech stack · What problem it solves, what you built, and a link to GitHub / live demo.</p>
+      <!-- EDUCATION -->
+      <section class="section" aria-labelledby="sec-education">
+        <div class="section-heading">
+          <div class="section-bar" aria-hidden="true"></div>
+          <h2 id="sec-education">Education</h2>
         </div>
-        <div class="item">
-          <div class="item-head">
-            <span class="item-title">Project 2 Title — Short Summary</span>
-            <span class="item-date">2026</span>
+
+        <div class="entry">
+          <div class="rail">2026–Present</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>B.Tech in Electronics &amp; Communication Engineering</strong>,
+              <em>GL Bajaj Institute of Technology and Management</em>, Greater Noida, 1st Year
+            </p>
+            <p class="entry-meta">
+              Focus Areas: Programming Fundamentals, Engineering Mathematics, Basic Electronics, Web Development.
+              <span class="placeholder-tag">(TODO: confirm expected graduation year, e.g., 2026–2030)</span>
+            </p>
           </div>
-          <p>Tech stack · What problem it solves, what you built, and a link to GitHub / live demo.</p>
+        </div>
+
+        <div class="entry">
+          <div class="rail">2025</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Class XII (Senior Secondary)</strong>,
+              <em>DAV Public School, Koyla Nagar</em>, Dhanbad, Jharkhand
+            </p>
+            <p class="entry-meta">
+              <span class="placeholder-tag">TODO: Add stream (e.g., PCM / CS), board, and percentage.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">2023</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Class X (Secondary)</strong>,
+              <em>Guru Gobind Singh Public School</em>, Dhanbad, Jharkhand
+            </p>
+            <p class="entry-meta">
+              <span class="placeholder-tag">TODO: Add board and percentage / grade.</span>
+            </p>
+          </div>
         </div>
       </section>
 
-      <section>
-        <h2>Technical Skills (TODO: Edit to match what you know)</h2>
-        <p><strong>Languages:</strong> C / C++, Python, Java, JavaScript</p>
-        <p><strong>Web &amp; UI:</strong> HTML5, CSS3, React, TypeScript, Responsive Design</p>
-        <p><strong>Tools:</strong> Git, GitHub, VS Code, Linux Basics, Figma</p>
+      <!-- PROJECTS -->
+      <section class="section" aria-labelledby="sec-projects">
+        <div class="section-heading">
+          <div class="section-bar" aria-hidden="true"></div>
+          <h2 id="sec-projects">Projects &amp; Builds</h2>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Portfolio Site</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>Personal Portfolio &amp; Resume</strong>
+              <span class="entry-sep">|</span>
+              <a class="mono-link" href="https://ezvipul.github.io/" target="_blank" rel="noopener noreferrer">ezvipul.github.io</a>
+            </p>
+            <ul class="entry-list">
+              <li>
+                Built a responsive portfolio using React, TypeScript, and Vite with modular CSS
+                design tokens, discipline filters, and a keyboard-accessible case-study modal.
+              </li>
+              <li>
+                Automated production builds and deployment to GitHub Pages via GitHub Actions CI/CD
+                on every push to <code>main</code>, including a print-ready A4 resume sheet.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Project 2</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>TODO: Your Software / Web Project Title</strong>
+              <span class="entry-sep">|</span>
+              <a class="mono-link" href="https://github.com/ezVipul" target="_blank" rel="noopener noreferrer">github.com/ezVipul</a>
+            </p>
+            <ul class="entry-list">
+              <li>
+                <span class="placeholder-tag">TODO: Describe the problem it solves and what tools/languages you used (e.g., C, Python, JS, React).</span>
+              </li>
+              <li>
+                <span class="placeholder-tag">TODO: Add one concrete result (e.g., users, latency, features shipped, or lessons learned).</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Project 3</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>TODO: Your ECE / Hardware / Mini-Project</strong>
+              <span class="entry-sep">|</span>
+              <em>Lab / Hackathon Build</em>
+            </p>
+            <ul class="entry-list">
+              <li>
+                <span class="placeholder-tag">TODO: Summarize the circuit, microcontroller (e.g., Arduino / ESP32), or simulation you built.</span>
+              </li>
+              <li>
+                <span class="placeholder-tag">TODO: Note how you tested, debugged, or demoed it with your team.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section>
-        <h2>Activities &amp; Milestones (TODO)</h2>
-        <ul>
-          <li>Add college coding clubs, hackathons, or tech events at GL Bajaj.</li>
-          <li>Add online certificates (e.g., CS50, NPTEL, freeCodeCamp) or coding platform profiles.</li>
-        </ul>
+      <!-- EXPERIENCE & CAMPUS ROLES -->
+      <section class="section" aria-labelledby="sec-experience">
+        <div class="section-heading">
+          <div class="section-bar" aria-hidden="true"></div>
+          <h2 id="sec-experience">Experience &amp; Roles</h2>
+        </div>
+
+        <div class="entry">
+          <div class="rail">2026–Present</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>TODO: College Club / Volunteer / Internship Role</strong>,
+              <em>GL Bajaj Institute of Technology and Management</em>
+            </p>
+            <ul class="entry-list">
+              <li>
+                <span class="placeholder-tag">TODO: Add coding/ECE society participation, event coordination, or open-source contributions (e.g., Ping-Pong repo on GitHub).</span>
+              </li>
+              <li>
+                <span class="placeholder-tag">TODO: Replace or remove this block if you prefer keeping focus on Education &amp; Projects for now.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL SKILLS -->
+      <section class="section" aria-labelledby="sec-skills">
+        <div class="section-heading">
+          <div class="section-bar" aria-hidden="true"></div>
+          <h2 id="sec-skills">Technical Skills</h2>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Languages</div>
+          <p class="skills-line">
+            C / C++, Python, Java, JavaScript, TypeScript.
+            <span class="placeholder-tag">(TODO: keep only those you practice)</span>
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Web &amp; Tooling</div>
+          <p class="skills-line">
+            HTML5, CSS3, React, Vite, Git, GitHub, GitHub Actions, VS Code, Figma.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="rail">ECE &amp; Core</div>
+          <p class="skills-line">
+            Basic Electronics, Digital Logic Fundamentals, Problem Solving &amp; DSA (In Progress).
+            <span class="placeholder-tag">(TODO: add lab tools / hardware as you learn)</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- HONORS & CERTIFICATIONS -->
+      <section class="section" aria-labelledby="sec-honors">
+        <div class="section-heading">
+          <div class="section-bar" aria-hidden="true"></div>
+          <h2 id="sec-honors">Honors &amp; Certifications</h2>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Awards</div>
+          <p class="skills-line">
+            <span class="placeholder-tag">TODO: Add school/college hackathons, Olympiads, coding contest ranks, or academic merit awards.</span>
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Certs</div>
+          <p class="skills-line">
+            <span class="placeholder-tag">TODO: Add verified certificates (e.g., CS50, NPTEL, freeCodeCamp, Coursera, workshops).</span>
+          </p>
+        </div>
       </section>
     </main>
   </body>
