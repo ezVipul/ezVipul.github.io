@@ -1,34 +1,34 @@
-/* Design tokens — Warm Cream, Deep Burgundy & Espresso Palette
+/* Design tokens — Warm Cream, Royal Navy & Charcoal Palette
  * High-contrast light editorial palette with WCAG AA/AAA readability.
  */
 
 :root {
   /* Core Cream & Surfaces */
-  --bg: #fbf7f2;
-  --surface: #f2ece5;
-  --surface-elevated: #fffdfa;
-  --surface-glass: rgba(251, 247, 242, 0.92);
+  --bg: #faf7f2;
+  --surface: #f0ece4;
+  --surface-elevated: #fffefc;
+  --surface-glass: rgba(250, 247, 242, 0.92);
 
-  /* Espresso Ink Hierarchy */
-  --ink: #1e1918;           /* 16.31:1 on --bg (AAA) */
-  --ink-muted: #524947;     /* 8.19:1 on --bg (AAA) */
-  --ink-subtle: #635855;    /* 6.44:1 on --bg, 5.86:1 on --surface (AA) */
+  /* Charcoal Ink Hierarchy */
+  --ink: #171a21;
+  --ink-muted: #464c59;
+  --ink-subtle: #585f6e;
 
-  /* Deep Burgundy / Wine Accent */
-  --accent: #6e2334;        /* 10.08:1 on --bg, 9.17:1 on --surface (AAA) */
-  --accent-strong: #541826; /* 12.82:1 on --bg (AAA) */
-  --accent-dim: #8c3649;
-  --accent-soft: rgba(110, 35, 52, 0.08);
-  --accent-border: rgba(110, 35, 52, 0.34);
-  --accent-glow: 0 8px 24px -14px rgba(110, 35, 52, 0.28);
+  /* Royal Navy Accent */
+  --accent: #1b365d;
+  --accent-strong: #122542;
+  --accent-dim: #2b4f82;
+  --accent-soft: rgba(27, 54, 93, 0.08);
+  --accent-border: rgba(27, 54, 93, 0.34);
+  --accent-glow: 0 8px 24px -14px rgba(27, 54, 93, 0.28);
 
   /* Warm Borders & Hairlines */
-  --border: rgba(30, 25, 24, 0.13);
-  --border-strong: rgba(30, 25, 24, 0.26);
+  --border: rgba(23, 26, 33, 0.13);
+  --border-strong: rgba(23, 26, 33, 0.26);
 
   /* Status */
-  --status-ok: #245a41;     /* 7.53:1 on --bg (AAA) */
-  --status-ok-soft: rgba(36, 90, 65, 0.1);
+  --status-ok: #1e5b43;
+  --status-ok-soft: rgba(30, 91, 67, 0.1);
   --status-warn: #7d4d12;
   --status-warn-soft: rgba(125, 77, 18, 0.1);
 
