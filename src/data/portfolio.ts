@@ -124,8 +124,49 @@ export const portfolio = {
 
   projects: [
     {
-      id: 'portfolio-site',
+      id: 'esp32-spotify-keychain',
       index: '01',
+      badge: 'Mini Project',
+      title: 'ESP32 Spotify Music Display Keychain',
+      category: 'ECE / Hardware',
+      year: 'Dec 2026',
+      role: 'Team Member (Group of 10 · Roll G2P 66)',
+      status: 'Working Prototype',
+      summary:
+        'A compact ESP32-based keychain mini-project that receives Spotify playback metadata and displays the currently playing track information on a small SPI TFT screen.',
+      highlightLabel: 'Academic guide',
+      highlightText:
+        'Department of ECE, GL Bajaj Institute of Technology & Management — submitted to Dr. Harendra Singh (December 2026–27).',
+      stack: ['ESP32', 'TFT Display', 'SPI', 'Wireless', 'Spotify Metadata'],
+      image: '/images/project-esp32.jpg',
+      imageAlt: 'ESP32 microcontroller wired to a compact TFT music display module on a warm cream desk',
+      details: {
+        overview:
+          'First-year Department of Electronics & Communication Engineering mini-project at GL Bajaj Institute of Technology & Management exploring embedded systems, wireless communication, and compact display interfacing.',
+        goal:
+          'Give listeners a glanceable secondary screen to see the currently playing song title and artist without unlocking or checking a smartphone.',
+        built: [
+          'Interfaced a compact TFT LCD display module with an ESP32 development board over SPI (clock, MOSI, CS, DC, reset, and backlight lines).',
+          'Implemented the core software flow: initialize ESP32 and TFT display, start wireless communication, validate incoming track metadata, format the track title and artist, and refresh on track changes.',
+          'Tested the working prototype displaying live song playback details and album information, with fallback status messaging when playback data is unavailable.',
+        ],
+        howItWorks:
+          'Smartphone / Spotify playback → wireless or software metadata interface → ESP32 microcontroller parses track details → SPI display interface → TFT display refresh.',
+        highlights: [
+          { value: 'ESP32', label: 'Main microcontroller & wireless unit' },
+          { value: 'SPI TFT', label: 'Compact colour display interface' },
+          { value: 'Team of 10', label: 'ECE mini-project (Roll No. G2P 66)' },
+        ],
+        outcome:
+          'Demonstrated a working prototype showing real-time music playback details on the TFT screen. Future extensions noted in the report include improved power management, battery-level indication, playback controls, and compact keychain packaging.',
+      },
+      links: [
+        { label: 'View Resume Entry', href: '/resume.html' },
+      ],
+    },
+    {
+      id: 'portfolio-site',
+      index: '02',
       badge: 'Live',
       title: 'Personal Portfolio & Resume',
       category: 'Web',
@@ -258,6 +299,11 @@ export const portfolio = {
     ],
     skills: [
       {
+        title: 'Embedded & Mini-Project',
+        note: 'From my GL Bajaj ECE mini-project',
+        items: ['ESP32', 'TFT Display', 'SPI', 'Embedded Systems'],
+      },
+      {
         title: 'Used in This Site',
         note: 'Frontend stack powering ezvipul.github.io',
         items: ['React', 'TypeScript', 'Vite', 'HTML', 'CSS'],
@@ -266,11 +312,6 @@ export const portfolio = {
         title: 'Version Control & Hosting',
         note: 'Publishing & automated builds',
         items: ['Git', 'GitHub', 'GitHub Pages', 'GitHub Actions'],
-      },
-      {
-        title: 'Current Studies',
-        note: 'Academic focus',
-        items: ['B.Tech ECE · 1st Year'],
       },
     ] as SkillGroup[],
   },
@@ -344,8 +385,26 @@ export const portfolio = {
         'College location: Greater Noida, UP',
         'Email: vipul2021a@gmail.com',
       ],
-      connectedTo: ['gl-bajaj', 'portfolio', 'certificates', 'web-skills', 'hosting', 'github', 'linkedin', 'resume'],
+      connectedTo: ['gl-bajaj', 'esp32-keychain', 'portfolio', 'certificates', 'web-skills', 'hosting', 'github', 'linkedin', 'resume'],
       action: { label: 'Open Overview', type: 'view', target: 'standard' },
+    },
+    {
+      id: 'esp32-keychain',
+      label: 'ESP32 Keychain',
+      sublabel: 'ECE Mini Project',
+      group: 'Project',
+      x: 390,
+      y: 120,
+      status: 'Prototype',
+      summary:
+        'ESP32-Based Spotify Music Display Keychain using a compact SPI TFT display. Department of ECE mini-project at GL Bajaj guided by Dr. Harendra Singh (team of 10, Dec 2026).',
+      details: [
+        'ESP32 microcontroller + SPI TFT display',
+        'Displays live track title & artist metadata',
+        'Group mini-project (Roll No. G2P 66)',
+      ],
+      connectedTo: ['vipul', 'gl-bajaj'],
+      action: { label: 'View Project Details', type: 'project', target: 'esp32-spotify-keychain' },
     },
     {
       id: 'certificates',
@@ -410,8 +469,8 @@ export const portfolio = {
       label: 'Portfolio Site',
       sublabel: 'ezvipul.github.io',
       group: 'Project',
-      x: 500,
-      y: 100,
+      x: 595,
+      y: 110,
       status: 'Live',
       summary:
         'Personal website and printable A4 resume built with React, TypeScript, and Vite, deployed automatically to GitHub Pages.',

@@ -122,7 +122,7 @@
         background: var(--paper);
         border: 1px solid #dcdfe4;
         box-shadow: 0 18px 50px -28px rgba(17, 24, 39, 0.35);
-        padding: 12mm 13mm 11mm;
+        padding: 10.5mm 12.5mm 10mm;
       }
 
       /* Split header */
@@ -131,7 +131,7 @@
         justify-content: space-between;
         align-items: flex-end;
         gap: 18px;
-        margin-bottom: 13px;
+        margin-bottom: 10px;
       }
 
       .name {
@@ -187,7 +187,7 @@
 
       /* Aligned two-column sections */
       .section {
-        margin-top: 12px;
+        margin-top: 9.5px;
       }
 
       .section-heading {
@@ -195,7 +195,7 @@
         grid-template-columns: var(--rail) minmax(0, 1fr);
         column-gap: var(--gap);
         align-items: center;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
       }
 
       .section-bar {
@@ -205,7 +205,7 @@
       }
 
       .section-heading h2 {
-        font-size: 12.2pt;
+        font-size: 11.8pt;
         font-weight: 400;
         letter-spacing: -0.005em;
         color: var(--ink);
@@ -217,7 +217,7 @@
         grid-template-columns: var(--rail) minmax(0, 1fr);
         column-gap: var(--gap);
         align-items: baseline;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
       }
 
       .entry:last-child {
@@ -497,6 +497,27 @@
         </div>
 
         <div class="entry">
+          <div class="rail">Dec 2026</div>
+          <div>
+            <p class="entry-title-line">
+              <strong>ESP32-Based Spotify Music Display Keychain</strong>
+              <span class="entry-sep">|</span>
+              <em>GL Bajaj ECE Mini Project</em>
+            </p>
+            <ul class="entry-list">
+              <li>
+                Built a working prototype with a 10-member ECE team (guided by Dr. Harendra Singh)
+                interfacing a compact TFT LCD display with an ESP32 microcontroller over SPI.
+              </li>
+              <li>
+                Receives Spotify playback metadata over a wireless/software interface, validates
+                updates, and refreshes live song title and artist details on the screen.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
           <div class="rail">2026</div>
           <div>
             <p class="entry-title-line">
@@ -632,7 +653,12 @@
       <section class="section" aria-labelledby="sec-skills">
         <div class="section-heading">
           <div class="section-bar" aria-hidden="true"></div>
-          <h2 id="sec-skills">Tools Used</h2>
+          <h2 id="sec-skills">Tools &amp; Tech</h2>
+        </div>
+
+        <div class="entry">
+          <div class="rail">Hardware</div>
+          <p class="skills-line">ESP32, TFT Display, SPI, Embedded Systems.</p>
         </div>
 
         <div class="entry">

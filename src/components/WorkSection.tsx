@@ -19,7 +19,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             </h2>
           </div>
           <p className="section-intro">
-            More projects will be added here as I build during my B.Tech journey.
+            College and personal builds across electronics and the web. Select a card for full details.
           </p>
         </div>
 
