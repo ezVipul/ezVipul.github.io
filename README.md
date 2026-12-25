@@ -1,6 +1,6 @@
 # Vipul Kumar — Personal Portfolio & Resume
 
-Personal portfolio built with **React + Vite + TypeScript** using a warm cream (`#FAF7F2`), royal navy (`#1B365D`), and charcoal (`#171A21`) theme, paired with a standalone one-page printable A4 resume (`/resume.html`).
+Personal portfolio built with **React + Vite + TypeScript** using a warm cream (`#FAF6EF`), deep espresso (`#1D1814`), and terracotta (`#9F3D24`) theme, paired with a standalone one-page printable A4 resume (`/resume.html`).
 
 - **Live site:** https://ezvipul.github.io/
 - **Printable resume:** https://ezvipul.github.io/resume.html

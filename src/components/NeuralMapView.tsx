@@ -78,9 +78,9 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
             role="img"
             aria-label="Interactive map connecting Vipul Kumar's education, portfolio project, skills, and links"
           >
-            <circle cx="500" cy="280" r="115" fill="none" stroke="rgba(27,54,93,0.14)" strokeDasharray="4 6" />
-            <circle cx="500" cy="280" r="225" fill="none" stroke="rgba(23,26,33,0.08)" strokeDasharray="2 8" />
-            <circle cx="500" cy="280" r="345" fill="none" stroke="rgba(23,26,33,0.06)" />
+            <circle cx="500" cy="280" r="115" fill="none" stroke="rgba(159,61,36,0.14)" strokeDasharray="4 6" />
+            <circle cx="500" cy="280" r="225" fill="none" stroke="rgba(29,24,20,0.08)" strokeDasharray="2 8" />
+            <circle cx="500" cy="280" r="345" fill="none" stroke="rgba(29,24,20,0.06)" />
 
             {edges.map(({ key, from, to }) => {
               const isActive = from.id === activeNodeId || to.id === activeNodeId;

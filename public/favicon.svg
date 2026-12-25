@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="6" fill="#FAF7F2" />
-  <rect x="2" y="2" width="60" height="60" rx="4" stroke="rgba(27,54,93,0.42)" stroke-width="2" />
+  <rect width="64" height="64" rx="6" fill="#FAF6EF" />
+  <rect x="2" y="2" width="60" height="60" rx="4" stroke="rgba(159,61,36,0.42)" stroke-width="2" />
   <text
     x="50%"
     y="53%"
@@ -9,8 +9,8 @@
     font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
     font-size="25"
     font-weight="600"
-    fill="#171A21"
+    fill="#1D1814"
     letter-spacing="-1"
   >VK</text>
-  <rect x="46" y="42" width="8" height="2.5" fill="#1B365D" />
+  <rect x="46" y="42" width="8" height="2.5" fill="#9F3D24" />
 </svg>
