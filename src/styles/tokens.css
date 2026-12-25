@@ -1,37 +1,36 @@
-/* Design tokens — Dark Obsidian / Cyan Systems Portfolio
- * Inspired by clean terminal-blueprint architecture & monospace UI tokens.
- * All text pairs meet WCAG AA contrast on #020205.
+/* Design tokens — Warm Cream, Deep Burgundy & Espresso Palette
+ * High-contrast light editorial palette with WCAG AA/AAA readability.
  */
 
 :root {
-  /* Core Void & Surfaces */
-  --bg: #020205;
-  --surface: #070a11;
-  --surface-elevated: #0c111d;
-  --surface-glass: rgba(2, 2, 5, 0.84);
+  /* Core Cream & Surfaces */
+  --bg: #fbf7f2;
+  --surface: #f2ece5;
+  --surface-elevated: #fffdfa;
+  --surface-glass: rgba(251, 247, 242, 0.92);
 
-  /* Ink Hierarchy */
-  --ink: #f4f7fb;           /* ~19.5:1 on --bg */
-  --ink-muted: #9aa6b8;     /* ~8.3:1 on --bg */
-  --ink-subtle: #7c8a9e;    /* ~5.9:1 on --bg */
+  /* Espresso Ink Hierarchy */
+  --ink: #1e1918;           /* 16.31:1 on --bg (AAA) */
+  --ink-muted: #524947;     /* 8.19:1 on --bg (AAA) */
+  --ink-subtle: #635855;    /* 6.44:1 on --bg, 5.86:1 on --surface (AA) */
 
-  /* Cyan Signal Accent */
-  --accent: #22d3ee;        /* ~11.4:1 on --bg */
-  --accent-strong: #67e8f9;
-  --accent-dim: #0891b2;
-  --accent-soft: rgba(34, 211, 238, 0.08);
-  --accent-border: rgba(34, 211, 238, 0.34);
-  --accent-glow: 0 0 18px rgba(34, 211, 238, 0.14);
+  /* Deep Burgundy / Wine Accent */
+  --accent: #6e2334;        /* 10.08:1 on --bg, 9.17:1 on --surface (AAA) */
+  --accent-strong: #541826; /* 12.82:1 on --bg (AAA) */
+  --accent-dim: #8c3649;
+  --accent-soft: rgba(110, 35, 52, 0.08);
+  --accent-border: rgba(110, 35, 52, 0.34);
+  --accent-glow: 0 8px 24px -14px rgba(110, 35, 52, 0.28);
 
-  /* Borders & Hairlines */
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Warm Borders & Hairlines */
+  --border: rgba(30, 25, 24, 0.13);
+  --border-strong: rgba(30, 25, 24, 0.26);
 
   /* Status */
-  --status-ok: #34d399;
-  --status-ok-soft: rgba(52, 211, 153, 0.14);
-  --status-warn: #fbbf24;
-  --status-warn-soft: rgba(251, 191, 36, 0.1);
+  --status-ok: #245a41;     /* 7.53:1 on --bg (AAA) */
+  --status-ok-soft: rgba(36, 90, 65, 0.1);
+  --status-warn: #7d4d12;
+  --status-warn-soft: rgba(125, 77, 18, 0.1);
 
   /* Typography */
   --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

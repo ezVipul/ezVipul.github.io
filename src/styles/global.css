@@ -10,7 +10,7 @@ html {
   background-color: var(--bg);
   color: var(--ink);
   font-size: 16px;
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -19,8 +19,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 211, 238, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(30, 25, 24, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 25, 24, 0.032) 1px, transparent 1px);
   background-size: 56px 56px;
   color: var(--ink);
   font-family: var(--font-sans);
@@ -80,7 +80,7 @@ ol {
 }
 
 ::selection {
-  background-color: rgba(34, 211, 238, 0.25);
+  background-color: rgba(110, 35, 52, 0.16);
   color: var(--ink);
 }
 

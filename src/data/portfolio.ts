@@ -139,7 +139,7 @@ export const portfolio = {
         'Built with React, TypeScript, and Vite, and published automatically to ezvipul.github.io using GitHub Actions.',
       stack: ['React', 'TypeScript', 'Vite', 'GitHub Actions'],
       image: '/images/project-portfolio.jpg',
-      imageAlt: 'Dark minimal laptop displaying connected layout nodes for Vipul Kumar’s portfolio',
+      imageAlt: 'Warm minimal laptop on cream linen displaying connected layout nodes for Vipul Kumar’s portfolio',
       details: {
         overview:
           'Created as my home on the web to keep my education, projects, resume, and profile links in one fast place.',
