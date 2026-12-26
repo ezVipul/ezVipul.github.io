@@ -1123,7 +1123,17 @@
   color: var(--ink-muted);
 }
 
-/* Interactive Map Mode (Draggable Nodes + Group Filters) */
+/* Interactive Constellation / Astrolabe Map */
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
 .neural-shell {
   min-height: calc(100dvh - var(--nav-height));
   display: grid;
@@ -1137,7 +1147,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem clamp(0.85rem, 2.5vw, 1.75rem);
+  padding: 0.72rem clamp(0.85rem, 2.5vw, 1.75rem);
   border-bottom: 1px solid var(--border);
   background-color: var(--surface);
   font-family: var(--font-mono);
@@ -1145,9 +1155,56 @@
   color: var(--ink-subtle);
 }
 
+.neural-topbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .neural-topbar strong {
   color: var(--accent);
   font-weight: 600;
+}
+
+.neural-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.preset-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg);
+}
+
+.preset-btn {
+  min-height: 1.95rem;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-subtle);
+  border-radius: var(--radius-xs);
+  transition: all 150ms ease;
+}
+
+.preset-btn:hover {
+  color: var(--ink);
+}
+
+.preset-btn.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.neural-exit-btn {
+  min-height: 2.15rem;
+  padding: 0.3rem 0.78rem;
+  font-size: 0.72rem;
 }
 
 .neural-filter-bar {
@@ -1177,7 +1234,7 @@
 
 .neural-workspace {
   display: grid;
-  min-height: 500px;
+  min-height: 540px;
 }
 
 @media (min-width: 960px) {
@@ -1186,46 +1243,89 @@
   }
 }
 
-.neural-canvas-wrap {
+.neural-canvas-frame {
   position: relative;
-  background-color: var(--bg);
-  background-image: radial-gradient(circle at 50% 50%, rgba(212, 161, 84, 0.09), transparent 62%);
-  overflow-x: auto;
-  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+  background-color: #0e0d0c;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(212, 161, 84, 0.14), rgba(20, 19, 18, 0.9) 56%, #0b0a09 100%);
+  overflow: hidden;
+}
+
+.neural-canvas-wrap {
+  flex: 1;
+  display: flex;
+  overflow: auto;
   -webkit-overflow-scrolling: touch;
-  min-height: 410px;
+  padding-bottom: 2.8rem;
+}
+
+@media (min-width: 680px) {
+  .neural-canvas-wrap {
+    padding-bottom: 0;
+  }
 }
 
 .neural-svg {
+  margin: auto;
+  flex-shrink: 0;
   width: 100%;
-  min-width: 680px;
-  height: 100%;
-  min-height: 410px;
+  min-width: 720px;
+  aspect-ratio: 1000 / 560;
+  height: auto;
   display: block;
-  touch-action: none;
+  touch-action: pan-x pan-y;
+}
+
+.orbit-ring-slow {
+  transform-box: view-box;
+  transform-origin: 500px 280px;
+  animation: orbitSpin 90s linear infinite;
+}
+
+.orbit-ring-reverse {
+  transform-box: view-box;
+  transform-origin: 500px 280px;
+  animation: orbitSpinReverse 140s linear infinite;
+}
+
+.compass-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  fill: rgba(212, 161, 84, 0.42);
+  text-anchor: middle;
+  user-select: none;
 }
 
 .graph-edge {
-  stroke: rgba(242, 236, 228, 0.22);
-  stroke-width: 1.4;
-  transition: stroke 180ms ease, opacity 180ms ease;
+  stroke: rgba(242, 236, 228, 0.16);
+  stroke-width: 1.25;
+  transition: stroke 200ms ease, opacity 200ms ease;
 }
 
 .graph-edge.is-active {
   stroke: url(#activeEdgeGrad);
-  stroke-width: 2.2;
+  stroke-width: 2.1;
   stroke-dasharray: 6 4;
-  animation: edgeDash 1.2s linear infinite;
+  animation: edgeDash 1.3s linear infinite;
 }
 
 .graph-edge.is-dim {
-  opacity: 0.16;
+  opacity: 0.12;
+}
+
+.edge-pulse-bead {
+  filter: drop-shadow(0 0 6px rgba(229, 185, 114, 0.95));
 }
 
 .graph-node {
   cursor: grab;
   outline: none;
-  transition: opacity 180ms ease;
+  touch-action: none;
+  transition: opacity 200ms ease;
 }
 
 .graph-node:active {
@@ -1233,20 +1333,68 @@
 }
 
 .graph-node.is-dim {
-  opacity: 0.22;
+  opacity: 0.18;
+}
+
+.core-spin-ring {
+  fill: none;
+  stroke: rgba(212, 161, 84, 0.55);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpin 28s linear infinite;
+}
+
+.core-outer-ring {
+  fill: rgba(212, 161, 84, 0.12);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 14px rgba(212, 161, 84, 0.36));
+}
+
+.node-halo-ring {
+  fill: transparent;
+  stroke: rgba(212, 161, 84, 0);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: stroke 200ms ease, transform 200ms ease;
+}
+
+.graph-node.is-selected .node-halo-ring,
+.graph-node:hover .node-halo-ring,
+.graph-node:focus-visible .node-halo-ring {
+  stroke: rgba(229, 185, 114, 0.65);
+  animation: orbitSpin 18s linear infinite;
 }
 
 .graph-node-ring {
-  fill: var(--surface);
+  fill: #1b1917;
   stroke: rgba(242, 236, 228, 0.34);
-  stroke-width: 1.5;
-  transition: stroke 180ms ease, fill 180ms ease;
+  stroke-width: 1.4;
+  transition: stroke 180ms ease, fill 180ms ease, filter 180ms ease;
 }
 
-.graph-node.is-core .graph-node-ring {
-  stroke: var(--accent);
-  stroke-width: 2.2;
-  fill: rgba(212, 161, 84, 0.18);
+.graph-node.group-project .graph-node-ring {
+  stroke: rgba(229, 185, 114, 0.62);
+}
+
+.graph-node.group-education .graph-node-ring {
+  stroke: rgba(242, 236, 228, 0.52);
+}
+
+.graph-node.group-skills .graph-node-ring {
+  stroke: rgba(212, 161, 84, 0.48);
+}
+
+.graph-node.group-link .graph-node-ring {
+  stroke: rgba(171, 161, 148, 0.5);
+}
+
+.graph-node.is-linked .graph-node-ring {
+  stroke: rgba(212, 161, 84, 0.72);
 }
 
 .graph-node.is-selected .graph-node-ring,
@@ -1254,39 +1402,167 @@
 .graph-node:focus-visible .graph-node-ring {
   stroke: var(--accent-strong);
   stroke-width: 2;
-  fill: rgba(212, 161, 84, 0.24);
+  fill: #2d251a;
+  filter: drop-shadow(0 0 12px rgba(212, 161, 84, 0.42));
 }
 
-.graph-node-dot {
-  fill: var(--accent);
-  transition: fill 180ms ease;
+.graph-node-icon {
+  color: var(--ink-muted);
+  transition: color 180ms ease;
+  pointer-events: none;
 }
 
-.graph-node.is-selected .graph-node-dot,
-.graph-node:hover .graph-node-dot {
-  fill: var(--cta);
+.graph-node.is-linked .graph-node-icon,
+.graph-node.is-selected .graph-node-icon,
+.graph-node:hover .graph-node-icon {
+  color: var(--accent-strong);
+}
+
+.node-pill-bg {
+  fill: rgba(14, 13, 12, 0.86);
+  stroke: rgba(242, 236, 228, 0.14);
+  stroke-width: 1;
+  transition: stroke 180ms ease, fill 180ms ease;
+}
+
+.node-pill-bg.is-core {
+  fill: rgba(24, 20, 15, 0.94);
+  stroke: rgba(212, 161, 84, 0.55);
+}
+
+.node-pill-bg.is-active {
+  fill: rgba(34, 28, 19, 0.95);
+  stroke: rgba(229, 185, 114, 0.72);
 }
 
 .graph-node-label {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   fill: var(--ink);
   text-anchor: middle;
   user-select: none;
 }
 
+.graph-node-label.is-core {
+  fill: var(--accent-strong);
+  font-size: 12px;
+}
+
 .graph-node-sub {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 8.6px;
   fill: var(--ink-subtle);
   text-anchor: middle;
   user-select: none;
 }
 
+/* Floating Zoom Dock & Legend */
+.map-zoom-dock {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-xs);
+  background-color: rgba(20, 19, 18, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 4;
+}
+
+.map-zoom-btn {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+  border-radius: var(--radius-xs);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.map-zoom-btn:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.map-zoom-readout {
+  min-width: 3rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  border-radius: var(--radius-xs);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.map-zoom-readout:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-pulse-bead {
+    display: none;
+  }
+}
+
+.map-legend {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.9rem;
+  display: none;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  background-color: rgba(20, 19, 18, 0.86);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-subtle);
+  pointer-events: none;
+}
+
+@media (min-width: 680px) {
+  .map-legend {
+    display: inline-flex;
+  }
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.is-gold {
+  background: linear-gradient(90deg, #d4a154, #f7e3bd);
+}
+
+.legend-dot.is-ring {
+  border: 1.5px solid rgba(242, 236, 228, 0.55);
+}
+
 .neural-inspector {
-  border-top: 1px solid var(--border);
-  background-color: var(--surface);
+  border-top: 2px solid var(--accent);
+  background: linear-gradient(180deg, #211d18 0%, var(--surface) 38%);
   padding: 1.35rem;
   display: flex;
   flex-direction: column;
@@ -1297,7 +1573,7 @@
 @media (min-width: 960px) {
   .neural-inspector {
     border-top: 0;
-    border-left: 1px solid var(--border);
+    border-left: 1px solid var(--accent-border);
   }
 }
 
@@ -1317,6 +1593,24 @@
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent);
+}
+
+.inspector-group-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.inspector-icon-sm {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .inspector-status {
@@ -1388,7 +1682,7 @@
 }
 
 .inspector-node-btn:hover {
-  color: var(--accent);
+  color: var(--accent-strong);
   border-color: var(--accent);
   background-color: var(--accent-soft);
 }
