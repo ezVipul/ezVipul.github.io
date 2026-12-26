@@ -1,45 +1,43 @@
-/* Design tokens — Technical Datasheet Palette
- * Alabaster White + Pure White Cards + Royal Engineering Blue + Copper Orange + Charcoal Slate.
- * Every text/button contrast pair verified >= WCAG AA.
+/* Design tokens — Warm Charcoal Dark & Soft Amber Gold Palette
+ * Luxury dark editorial palette with WCAG AA/AAA readability.
  */
 
 :root {
   /* Surfaces */
-  --bg: #f8fafc;            /* Alabaster White */
-  --surface: #ffffff;       /* Pure White project cards */
-  --surface-elevated: #f1f5f9;
-  --surface-glass: rgba(248, 250, 252, 0.9);
+  --bg: #141312;            /* Warm Charcoal Dark */
+  --surface: #1c1a18;       /* Smoked Espresso Cards */
+  --surface-elevated: #25221f;
+  --surface-glass: rgba(20, 19, 18, 0.88);
 
   /* Borders */
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border: rgba(242, 236, 228, 0.12);
+  --border-strong: rgba(242, 236, 228, 0.24);
 
   /* Ink Hierarchy */
-  --ink: #0f172a;           /* Charcoal Slate (17.06:1 on --bg, 17.85:1 on --surface) */
-  --ink-muted: #334155;     /* 9.90:1 on --bg */
-  --ink-subtle: #475569;    /* 7.24:1 on --bg */
+  --ink: #f2ece4;           /* Warm Ivory */
+  --ink-muted: #cfc6ba;     /* Soft Warm Stone */
+  --ink-subtle: #aba194;    /* Warm Greige */
 
-  /* Primary Accent — Royal Engineering Blue */
-  --accent: #1d4ed8;        /* 6.41:1 on --bg, 6.70:1 on --surface */
-  --accent-strong: #1e40af;
-  --accent-soft: rgba(29, 78, 216, 0.08);
-  --accent-border: rgba(29, 78, 216, 0.34);
+  /* Primary & CTA Accent — Soft Amber Gold */
+  --accent: #d4a154;        /* Soft Amber Gold */
+  --accent-strong: #e5b972; /* Champagne Hover */
+  --accent-soft: rgba(212, 161, 84, 0.11);
+  --accent-border: rgba(212, 161, 84, 0.38);
 
-  /* Secondary Accent — Copper / Resistor Orange */
-  --cta: #ea580c;           /* Exact resistor orange; 5.02:1 with --ink text (AA) */
-  --cta-hover: #c2410c;     /* 5.18:1 with #FFFFFF text (AA) */
-  --cta-ink: #c2410c;       /* 4.95:1 on --bg (AA) */
-  --cta-soft: rgba(234, 88, 12, 0.09);
-  --cta-border: rgba(234, 88, 12, 0.36);
+  --cta: #d4a154;
+  --cta-hover: #e5b972;
+  --cta-ink: #dfb066;
+  --cta-soft: rgba(212, 161, 84, 0.11);
+  --cta-border: rgba(212, 161, 84, 0.42);
 
   /* Elevation */
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.16);
-  --shadow-hover: 0 14px 36px -18px rgba(29, 78, 216, 0.22);
-  --shadow-modal: 0 28px 80px -24px rgba(15, 23, 42, 0.32);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 18px 40px -18px rgba(212, 161, 84, 0.22);
+  --shadow-modal: 0 28px 80px -20px rgba(0, 0, 0, 0.82);
 
   /* Status */
-  --status-ok: #166534;     /* 6.81:1 on --bg */
-  --status-ok-soft: rgba(22, 101, 52, 0.1);
+  --status-ok: #6ee7b7;
+  --status-ok-soft: rgba(110, 231, 183, 0.12);
 
   /* Typography */
   --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

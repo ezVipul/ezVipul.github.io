@@ -142,14 +142,14 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
           >
             <defs>
               <linearGradient id="activeEdgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#1d4ed8" />
-                <stop offset="100%" stopColor="#ea580c" />
+                <stop offset="0%" stopColor="#d4a154" />
+                <stop offset="100%" stopColor="#f2ece4" />
               </linearGradient>
             </defs>
 
-            <circle cx="500" cy="280" r="115" fill="none" stroke="rgba(29,78,216,0.12)" strokeDasharray="4 6" />
-            <circle cx="500" cy="280" r="225" fill="none" stroke="rgba(15,23,42,0.08)" strokeDasharray="2 8" />
-            <circle cx="500" cy="280" r="345" fill="none" stroke="rgba(15,23,42,0.05)" />
+            <circle cx="500" cy="280" r="115" fill="none" stroke="rgba(212,161,84,0.16)" strokeDasharray="4 6" />
+            <circle cx="500" cy="280" r="225" fill="none" stroke="rgba(242,236,228,0.08)" strokeDasharray="2 8" />
+            <circle cx="500" cy="280" r="345" fill="none" stroke="rgba(242,236,228,0.05)" />
 
             {edges.map(({ key, from, to }) => {
               const isActive = from.id === activeNodeId || to.id === activeNodeId;

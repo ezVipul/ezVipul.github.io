@@ -13,22 +13,22 @@ const DEMO_TRACKS: DemoTrack[] = [
     title: 'Sample Track 01',
     artist: 'Demo Preview · ESP32 TFT',
     durationSec: 185,
-    swatch: '#1d4ed8',
-    accent: '#ea580c',
+    swatch: '#d4a154',
+    accent: '#2b2622',
   },
   {
     title: 'Midnight Circuit',
     artist: 'Simulated Metadata',
     durationSec: 214,
-    swatch: '#0f172a',
-    accent: '#1d4ed8',
+    swatch: '#8c6528',
+    accent: '#141312',
   },
   {
     title: 'SPI Clock Loop',
     artist: 'Keychain Display Test',
     durationSec: 162,
-    swatch: '#c2410c',
-    accent: '#0f172a',
+    swatch: '#e5b972',
+    accent: '#3b332c',
   },
 ];
 
