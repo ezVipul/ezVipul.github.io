@@ -313,6 +313,20 @@ export const portfolio = {
         note: 'Publishing & automated builds',
         items: ['Git', 'GitHub', 'GitHub Pages', 'GitHub Actions'],
       },
+      {
+        title: 'Soft Skills',
+        note: 'Collaboration & working style',
+        items: [
+          'Teamwork & Collaboration',
+          'Communication',
+          'Problem Solving',
+          'Time Management',
+          'Adaptability / Quick Learner',
+          'Leadership',
+          'Critical Thinking',
+          'Presentation Skills',
+        ],
+      },
     ] as SkillGroup[],
   },
 
