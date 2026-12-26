@@ -1,36 +1,45 @@
-/* Design tokens — Warm Cream, Deep Espresso & Terracotta Palette
- * High-contrast light editorial palette tailored for WCAG AA/AAA readability.
+/* Design tokens — Technical Datasheet Palette
+ * Alabaster White + Pure White Cards + Royal Engineering Blue + Copper Orange + Charcoal Slate.
+ * Every text/button contrast pair verified >= WCAG AA.
  */
 
 :root {
-  /* Core Cream & Surfaces */
-  --bg: #faf6ef;
-  --surface: #f1eae0;
-  --surface-elevated: #fffdf9;
-  --surface-glass: rgba(250, 246, 239, 0.9);
+  /* Surfaces */
+  --bg: #f8fafc;            /* Alabaster White */
+  --surface: #ffffff;       /* Pure White project cards */
+  --surface-elevated: #f1f5f9;
+  --surface-glass: rgba(248, 250, 252, 0.9);
 
-  /* Espresso Ink Hierarchy */
-  --ink: #1d1814;           /* 16.34:1 on --bg (AAA) */
-  --ink-muted: #524941;     /* 8.16:1 on --bg (AAA) */
-  --ink-subtle: #63594f;    /* 6.34:1 on --bg, 5.72:1 on --surface (AA) */
+  /* Borders */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
 
-  /* Terracotta / Burnt Sienna Accent */
-  --accent: #9f3d24;        /* 6.15:1 on --bg, 5.55:1 on --surface (AA) */
-  --accent-strong: #7f2e1a; /* 8.45:1 on --bg (AAA) */
-  --accent-dim: #b85037;
-  --accent-soft: rgba(159, 61, 36, 0.08);
-  --accent-border: rgba(159, 61, 36, 0.36);
-  --accent-glow: 0 8px 24px -14px rgba(159, 61, 36, 0.28);
+  /* Ink Hierarchy */
+  --ink: #0f172a;           /* Charcoal Slate (17.06:1 on --bg, 17.85:1 on --surface) */
+  --ink-muted: #334155;     /* 9.90:1 on --bg */
+  --ink-subtle: #475569;    /* 7.24:1 on --bg */
 
-  /* Warm Borders & Hairlines */
-  --border: rgba(29, 24, 20, 0.13);
-  --border-strong: rgba(29, 24, 20, 0.26);
+  /* Primary Accent — Royal Engineering Blue */
+  --accent: #1d4ed8;        /* 6.41:1 on --bg, 6.70:1 on --surface */
+  --accent-strong: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-border: rgba(29, 78, 216, 0.34);
+
+  /* Secondary Accent — Copper / Resistor Orange */
+  --cta: #ea580c;           /* Exact resistor orange; 5.02:1 with --ink text (AA) */
+  --cta-hover: #c2410c;     /* 5.18:1 with #FFFFFF text (AA) */
+  --cta-ink: #c2410c;       /* 4.95:1 on --bg (AA) */
+  --cta-soft: rgba(234, 88, 12, 0.09);
+  --cta-border: rgba(234, 88, 12, 0.36);
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.16);
+  --shadow-hover: 0 14px 36px -18px rgba(29, 78, 216, 0.22);
+  --shadow-modal: 0 28px 80px -24px rgba(15, 23, 42, 0.32);
 
   /* Status */
-  --status-ok: #245c3e;     /* Deep forest sage (7.29:1 on --bg, AAA) */
-  --status-ok-soft: rgba(36, 92, 62, 0.11);
-  --status-warn: #8a5300;
-  --status-warn-soft: rgba(138, 83, 0, 0.1);
+  --status-ok: #166534;     /* 6.81:1 on --bg */
+  --status-ok-soft: rgba(22, 101, 52, 0.1);
 
   /* Typography */
   --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -54,13 +63,13 @@
   --measure: 64ch;
 
   /* Architectural Radii */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
 
   /* Motion */
   --ease-tech: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
   --duration-base: 280ms;
-  --duration-reveal: 560ms;
+  --duration-reveal: 520ms;
 }

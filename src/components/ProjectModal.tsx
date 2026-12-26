@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Project } from '../data/portfolio';
+import { Esp32BlockDiagram } from './Esp32BlockDiagram';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CloseIcon } from './Icons';
 
 interface ProjectModalProps {
@@ -131,6 +132,13 @@ export function ProjectModal({ project, showNav, onClose, onPrev, onNext }: Proj
             <img src={project.image} alt={project.imageAlt} width={960} height={720} decoding="async" />
           </div>
 
+          {project.id === 'esp32-spotify-keychain' && (
+            <section className="case-section">
+              <h3 className="case-section-label">Block Diagram</h3>
+              <Esp32BlockDiagram />
+            </section>
+          )}
+
           <section className="case-section">
             <h3 className="case-section-label">Overview</h3>
             <p className="case-section-body">{project.details.overview}</p>
@@ -177,7 +185,7 @@ export function ProjectModal({ project, showNav, onClose, onPrev, onNext }: Proj
                 <a
                   key={link.label}
                   href={link.href}
-                  className={idx === 0 ? 'btn btn-primary' : 'btn btn-secondary'}
+                  className={idx === 0 ? 'btn btn-cta' : 'btn btn-secondary'}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

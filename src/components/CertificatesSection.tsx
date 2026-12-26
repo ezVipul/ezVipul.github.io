@@ -1,27 +1,51 @@
 import { useMemo, useState } from 'react';
-import { portfolio } from '../data/portfolio';
-import { ArrowUpRightIcon } from './Icons';
+import { portfolio, type Certificate } from '../data/portfolio';
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, SearchIcon } from './Icons';
 
-type CertFilter = 'All' | 'Hackathons' | 'Courses & Workshops';
+type CertFilter = 'All' | 'Hackathon' | 'Course' | 'Workshop';
 
-export function CertificatesSection() {
+interface CertificatesSectionProps {
+  onPreviewCertificate: (cert: Certificate) => void;
+  onNotify: (msg: string) => void;
+}
+
+export function CertificatesSection({ onPreviewCertificate, onNotify }: CertificatesSectionProps) {
   const [filter, setFilter] = useState<CertFilter>('All');
+  const [query, setQuery] = useState('');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const hackathonsCount = useMemo(
-    () => portfolio.certificates.filter((c) => c.category === 'Hackathon').length,
-    [],
-  );
-  const learningCount = portfolio.certificates.length - hackathonsCount;
+  const counts = useMemo(() => {
+    const map = { All: portfolio.certificates.length, Hackathon: 0, Course: 0, Workshop: 0 };
+    portfolio.certificates.forEach((c) => {
+      map[c.category] += 1;
+    });
+    return map;
+  }, []);
 
   const filtered = useMemo(() => {
-    if (filter === 'Hackathons') {
-      return portfolio.certificates.filter((c) => c.category === 'Hackathon');
+    const q = query.trim().toLowerCase();
+    return portfolio.certificates.filter((cert) => {
+      const matchesCat = filter === 'All' || cert.category === filter;
+      const matchesQuery =
+        !q ||
+        cert.title.toLowerCase().includes(q) ||
+        cert.issuer.toLowerCase().includes(q) ||
+        (cert.team && cert.team.toLowerCase().includes(q)) ||
+        (cert.credentialId && cert.credentialId.toLowerCase().includes(q));
+      return matchesCat && matchesQuery;
+    });
+  }, [filter, query]);
+
+  const copyId = async (id: string) => {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopiedId(id);
+      onNotify(`Copied ID: ${id}`);
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
+    } catch {
+      onNotify(`ID: ${id}`);
     }
-    if (filter === 'Courses & Workshops') {
-      return portfolio.certificates.filter((c) => c.category !== 'Hackathon');
-    }
-    return portfolio.certificates;
-  }, [filter]);
+  };
 
   return (
     <section id="certificates" className="section" aria-labelledby="certificates-heading">
@@ -34,74 +58,101 @@ export function CertificatesSection() {
             </h2>
           </div>
           <p className="section-intro">
-            Verified certificates I have earned so far. Select any card to open the original file.
+            Filter, search, preview right inside the page, or copy any credential ID with one click.
           </p>
         </div>
 
         <div className="cert-toolbar reveal">
           <div className="filter-tabs" role="tablist" aria-label="Filter certificates">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'All'}
-              className={`filter-tab${filter === 'All' ? ' is-active' : ''}`}
-              onClick={() => setFilter('All')}
-            >
-              All ({portfolio.certificates.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'Hackathons'}
-              className={`filter-tab${filter === 'Hackathons' ? ' is-active' : ''}`}
-              onClick={() => setFilter('Hackathons')}
-            >
-              Hackathons ({hackathonsCount})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'Courses & Workshops'}
-              className={`filter-tab${filter === 'Courses & Workshops' ? ' is-active' : ''}`}
-              onClick={() => setFilter('Courses & Workshops')}
-            >
-              Courses &amp; Workshops ({learningCount})
-            </button>
+            {(['All', 'Hackathon', 'Course', 'Workshop'] as CertFilter[]).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={filter === cat}
+                className={`filter-tab${filter === cat ? ' is-active' : ''}`}
+                onClick={() => setFilter(cat)}
+              >
+                {cat === 'All' ? `All (${counts.All})` : `${cat}s (${counts[cat]})`}
+              </button>
+            ))}
           </div>
+
+          <label className="cert-search-box">
+            <SearchIcon size={14} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search certificates..."
+              aria-label="Search certificates"
+            />
+          </label>
         </div>
 
-        <div className="cert-grid">
-          {filtered.map((cert) => (
-            <article key={cert.id} className="cert-card">
-              <div className="cert-head">
-                <span className="cert-badge">{cert.category}</span>
-                {cert.date && <span className="cert-date tabular">{cert.date}</span>}
-              </div>
-
-              <h3 className="cert-title">{cert.title}</h3>
-              <p className="cert-issuer">{cert.issuer}</p>
-
-              {(cert.team || cert.credentialId) && (
-                <div className="cert-meta">
-                  {cert.team && <span>{cert.team}</span>}
-                  {cert.credentialId && <span className="cert-id">ID: {cert.credentialId}</span>}
+        {filtered.length === 0 ? (
+          <div className="cert-empty">No certificates match &ldquo;{query}&rdquo;.</div>
+        ) : (
+          <div className="cert-grid">
+            {filtered.map((cert) => (
+              <article key={cert.id} className="cert-card">
+                <div className="cert-head">
+                  <span className={`cert-badge${cert.category === 'Hackathon' ? ' is-copper' : ''}`}>
+                    {cert.category}
+                  </span>
+                  {cert.date && <span className="cert-date tabular">{cert.date}</span>}
                 </div>
-              )}
 
-              <div className="cert-footer">
-                <a
-                  href={cert.fileUrl}
-                  className="cert-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>View Certificate</span>
-                  <ArrowUpRightIcon size={13} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+                <h3 className="cert-title">
+                  <button type="button" onClick={() => onPreviewCertificate(cert)}>
+                    {cert.title}
+                  </button>
+                </h3>
+                <p className="cert-issuer">{cert.issuer}</p>
+
+                {(cert.team || cert.credentialId) && (
+                  <div className="cert-meta">
+                    {cert.team && <span>{cert.team}</span>}
+                    {cert.credentialId && (
+                      <button
+                        type="button"
+                        className="cert-id-btn"
+                        onClick={() => copyId(cert.credentialId!)}
+                        title="Copy credential ID"
+                      >
+                        <span className="cert-id">ID: {cert.credentialId}</span>
+                        {copiedId === cert.credentialId ? (
+                          <CheckIcon size={12} />
+                        ) : (
+                          <CopyIcon size={12} />
+                        )}
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                <div className="cert-footer">
+                  <button
+                    type="button"
+                    className="cert-preview-btn"
+                    onClick={() => onPreviewCertificate(cert)}
+                  >
+                    Preview
+                  </button>
+                  <a
+                    href={cert.fileUrl}
+                    className="cert-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Open File</span>
+                    <ArrowUpRightIcon size={13} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

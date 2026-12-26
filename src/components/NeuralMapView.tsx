@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type PointerEvent } from 'react';
 import { portfolio, type MapNode } from '../data/portfolio';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 
@@ -7,11 +7,25 @@ interface NeuralMapViewProps {
   onOpenProject: (projectId: string) => void;
 }
 
+type GroupFilter = 'All' | MapNode['group'];
+
 export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapViewProps) {
+  const initialNodes = portfolio.mapNodes;
   const [selectedId, setSelectedId] = useState<string>('vipul');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [groupFilter, setGroupFilter] = useState<GroupFilter>('All');
+  const [positions, setPositions] = useState<Record<string, { x: number; y: number }>>(() =>
+    Object.fromEntries(initialNodes.map((n) => [n.id, { x: n.x, y: n.y }])),
+  );
 
-  const nodes = portfolio.mapNodes;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const dragRef = useRef<{ id: string; moved: boolean } | null>(null);
+
+  const nodes = useMemo(
+    () => initialNodes.map((n) => ({ ...n, x: positions[n.id]?.x ?? n.x, y: positions[n.id]?.y ?? n.y })),
+    [initialNodes, positions],
+  );
+
   const nodeMap = useMemo(() => {
     const map = new Map<string, MapNode>();
     nodes.forEach((node) => map.set(node.id, node));
@@ -37,6 +51,30 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
   const activeNodeId = hoveredId ?? selectedId;
   const selectedNode = nodeMap.get(selectedId) ?? nodes[0];
 
+  const handlePointerDown = (event: PointerEvent<SVGGElement>, id: string) => {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = { id, moved: false };
+    setSelectedId(id);
+  };
+
+  const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
+    if (!dragRef.current || !svgRef.current) return;
+    const rect = svgRef.current.getBoundingClientRect();
+    const x = Math.max(55, Math.min(945, ((event.clientX - rect.left) / rect.width) * 1000));
+    const y = Math.max(45, Math.min(505, ((event.clientY - rect.top) / rect.height) * 560));
+    const id = dragRef.current.id;
+    dragRef.current.moved = true;
+    setPositions((prev) => ({ ...prev, [id]: { x, y } }));
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current = null;
+  };
+
+  const resetLayout = () => {
+    setPositions(Object.fromEntries(initialNodes.map((n) => [n.id, { x: n.x, y: n.y }])));
+  };
+
   const handleAction = (node: MapNode) => {
     if (!node.action) return;
     if (node.action.type === 'view') {
@@ -54,36 +92,69 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
     <section className="neural-shell" aria-label="Interactive Map">
       <div className="neural-topbar">
         <span>
-          <strong>Interactive Map</strong> · Click any item to read more
+          <strong>Interactive Map</strong> · Drag any node or click to inspect
         </span>
-        <button
-          type="button"
-          className="nav-bracket-link"
-          style={{ color: 'var(--accent)' }}
-          onClick={() => onExitToStandard()}
-        >
-          Back to Overview
-        </button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
+          <button type="button" className="filter-tab" onClick={resetLayout}>
+            Reset Layout
+          </button>
+          <button
+            type="button"
+            className="btn btn-cta"
+            style={{ minHeight: '2.15rem', padding: '0.3rem 0.78rem', fontSize: '0.72rem' }}
+            onClick={() => onExitToStandard()}
+          >
+            Back to Overview
+          </button>
+        </div>
+      </div>
+
+      <div className="neural-filter-bar" role="tablist" aria-label="Highlight map group">
+        {(['All', 'Profile', 'Education', 'Project', 'Skills', 'Link'] as GroupFilter[]).map((g) => (
+          <button
+            key={g}
+            type="button"
+            role="tab"
+            aria-selected={groupFilter === g}
+            className={`filter-tab${groupFilter === g ? ' is-active' : ''}`}
+            onClick={() => setGroupFilter(g)}
+          >
+            {g}
+          </button>
+        ))}
       </div>
 
       <p className="neural-mobile-hint">
-        Swipe sideways on the map or tap any quick button below.
+        Swipe sideways on the map, drag any dot, or tap a quick button below.
       </p>
 
       <div className="neural-workspace">
         <div className="neural-canvas-wrap">
           <svg
+            ref={svgRef}
             className="neural-svg"
             viewBox="0 0 1000 560"
             role="img"
-            aria-label="Interactive map connecting Vipul Kumar's education, portfolio project, skills, and links"
+            aria-label="Interactive draggable map connecting Vipul Kumar's education, projects, certificates, skills, and links"
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
           >
-            <circle cx="500" cy="280" r="115" fill="none" stroke="rgba(159,61,36,0.14)" strokeDasharray="4 6" />
-            <circle cx="500" cy="280" r="225" fill="none" stroke="rgba(29,24,20,0.08)" strokeDasharray="2 8" />
-            <circle cx="500" cy="280" r="345" fill="none" stroke="rgba(29,24,20,0.06)" />
+            <defs>
+              <linearGradient id="activeEdgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#1d4ed8" />
+                <stop offset="100%" stopColor="#ea580c" />
+              </linearGradient>
+            </defs>
+
+            <circle cx="500" cy="280" r="115" fill="none" stroke="rgba(29,78,216,0.12)" strokeDasharray="4 6" />
+            <circle cx="500" cy="280" r="225" fill="none" stroke="rgba(15,23,42,0.08)" strokeDasharray="2 8" />
+            <circle cx="500" cy="280" r="345" fill="none" stroke="rgba(15,23,42,0.05)" />
 
             {edges.map(({ key, from, to }) => {
               const isActive = from.id === activeNodeId || to.id === activeNodeId;
+              const isDim =
+                groupFilter !== 'All' && from.group !== groupFilter && to.group !== groupFilter;
               return (
                 <line
                   key={key}
@@ -91,7 +162,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  className={`graph-edge${isActive ? ' is-active' : ''}`}
+                  className={`graph-edge${isActive ? ' is-active' : ''}${isDim ? ' is-dim' : ''}`}
                 />
               );
             })}
@@ -99,12 +170,13 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
             {nodes.map((node) => {
               const isCore = node.group === 'Profile';
               const isSelected = node.id === selectedId;
+              const isDim = groupFilter !== 'All' && node.group !== groupFilter;
               const radius = isCore ? 26 : 16;
 
               return (
                 <g
                   key={node.id}
-                  className={`graph-node${isCore ? ' is-core' : ''}${isSelected ? ' is-selected' : ''}`}
+                  className={`graph-node${isCore ? ' is-core' : ''}${isSelected ? ' is-selected' : ''}${isDim ? ' is-dim' : ''}`}
                   transform={`translate(${node.x}, ${node.y})`}
                   role="button"
                   tabIndex={0}
@@ -112,7 +184,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
                   aria-pressed={isSelected}
                   onMouseEnter={() => setHoveredId(node.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  onClick={() => setSelectedId(node.id)}
+                  onPointerDown={(event) => handlePointerDown(event, node.id)}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault();
@@ -121,7 +193,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
                   }}
                 >
                   <circle r={radius} className="graph-node-ring" />
-                  <circle r={isCore ? 5.5 : 3.5} className="graph-node-dot" />
+                  <circle r={isCore ? 6 : 4} className="graph-node-dot" />
                   <text y={radius + 18} className="graph-node-label">
                     {node.label}
                   </text>
@@ -186,7 +258,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
           {selectedNode.action && (
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn btn-cta"
               style={{ width: '100%' }}
               onClick={() => handleAction(selectedNode)}
             >

@@ -4,9 +4,10 @@ import { ArrowUpIcon, ArrowUpRightIcon, CheckIcon, CopyIcon } from './Icons';
 interface ContactFooterProps {
   copied: boolean;
   onCopyEmail: () => void;
+  onOpenShortcuts: () => void;
 }
 
-export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
+export function ContactFooter({ copied, onCopyEmail, onOpenShortcuts }: ContactFooterProps) {
   const { profile, socials } = portfolio;
   const currentYear = new Date().getFullYear();
 
@@ -25,7 +26,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
             <div className="contact-actions">
               <button
                 type="button"
-                className={`btn btn-primary${copied ? ' btn-copy-success' : ''}`}
+                className={`btn btn-cta${copied ? ' btn-copy-success' : ''}`}
                 onClick={onCopyEmail}
               >
                 {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
@@ -84,10 +85,15 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
 
         <div className="footer-bar">
           <span>© {currentYear} {profile.name}</span>
-          <a href="#top" className="footer-back-top">
-            <span>Back to top</span>
-            <ArrowUpIcon size={12} />
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', flexWrap: 'wrap' }}>
+            <button type="button" className="footer-shortcut-link" onClick={onOpenShortcuts}>
+              Shortcuts (?)
+            </button>
+            <a href="#top" className="footer-back-top">
+              <span>Back to top</span>
+              <ArrowUpIcon size={12} />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

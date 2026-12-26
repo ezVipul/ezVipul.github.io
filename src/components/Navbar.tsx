@@ -7,16 +7,20 @@ export type ViewMode = 'standard' | 'map';
 interface NavbarProps {
   activeSection: string;
   viewMode: ViewMode;
+  scrollProgress: number;
   onChangeView: (mode: ViewMode) => void;
   onOpenPalette: () => void;
+  onOpenShortcuts: () => void;
   onNavigateSection: (sectionId: string) => void;
 }
 
 export function Navbar({
   activeSection,
   viewMode,
+  scrollProgress,
   onChangeView,
   onOpenPalette,
+  onOpenShortcuts,
   onNavigateSection,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,6 +37,12 @@ export function Navbar({
   return (
     <>
       <header className="navbar">
+        <div
+          className="scroll-progress"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
+
         <div className="navbar-inner">
           <div className="nav-left">
             <a
@@ -93,6 +103,16 @@ export function Navbar({
                 </button>
               ))}
             </nav>
+
+            <button
+              type="button"
+              className="nav-shortcut-btn"
+              onClick={onOpenShortcuts}
+              aria-label="Keyboard shortcuts (?)"
+              title="Keyboard shortcuts (?)"
+            >
+              ?
+            </button>
 
             <a
               href={portfolio.profile.resumeUrl}
@@ -184,7 +204,7 @@ export function Navbar({
 
           <a
             href={portfolio.profile.resumeUrl}
-            className="btn btn-primary"
+            className="btn btn-cta"
             style={{ width: '100%' }}
             target="_blank"
             rel="noopener noreferrer"

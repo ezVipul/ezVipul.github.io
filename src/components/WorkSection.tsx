@@ -1,3 +1,4 @@
+import { useMemo, useState, type MouseEvent } from 'react';
 import { portfolio, type Project } from '../data/portfolio';
 import { ArrowUpRightIcon } from './Icons';
 
@@ -5,8 +6,40 @@ interface WorkSectionProps {
   onSelectProject: (project: Project) => void;
 }
 
+type ProjectFilter = 'All' | 'Hardware' | 'Web';
+
 export function WorkSection({ onSelectProject }: WorkSectionProps) {
-  const isSingle = portfolio.projects.length === 1;
+  const [filter, setFilter] = useState<ProjectFilter>('All');
+
+  const filtered = useMemo(() => {
+    if (filter === 'Hardware') {
+      return portfolio.projects.filter((p) => p.category.toLowerCase().includes('ece'));
+    }
+    if (filter === 'Web') {
+      return portfolio.projects.filter((p) => p.category === 'Web');
+    }
+    return portfolio.projects;
+  }, [filter]);
+
+  const handleTiltMove = (event: MouseEvent<HTMLElement>) => {
+    if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+    const rotX = (0.5 - py) * 5;
+    const rotY = (px - 0.5) * 5;
+    card.style.setProperty('--rx', `${rotX.toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${rotY.toFixed(2)}deg`);
+    card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+    card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+  };
+
+  const handleTiltLeave = (event: MouseEvent<HTMLElement>) => {
+    const card = event.currentTarget;
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+  };
 
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
@@ -19,15 +52,38 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             </h2>
           </div>
           <p className="section-intro">
-            College and personal builds across electronics and the web. Select a card for full details.
+            College and personal builds across electronics and the web. Hover cards or select one
+            for full details and diagrams.
           </p>
         </div>
 
-        <div className={`project-grid${isSingle ? ' is-single' : ''}`}>
-          {portfolio.projects.map((project) => (
+        <div className="cert-toolbar reveal">
+          <div className="filter-tabs" role="tablist" aria-label="Filter projects">
+            {(['All', 'Hardware', 'Web'] as ProjectFilter[]).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={filter === tab}
+                className={`filter-tab${filter === tab ? ' is-active' : ''}`}
+                onClick={() => setFilter(tab)}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+          <span className="font-mono-meta" style={{ color: 'var(--ink-subtle)' }}>
+            {filtered.length} shown
+          </span>
+        </div>
+
+        <div className={`project-grid${filtered.length === 1 ? ' is-single' : ''}`}>
+          {filtered.map((project) => (
             <article
-              key={project.id}
-              className={`project-card reveal${isSingle ? ' is-featured' : ''}`}
+              key={`${filter}-${project.id}`}
+              className={`project-card tilt-card${filtered.length === 1 ? ' is-featured' : ''}`}
+              onMouseMove={handleTiltMove}
+              onMouseLeave={handleTiltLeave}
             >
               <button
                 type="button"
@@ -75,7 +131,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                 <div className="project-cta-row">
                   <button
                     type="button"
-                    className="btn btn-secondary"
+                    className="btn btn-cta"
                     onClick={() => onSelectProject(project)}
                   >
                     View Details

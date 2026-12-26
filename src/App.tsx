@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { CertificateModal } from './components/CertificateModal';
 import { CertificatesSection } from './components/CertificatesSection';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactFooter } from './components/ContactFooter';
@@ -8,8 +9,9 @@ import { Hero } from './components/Hero';
 import { Navbar, type ViewMode } from './components/Navbar';
 import { NeuralMapView } from './components/NeuralMapView';
 import { ProjectModal } from './components/ProjectModal';
+import { ShortcutsModal } from './components/ShortcutsModal';
 import { WorkSection } from './components/WorkSection';
-import { portfolio, type Project } from './data/portfolio';
+import { portfolio, type Certificate, type Project } from './data/portfolio';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 
@@ -19,7 +21,10 @@ export default function App() {
 
   const [viewMode, setViewMode] = useState<ViewMode>('standard');
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [copied, setCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -44,15 +49,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0);
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, [viewMode]);
 
   const handleCopyEmail = useCallback(async () => {
     const email = portfolio.profile.email;
@@ -91,6 +99,44 @@ export default function App() {
     }, 60);
   }, []);
 
+  // Global keyboard shortcuts (Ctrl+K, M, C, 1-5, ?)
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      const tag = (event.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+      const anyModalOpen = paletteOpen || shortcutsOpen || selectedProject || selectedCert;
+
+      if (event.key === '?') {
+        event.preventDefault();
+        setShortcutsOpen((prev) => !prev);
+      } else if (!anyModalOpen && event.key.toLowerCase() === 'm') {
+        event.preventDefault();
+        setViewMode((prev) => (prev === 'map' ? 'standard' : 'map'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (!anyModalOpen && event.key.toLowerCase() === 'c') {
+        event.preventDefault();
+        handleCopyEmail();
+      } else if (!anyModalOpen && ['1', '2', '3', '4', '5'].includes(event.key)) {
+        const targetNav = portfolio.nav[Number(event.key) - 1];
+        if (targetNav) {
+          event.preventDefault();
+          navigateToSection(targetNav.id);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleCopyEmail, navigateToSection, paletteOpen, selectedCert, selectedProject, shortcutsOpen]);
+
   const openProjectById = useCallback((projectId: string) => {
     const found = portfolio.projects.find((p) => p.id === projectId);
     if (found) setSelectedProject(found);
@@ -101,10 +147,19 @@ export default function App() {
       if (!selectedProject || portfolio.projects.length <= 1) return;
       const list = portfolio.projects;
       const currentIdx = list.findIndex((p) => p.id === selectedProject.id);
-      const nextIdx = (currentIdx + direction + list.length) % list.length;
-      setSelectedProject(list[nextIdx]);
+      setSelectedProject(list[(currentIdx + direction + list.length) % list.length]);
     },
     [selectedProject],
+  );
+
+  const cycleCertificate = useCallback(
+    (direction: -1 | 1) => {
+      if (!selectedCert) return;
+      const list = portfolio.certificates;
+      const currentIdx = list.findIndex((c) => c.id === selectedCert.id);
+      setSelectedCert(list[(currentIdx + direction + list.length) % list.length]);
+    },
+    [selectedCert],
   );
 
   return (
@@ -116,11 +171,13 @@ export default function App() {
       <Navbar
         activeSection={activeSection}
         viewMode={viewMode}
+        scrollProgress={scrollProgress}
         onChangeView={(mode) => {
           setViewMode(mode);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onOpenPalette={() => setPaletteOpen(true)}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
         onNavigateSection={navigateToSection}
       />
 
@@ -141,14 +198,21 @@ export default function App() {
               }}
             />
             <WorkSection onSelectProject={setSelectedProject} />
-            <CertificatesSection />
+            <CertificatesSection
+              onPreviewCertificate={setSelectedCert}
+              onNotify={showToast}
+            />
             <AboutSection />
             <ExperienceSection />
           </>
         )}
       </main>
 
-      <ContactFooter copied={copied} onCopyEmail={handleCopyEmail} />
+      <ContactFooter
+        copied={copied}
+        onCopyEmail={handleCopyEmail}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
+      />
 
       {selectedProject && (
         <ProjectModal
@@ -159,6 +223,18 @@ export default function App() {
           onNext={() => cycleProject(1)}
         />
       )}
+
+      {selectedCert && (
+        <CertificateModal
+          certificate={selectedCert}
+          onClose={() => setSelectedCert(null)}
+          onPrev={() => cycleCertificate(-1)}
+          onNext={() => cycleCertificate(1)}
+          onNotify={showToast}
+        />
+      )}
+
+      {shortcutsOpen && <ShortcutsModal onClose={() => setShortcutsOpen(false)} />}
 
       {paletteOpen && (
         <CommandPalette
