@@ -33,7 +33,7 @@ export function CommandPalette({
     const base: CommandItem[] = [
       {
         id: 'mode-map',
-        title: 'Open Interactive Map',
+        title: 'Open Career Trajectory',
         subtitle: 'Explore connected education, project, and links',
         tag: 'View',
         run: () => onChangeView('map'),
@@ -171,7 +171,7 @@ export function CommandPalette({
 
         <div className="palette-results" role="listbox">
           {filtered.length === 0 ? (
-            <div className="palette-empty">No matches found. Try &quot;resume&quot;, &quot;education&quot;, or &quot;map&quot;.</div>
+            <div className="palette-empty">No matches found. Try &quot;resume&quot;, &quot;education&quot;, or &quot;trajectory&quot;.</div>
           ) : (
             filtered.map((item, idx) => (
               <button

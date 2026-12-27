@@ -174,7 +174,7 @@ export const portfolio = {
       role: 'Built solo',
       status: 'Live',
       summary:
-        'My personal website with two views (Overview and Interactive Map), quick keyboard search (Ctrl+K), and a one-page printable resume hosted on GitHub Pages.',
+        'My personal website with two views (Overview and Career Trajectory), quick keyboard search (Ctrl+K), and a one-page printable resume hosted on GitHub Pages.',
       highlightLabel: 'Live link',
       highlightText:
         'Built with React, TypeScript, and Vite, and published automatically to ezvipul.github.io using GitHub Actions.',
@@ -188,14 +188,14 @@ export const portfolio = {
           'Make a clean, mobile-friendly site that loads quickly and is easy to update as I build more projects during college.',
         built: [
           'Kept all text, links, education, and map items in one file (src/data/portfolio.ts) so updates stay simple.',
-          'Added two ways to browse: a normal scrolling Overview page and an Interactive Map showing how everything connects.',
+          'Added two ways to browse: a normal scrolling Overview page and a Career Trajectory view showing how everything connects.',
           'Created a standalone one-page A4 resume (/resume.html) designed for clean Print to PDF saving.',
         ],
         howItWorks:
           'Built with React 18, TypeScript, and Vite using plain CSS variables (no heavy UI library). Every push to the main branch runs GitHub Actions to build and publish the site to GitHub Pages.',
         highlights: [
           { value: 'Live', label: 'Hosted on ezvipul.github.io' },
-          { value: '2 views', label: 'Overview and Interactive Map' },
+          { value: '2 views', label: 'Overview and Career Trajectory' },
           { value: 'A4 PDF', label: 'One-page printable resume' },
         ],
         outcome:
@@ -381,7 +381,7 @@ export const portfolio = {
   ] as SocialLink[],
 
   /**
-   * Interactive Map nodes connecting only Vipul Kumar's confirmed details.
+   * Career Trajectory nodes connecting only Vipul Kumar's confirmed details.
    */
   mapNodes: [
     {
@@ -488,7 +488,7 @@ export const portfolio = {
       status: 'Live',
       summary:
         'Personal website and printable A4 resume built with React, TypeScript, and Vite, deployed automatically to GitHub Pages.',
-      details: ['Overview + Interactive Map views', 'Quick search (Ctrl+K)', 'Mobile-ready layout'],
+      details: ['Overview + Career Trajectory views', 'Quick search (Ctrl+K)', 'Mobile-ready layout'],
       connectedTo: ['vipul', 'web-skills', 'hosting', 'resume'],
       action: { label: 'View Project Details', type: 'project', target: 'portfolio-site' },
     },

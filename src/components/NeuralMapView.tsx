@@ -264,12 +264,12 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
   };
 
   return (
-    <section className="neural-shell" aria-label="Interactive Map">
+    <section className="neural-shell" aria-label="Career Trajectory">
       <div className="neural-topbar">
         <div className="neural-topbar-title">
           <span className="status-dot" aria-hidden="true" />
           <span>
-            <strong>Constellation Map</strong> · {nodes.length} Connected Items
+            <strong>Career Trajectory</strong> · {nodes.length} Connected Items
           </span>
         </div>
 
@@ -336,7 +336,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
               }}
               viewBox="0 0 1000 560"
               role="img"
-              aria-label="Interactive celestial map connecting Vipul Kumar's portrait, education, projects, certificates, skills, and links"
+              aria-label="Career Trajectory connecting Vipul Kumar's portrait, education, projects, certificates, skills, and links"
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}

@@ -7,7 +7,7 @@ interface ShortcutsModalProps {
 
 const SHORTCUTS = [
   { key: 'Ctrl + K', desc: 'Open quick search' },
-  { key: 'M', desc: 'Toggle Interactive Map / Overview' },
+  { key: 'M', desc: 'Toggle Career Trajectory / Overview' },
   { key: 'C', desc: 'Copy email address' },
   { key: '1 – 5', desc: 'Jump to Projects, Certificates, About, Education, Contact' },
   { key: '?', desc: 'Open this shortcuts sheet' },

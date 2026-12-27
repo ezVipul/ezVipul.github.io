@@ -8,13 +8,13 @@ Personal portfolio built with **React + Vite + TypeScript** using a warm charcoa
 ## Features
 
 - **Overview** — Hero with portrait, Personal Portfolio project details, About section, Education history (GL Bajaj ECE, DAV Koyla Nagar 2025, Guru Gobind Singh Public School 2023), and Contact links with one-click email copy.
-- **Interactive Map** — Clickable node map connecting Vipul's profile, education, live project, tools, and external links.
+- **Career Trajectory** — Clickable node map connecting Vipul's profile, education, live project, tools, and external links.
 - **Quick Search (`Ctrl+K` / `Cmd+K`)** — Keyboard search across views, sections, projects, and links.
 - **One-Page A4 Resume (`/resume.html`)** — Ready to view, print, or save as PDF from the browser.
 
 ## Updating Content
 
-- **`src/data/portfolio.ts`** — Profile, projects, education, skills, links, and interactive map items.
+- **`src/data/portfolio.ts`** — Profile, projects, education, skills, links, and Career Trajectory items.
 - **`public/resume.html`** — Standalone printable resume page.
 - **`public/images/`** — Optimized portrait and project cover images.
 

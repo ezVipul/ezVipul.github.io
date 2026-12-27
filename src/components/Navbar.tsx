@@ -78,7 +78,7 @@ export function Navbar({
               aria-pressed={viewMode === 'map'}
               onClick={() => onChangeView('map')}
             >
-              Interactive Map
+              Career Trajectory
             </button>
             <button
               type="button"
@@ -153,7 +153,7 @@ export function Navbar({
             className={`mode-btn${viewMode === 'map' ? ' is-active' : ''}`}
             onClick={() => onChangeView('map')}
           >
-            Map
+            Career Trajectory
           </button>
         </div>
       </div>
@@ -179,7 +179,7 @@ export function Navbar({
                 setMenuOpen(false);
               }}
             >
-              Interactive Map
+              Career Trajectory
             </button>
           </div>
 

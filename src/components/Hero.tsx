@@ -74,7 +74,7 @@ export function Hero({ copied, onCopyEmail, onOpenMap }: HeroProps) {
 
             <button type="button" className="btn btn-secondary" onClick={onOpenMap}>
               <NodesIcon size={13} />
-              Open Map
+              Career Trajectory
             </button>
 
             <button
@@ -158,7 +158,7 @@ export function Hero({ copied, onCopyEmail, onOpenMap }: HeroProps) {
 
           <div className="portrait-trigger-row">
             <button type="button" className="btn btn-secondary" onClick={onOpenMap}>
-              Explore Interactive Map
+              Explore Career Trajectory
               <ArrowRightIcon size={13} />
             </button>
           </div>
