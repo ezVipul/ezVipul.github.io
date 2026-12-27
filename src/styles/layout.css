@@ -1259,12 +1259,22 @@
   display: flex;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 2.8rem;
+  padding-bottom: 3.4rem;
+}
+
+.neural-canvas-wrap.is-tall {
+  padding-inline: 0.45rem;
+  padding-top: 0.4rem;
+  padding-bottom: 3.5rem;
 }
 
 @media (min-width: 680px) {
   .neural-canvas-wrap {
     padding-bottom: 0;
+  }
+
+  .neural-canvas-wrap.is-tall {
+    padding-bottom: 1rem;
   }
 }
 
@@ -1279,6 +1289,12 @@
   touch-action: pan-x pan-y;
 }
 
+.neural-svg.is-tall {
+  min-width: 0;
+  max-width: 480px;
+  aspect-ratio: 400 / 820;
+}
+
 .orbit-ring-slow {
   transform-box: view-box;
   transform-origin: 500px 280px;
@@ -1288,6 +1304,18 @@
 .orbit-ring-reverse {
   transform-box: view-box;
   transform-origin: 500px 280px;
+  animation: orbitSpinReverse 140s linear infinite;
+}
+
+.orbit-ring-tall-slow {
+  transform-box: view-box;
+  transform-origin: 200px 344px;
+  animation: orbitSpin 90s linear infinite;
+}
+
+.orbit-ring-tall-reverse {
+  transform-box: view-box;
+  transform-origin: 200px 344px;
   animation: orbitSpinReverse 140s linear infinite;
 }
 
@@ -1457,6 +1485,27 @@
   user-select: none;
 }
 
+@media (max-width: 679px) {
+  .neural-topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .neural-canvas-frame {
+    min-height: 360px;
+  }
+
+  .preset-btn {
+    min-height: 2.2rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .neural-exit-btn {
+    min-height: 2.25rem;
+    flex: 1 1 auto;
+  }
+}
+
 /* Floating Zoom Dock & Legend */
 .map-zoom-dock {
   position: absolute;
@@ -1574,6 +1623,11 @@
   .neural-inspector {
     border-top: 0;
     border-left: 1px solid var(--accent-border);
+    position: sticky;
+    top: var(--nav-height);
+    align-self: start;
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
   }
 }
 

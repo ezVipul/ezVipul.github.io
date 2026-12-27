@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { portfolio, type MapNode } from '../data/portfolio';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 
@@ -9,11 +9,45 @@ interface NeuralMapViewProps {
 
 type GroupFilter = 'All' | MapNode['group'];
 type LayoutPreset = 'orbit' | 'matrix';
+type RatioMode = 'auto' | 'wide' | 'tall';
+type EffectiveRatio = 'wide' | 'tall';
 
-const CENTER_X = 500;
-const CENTER_Y = 280;
+interface Point {
+  x: number;
+  y: number;
+}
 
-const ORBIT_LAYOUT: Record<string, { x: number; y: number }> = {
+interface ViewConfig {
+  width: number;
+  height: number;
+  centerX: number;
+  centerY: number;
+  ringRadii: [number, number, number];
+  tickRadius: number;
+  tickCount: number;
+}
+
+const WIDE_CONFIG: ViewConfig = {
+  width: 1000,
+  height: 560,
+  centerX: 500,
+  centerY: 280,
+  ringRadii: [118, 224, 344],
+  tickRadius: 224,
+  tickCount: 72,
+};
+
+const TALL_CONFIG: ViewConfig = {
+  width: 400,
+  height: 820,
+  centerX: 200,
+  centerY: 344,
+  ringRadii: [84, 146, 228],
+  tickRadius: 146,
+  tickCount: 48,
+};
+
+const WIDE_ORBIT_LAYOUT: Record<string, Point> = {
   vipul: { x: 500, y: 280 },
   'esp32-keychain': { x: 375, y: 122 },
   portfolio: { x: 625, y: 122 },
@@ -28,7 +62,7 @@ const ORBIT_LAYOUT: Record<string, { x: number; y: number }> = {
   resume: { x: 760, y: 422 },
 };
 
-const MATRIX_LAYOUT: Record<string, { x: number; y: number }> = {
+const WIDE_MATRIX_LAYOUT: Record<string, Point> = {
   vipul: { x: 500, y: 280 },
   'gl-bajaj': { x: 170, y: 135 },
   'dav-12': { x: 170, y: 280 },
@@ -43,8 +77,38 @@ const MATRIX_LAYOUT: Record<string, { x: number; y: number }> = {
   resume: { x: 830, y: 425 },
 };
 
+const TALL_ORBIT_LAYOUT: Record<string, Point> = {
+  vipul: { x: 200, y: 344 },
+  'esp32-keychain': { x: 112, y: 84 },
+  portfolio: { x: 288, y: 84 },
+  'gl-bajaj': { x: 84, y: 200 },
+  certificates: { x: 316, y: 200 },
+  'dav-12': { x: 96, y: 492 },
+  'ggps-10': { x: 304, y: 492 },
+  'web-skills': { x: 102, y: 604 },
+  hosting: { x: 298, y: 604 },
+  github: { x: 76, y: 712 },
+  linkedin: { x: 200, y: 730 },
+  resume: { x: 324, y: 712 },
+};
+
+const TALL_MATRIX_LAYOUT: Record<string, Point> = {
+  vipul: { x: 200, y: 344 },
+  'esp32-keychain': { x: 104, y: 84 },
+  portfolio: { x: 296, y: 84 },
+  'gl-bajaj': { x: 104, y: 204 },
+  certificates: { x: 296, y: 204 },
+  'dav-12': { x: 104, y: 490 },
+  'ggps-10': { x: 296, y: 490 },
+  'web-skills': { x: 104, y: 604 },
+  hosting: { x: 296, y: 604 },
+  github: { x: 76, y: 718 },
+  linkedin: { x: 200, y: 718 },
+  resume: { x: 324, y: 718 },
+};
+
 // Deterministic subtle star-dust constellation points (zero jitter)
-const STARS = [
+const WIDE_STARS: Array<[number, number, number]> = [
   [74, 62, 1.3], [148, 94, 0.9], [202, 54, 1.1], [312, 68, 0.8], [452, 42, 1.2],
   [568, 56, 0.9], [682, 48, 1.4], [812, 74, 1.0], [918, 62, 1.2], [944, 178, 0.9],
   [922, 368, 1.3], [898, 496, 1.0], [790, 520, 0.8], [678, 528, 1.1], [520, 524, 1.0],
@@ -53,33 +117,56 @@ const STARS = [
   [564, 358, 0.8], [688, 344, 0.9], [262, 376, 0.8], [730, 108, 0.8], [336, 408, 0.7],
 ];
 
-// Precision astrolabe tick marks around the middle ring
-const TICKS = Array.from({ length: 72 }, (_, i) => {
-  const angle = (i * 5 * Math.PI) / 180;
-  const isMajor = i % 6 === 0;
-  const rInner = isMajor ? 216 : 221;
-  const rOuter = isMajor ? 232 : 227;
-  return {
-    i,
-    isMajor,
-    x1: CENTER_X + Math.cos(angle) * rInner,
-    y1: CENTER_Y + Math.sin(angle) * rInner,
-    x2: CENTER_X + Math.cos(angle) * rOuter,
-    y2: CENTER_Y + Math.sin(angle) * rOuter,
-  };
-});
+const TALL_STARS: Array<[number, number, number]> = [
+  [32, 42, 1.1], [202, 36, 1.2], [362, 56, 1.0], [42, 148, 0.9], [358, 156, 1.1],
+  [28, 286, 1.0], [186, 238, 0.8], [366, 304, 1.2], [58, 384, 0.9], [344, 396, 0.8],
+  [24, 444, 1.0], [374, 456, 0.9], [200, 520, 0.8], [36, 562, 1.1], [364, 578, 0.9],
+  [200, 640, 0.9], [30, 682, 0.8], [370, 678, 1.0], [134, 792, 1.1], [282, 796, 0.9],
+];
 
-function buildCurvePath(from: MapNode, to: MapNode): string {
+function getPresetPositions(
+  nodes: MapNode[],
+  ratio: EffectiveRatio,
+  preset: LayoutPreset,
+): Record<string, Point> {
+  const source =
+    ratio === 'tall'
+      ? preset === 'orbit'
+        ? TALL_ORBIT_LAYOUT
+        : TALL_MATRIX_LAYOUT
+      : preset === 'orbit'
+        ? WIDE_ORBIT_LAYOUT
+        : WIDE_MATRIX_LAYOUT;
+  return Object.fromEntries(nodes.map((n) => [n.id, source[n.id] ?? { x: n.x, y: n.y }]));
+}
+
+function buildTicks(config: ViewConfig) {
+  const stepDeg = 360 / config.tickCount;
+  return Array.from({ length: config.tickCount }, (_, i) => {
+    const angle = (i * stepDeg * Math.PI) / 180;
+    const isMajor = i % 6 === 0;
+    const rInner = config.tickRadius - (isMajor ? 8 : 3);
+    const rOuter = config.tickRadius + (isMajor ? 8 : 3);
+    return {
+      i,
+      isMajor,
+      x1: config.centerX + Math.cos(angle) * rInner,
+      y1: config.centerY + Math.sin(angle) * rInner,
+      x2: config.centerX + Math.cos(angle) * rOuter,
+      y2: config.centerY + Math.sin(angle) * rOuter,
+    };
+  });
+}
+
+function buildCurvePath(from: MapNode, to: MapNode, centerX: number, centerY: number): string {
   const mx = (from.x + to.x) / 2;
   const my = (from.y + to.y) / 2;
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const dist = Math.hypot(dx, dy) || 1;
-  // Normal perpendicular vector
   const nx = -dy / dist;
   const ny = dx / dist;
-  // Gently bow outward relative to center
-  const toCenter = (mx - CENTER_X) * nx + (my - CENTER_Y) * ny;
+  const toCenter = (mx - centerX) * nx + (my - centerY) * ny;
   const sign = toCenter >= 0 ? 1 : -1;
   const curve = Math.min(34, dist * 0.14) * sign;
   const cx = mx + nx * curve;
@@ -162,16 +249,45 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [groupFilter, setGroupFilter] = useState<GroupFilter>('All');
   const [preset, setPreset] = useState<LayoutPreset>('orbit');
+  const [ratioMode, setRatioMode] = useState<RatioMode>('auto');
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false,
+  );
   const [zoom, setZoom] = useState<number>(1);
-  const [positions, setPositions] = useState<Record<string, { x: number; y: number }>>(() =>
-    Object.fromEntries(initialNodes.map((n) => [n.id, ORBIT_LAYOUT[n.id] ?? { x: n.x, y: n.y }])),
+
+  const effectiveRatio: EffectiveRatio =
+    ratioMode === 'auto' ? (isMobileViewport ? 'tall' : 'wide') : ratioMode;
+  const isTall = effectiveRatio === 'tall';
+  const viewConfig = isTall ? TALL_CONFIG : WIDE_CONFIG;
+  const stars = isTall ? TALL_STARS : WIDE_STARS;
+  const ticks = useMemo(() => buildTicks(viewConfig), [viewConfig]);
+
+  const [positions, setPositions] = useState<Record<string, Point>>(() =>
+    getPresetPositions(initialNodes, isMobileViewport ? 'tall' : 'wide', 'orbit'),
   );
 
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<{ id: string; moved: boolean } | null>(null);
 
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (event: MediaQueryListEvent) => setIsMobileViewport(event.matches);
+    setIsMobileViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    setPositions(getPresetPositions(initialNodes, effectiveRatio, preset));
+  }, [initialNodes, effectiveRatio, preset]);
+
   const nodes = useMemo(
-    () => initialNodes.map((n) => ({ ...n, x: positions[n.id]?.x ?? n.x, y: positions[n.id]?.y ?? n.y })),
+    () =>
+      initialNodes.map((n) => ({
+        ...n,
+        x: positions[n.id]?.x ?? n.x,
+        y: positions[n.id]?.y ?? n.y,
+      })),
     [initialNodes, positions],
   );
 
@@ -206,15 +322,20 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
         const pairKey = [node.id, target.id].sort().join('--');
         if (seen.has(pairKey)) continue;
         seen.add(pairKey);
-        list.push({ key: pairKey, from: node, to: target, path: buildCurvePath(node, target) });
+        list.push({
+          key: pairKey,
+          from: node,
+          to: target,
+          path: buildCurvePath(node, target, viewConfig.centerX, viewConfig.centerY),
+        });
       }
     }
     return list;
-  }, [nodes, nodeMap]);
+  }, [nodes, nodeMap, viewConfig.centerX, viewConfig.centerY]);
 
   const activeNodeId = hoveredId ?? selectedId;
   const selectedNode = nodeMap.get(selectedId) ?? nodes[0];
-  const coreNode = nodeMap.get('vipul') ?? { x: CENTER_X, y: CENTER_Y };
+  const coreNode = nodeMap.get('vipul') ?? { x: viewConfig.centerX, y: viewConfig.centerY };
 
   const handlePointerDown = (event: PointerEvent<SVGGElement>, id: string) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -225,10 +346,11 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
   const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
     if (!dragRef.current || !svgRef.current) return;
     const rect = svgRef.current.getBoundingClientRect();
-    const rawX = ((event.clientX - rect.left) / rect.width) * 1000;
-    const rawY = ((event.clientY - rect.top) / rect.height) * 560;
-    const x = Math.max(64, Math.min(936, rawX));
-    const y = Math.max(52, Math.min(494, rawY));
+    const rawX = ((event.clientX - rect.left) / rect.width) * viewConfig.width;
+    const rawY = ((event.clientY - rect.top) / rect.height) * viewConfig.height;
+    const padX = isTall ? 52 : 64;
+    const x = Math.max(padX, Math.min(viewConfig.width - padX, rawX));
+    const y = Math.max(48, Math.min(viewConfig.height - 64, rawY));
     const id = dragRef.current.id;
     dragRef.current.moved = true;
     setPositions((prev) => ({ ...prev, [id]: { x, y } }));
@@ -238,16 +360,12 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
     dragRef.current = null;
   };
 
-  const applyPreset = (nextPreset: LayoutPreset) => {
-    setPreset(nextPreset);
-    const source = nextPreset === 'orbit' ? ORBIT_LAYOUT : MATRIX_LAYOUT;
-    setPositions(Object.fromEntries(initialNodes.map((n) => [n.id, source[n.id] ?? { x: n.x, y: n.y }])));
-  };
-
   const resetLayout = () => {
     setZoom(1);
     setGroupFilter('All');
-    applyPreset('orbit');
+    setRatioMode('auto');
+    setPreset('orbit');
+    setPositions(getPresetPositions(initialNodes, isMobileViewport ? 'tall' : 'wide', 'orbit'));
   };
 
   const handleAction = (node: MapNode) => {
@@ -263,6 +381,19 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
     }
   };
 
+  const svgStyle = isTall
+    ? {
+        width: `${Math.round(zoom * 100)}%`,
+        maxWidth: `${Math.round(480 * zoom)}px`,
+        minWidth: 0,
+        aspectRatio: `${viewConfig.width} / ${viewConfig.height}`,
+      }
+    : {
+        width: `${Math.round(zoom * 100)}%`,
+        minWidth: `${Math.round(720 * zoom)}px`,
+        aspectRatio: `${viewConfig.width} / ${viewConfig.height}`,
+      };
+
   return (
     <section className="neural-shell" aria-label="Career Trajectory">
       <div className="neural-topbar">
@@ -274,18 +405,37 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
         </div>
 
         <div className="neural-topbar-actions">
-          <div className="preset-toggle" role="group" aria-label="Map layout style">
+          <div className="preset-toggle" role="group" aria-label="View ratio">
+            {(['auto', 'wide', 'tall'] as RatioMode[]).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                className={`preset-btn${ratioMode === mode ? ' is-active' : ''}`}
+                aria-pressed={ratioMode === mode}
+                onClick={() => {
+                  setRatioMode(mode);
+                  setZoom(1);
+                }}
+              >
+                {mode === 'auto' ? 'Auto' : mode === 'wide' ? 'Wide' : 'Tall'}
+              </button>
+            ))}
+          </div>
+
+          <div className="preset-toggle" role="group" aria-label="Layout style">
             <button
               type="button"
               className={`preset-btn${preset === 'orbit' ? ' is-active' : ''}`}
-              onClick={() => applyPreset('orbit')}
+              aria-pressed={preset === 'orbit'}
+              onClick={() => setPreset('orbit')}
             >
               Orbit
             </button>
             <button
               type="button"
               className={`preset-btn${preset === 'matrix' ? ' is-active' : ''}`}
-              onClick={() => applyPreset('matrix')}
+              aria-pressed={preset === 'matrix'}
+              onClick={() => setPreset('matrix')}
             >
               Grid
             </button>
@@ -305,7 +455,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
         </div>
       </div>
 
-      <div className="neural-filter-bar" role="tablist" aria-label="Highlight map group">
+      <div className="neural-filter-bar" role="tablist" aria-label="Highlight group">
         {(['All', 'Education', 'Project', 'Skills', 'Link'] as GroupFilter[]).map((g) => (
           <button
             key={g}
@@ -321,20 +471,19 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
       </div>
 
       <p className="neural-mobile-hint">
-        Swipe sideways on the map, drag any medallion, or tap a quick button below.
+        {isTall
+          ? 'Fitted for mobile — tap any medallion to inspect, drag to rearrange, or switch to Wide.'
+          : 'Wide view active — swipe sideways to pan, tap Tall for portrait fit, or drag any medallion.'}
       </p>
 
       <div className="neural-workspace">
-        <div className="neural-canvas-frame">
-          <div className="neural-canvas-wrap">
+        <div className={`neural-canvas-frame${isTall ? ' is-tall' : ' is-wide'}`}>
+          <div className={`neural-canvas-wrap${isTall ? ' is-tall' : ' is-wide'}`}>
             <svg
               ref={svgRef}
-              className="neural-svg"
-              style={{
-                width: `${Math.round(zoom * 100)}%`,
-                minWidth: `${Math.round(720 * zoom)}px`,
-              }}
-              viewBox="0 0 1000 560"
+              className={`neural-svg${isTall ? ' is-tall' : ' is-wide'}`}
+              style={svgStyle}
+              viewBox={`0 0 ${viewConfig.width} ${viewConfig.height}`}
               role="img"
               aria-label="Career Trajectory connecting Vipul Kumar's portrait, education, projects, certificates, skills, and links"
               onPointerMove={handlePointerMove}
@@ -374,7 +523,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
 
               {/* Star-dust constellation background */}
               <g className="astrolabe-stars" aria-hidden="true">
-                {STARS.map(([sx, sy, sr], idx) => (
+                {stars.map(([sx, sy, sr], idx) => (
                   <circle
                     key={idx}
                     cx={sx}
@@ -388,18 +537,56 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
 
               {/* Astrolabe crosshair axes */}
               <g stroke="rgba(242, 236, 228, 0.055)" strokeWidth="1" aria-hidden="true">
-                <line x1="500" y1="18" x2="500" y2="542" strokeDasharray="3 7" />
-                <line x1="40" y1="280" x2="960" y2="280" strokeDasharray="3 7" />
-                <line x1="250" y1="30" x2="750" y2="530" opacity="0.5" />
-                <line x1="750" y1="30" x2="250" y2="530" opacity="0.5" />
+                <line
+                  x1={viewConfig.centerX}
+                  y1="18"
+                  x2={viewConfig.centerX}
+                  y2={viewConfig.height - 18}
+                  strokeDasharray="3 7"
+                />
+                <line
+                  x1="28"
+                  y1={viewConfig.centerY}
+                  x2={viewConfig.width - 28}
+                  y2={viewConfig.centerY}
+                  strokeDasharray="3 7"
+                />
+                {!isTall && (
+                  <>
+                    <line x1="250" y1="30" x2="750" y2="530" opacity="0.5" />
+                    <line x1="750" y1="30" x2="250" y2="530" opacity="0.5" />
+                  </>
+                )}
               </g>
 
               {/* Concentric orbital rings & degree compass ticks */}
               <g aria-hidden="true">
-                <circle cx="500" cy="280" r="118" fill="none" stroke="rgba(212,161,84,0.18)" strokeDasharray="5 7" className="orbit-ring-slow" />
-                <circle cx="500" cy="280" r="224" fill="none" stroke="rgba(242,236,228,0.08)" />
-                <circle cx="500" cy="280" r="344" fill="none" stroke="rgba(212,161,84,0.11)" strokeDasharray="2 10" className="orbit-ring-reverse" />
-                {TICKS.map((t) => (
+                <circle
+                  cx={viewConfig.centerX}
+                  cy={viewConfig.centerY}
+                  r={viewConfig.ringRadii[0]}
+                  fill="none"
+                  stroke="rgba(212,161,84,0.18)"
+                  strokeDasharray="5 7"
+                  className={isTall ? 'orbit-ring-tall-slow' : 'orbit-ring-slow'}
+                />
+                <circle
+                  cx={viewConfig.centerX}
+                  cy={viewConfig.centerY}
+                  r={viewConfig.ringRadii[1]}
+                  fill="none"
+                  stroke="rgba(242,236,228,0.08)"
+                />
+                <circle
+                  cx={viewConfig.centerX}
+                  cy={viewConfig.centerY}
+                  r={viewConfig.ringRadii[2]}
+                  fill="none"
+                  stroke="rgba(212,161,84,0.11)"
+                  strokeDasharray="2 10"
+                  className={isTall ? 'orbit-ring-tall-reverse' : 'orbit-ring-reverse'}
+                />
+                {ticks.map((t) => (
                   <line
                     key={t.i}
                     x1={t.x1}
@@ -410,10 +597,27 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
                     strokeWidth={t.isMajor ? 1.2 : 0.8}
                   />
                 ))}
-                <text x="500" y="28" className="compass-label">0° · NORTH</text>
-                <text x="500" y="544" className="compass-label">180° · SOUTH</text>
-                <text x="36" y="284" className="compass-label" style={{ textAnchor: 'start' }}>270°</text>
-                <text x="964" y="284" className="compass-label" style={{ textAnchor: 'end' }}>90°</text>
+                <text x={viewConfig.centerX} y="26" className="compass-label">
+                  0° · NORTH
+                </text>
+                <text x={viewConfig.centerX} y={viewConfig.height - 14} className="compass-label">
+                  180° · SOUTH
+                </text>
+                {!isTall && (
+                  <>
+                    <text x="36" y={viewConfig.centerY + 4} className="compass-label" style={{ textAnchor: 'start' }}>
+                      270°
+                    </text>
+                    <text
+                      x={viewConfig.width - 36}
+                      y={viewConfig.centerY + 4}
+                      className="compass-label"
+                      style={{ textAnchor: 'end' }}
+                    >
+                      90°
+                    </text>
+                  </>
+                )}
               </g>
 
               {/* Warm ambient halo behind active node & portrait core */}
@@ -557,7 +761,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
           </div>
 
           {/* Floating Zoom Dock */}
-          <div className="map-zoom-dock" aria-label="Map zoom controls">
+          <div className="map-zoom-dock" aria-label="Zoom controls">
             <button
               type="button"
               className="map-zoom-btn"
@@ -570,8 +774,8 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
               type="button"
               className="map-zoom-readout tabular"
               onClick={() => setZoom(1)}
-              aria-label="Reset zoom to 100%"
-              title="Reset zoom"
+              aria-label="Fit view to 100%"
+              title="Fit view (100%)"
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -671,7 +875,7 @@ export function NeuralMapView({ onExitToStandard, onOpenProject }: NeuralMapView
         </aside>
       </div>
 
-      <div className="neural-quick-rail" aria-label="Quick map buttons">
+      <div className="neural-quick-rail" aria-label="Quick selection buttons">
         {nodes.map((node) => (
           <button
             key={node.id}
